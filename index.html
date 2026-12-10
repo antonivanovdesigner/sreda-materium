@@ -447,6 +447,312 @@ body.cl .mk{background:none}
  .ph{--w:min(270px,70vw)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none;filter:none}.w>span{transform:none}.wd{color:var(--ink)}em .wd{color:var(--or)}.fin{height:auto}.fin .st{position:relative}.ph *{opacity:1!important}html{scroll-behavior:auto}}
+
+/* ================= ВЕРСИЯ 2.0 — журнальная вёрстка ================= */
+:root{--rule:rgba(27,27,27,.16);--mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace}
+.mono{font:500 clamp(11px,.72vw,13px)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.mono.or,.mono .or{color:var(--or)}
+/* шапка: разделы на десктопе */
+.hnav{display:none}
+@media (min-width:1101px){
+ .hnav{display:flex;align-items:center;gap:clamp(18px,1.8vw,34px);margin-left:auto;margin-right:clamp(16px,1.6vw,28px);font-weight:700;font-size:clamp(13px,.82vw,15px);letter-spacing:.04em;text-transform:uppercase}
+ .hnav a{position:relative;padding:6px 0;white-space:nowrap;transition:color .25s}
+ .hnav a:hover{color:var(--or)}
+ .hnav .hcta{padding:9px 16px;border-radius:99px;background:var(--ink);color:#fff}
+ .hnav .hcta:hover{background:var(--or);color:#fff}
+ .hd.dk .hnav{color:#fff}.hd.dk .hnav .hcta{background:#fff;color:var(--ink)}
+}
+/* кикер-рубрика: номер раздела, линейка, название, маркер-шар */
+.kk{display:flex;align-items:center;gap:clamp(12px,1vw,18px);padding-top:clamp(14px,1.1vw,20px);border-top:1px solid var(--ink);margin-bottom:clamp(36px,3.6vw,72px);font-weight:700;font-size:clamp(12px,.8vw,15px);letter-spacing:.1em;text-transform:uppercase}
+.kk b{font-family:'Bluescreens';font-weight:400;font-size:clamp(26px,2vw,40px);line-height:.8;color:var(--or);letter-spacing:0}
+.kk i{display:block;width:clamp(32px,4vw,80px);height:1px;background:var(--ink)}
+.kk:after{content:"Среда Materium · 2027";margin-left:auto;font:500 clamp(10px,.68vw,12px) var(--mono);letter-spacing:.08em;color:var(--mute)}
+.kslot{order:9;display:block;flex:none;width:36px;height:36px;margin-left:clamp(10px,1vw,18px)}
+/* заглушка под фото */
+.pf{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:
+ radial-gradient(60% 50% at 72% 30%,rgba(255,78,0,.16),transparent 70%),
+ radial-gradient(70% 60% at 20% 90%,rgba(2,67,47,.10),transparent 70%),
+ linear-gradient(160deg,#e4e2dd,#d4d1ca)}
+.pf:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(27,27,27,.035) 0 1px,transparent 1px 14px)}
+.pf span{position:absolute;left:clamp(12px,1vw,18px);bottom:clamp(10px,.9vw,16px);right:12px;font:500 clamp(10px,.66vw,12px)/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(27,27,27,.55)}
+figure{margin:0}
+figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid var(--rule);margin-top:10px;font:500 clamp(10px,.68vw,12px)/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+
+/* 1. обложка */
+.hero .issue{position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--hh) + 12px);z-index:4;display:flex;justify-content:space-between;gap:16px;padding-top:12px;border-top:1px solid rgba(27,27,27,.5);font:500 clamp(10px,.72vw,13px) var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.hero .cvl{position:absolute;right:var(--pad);bottom:clamp(32px,6vh,80px);z-index:4;display:grid;gap:clamp(10px,1vw,16px);min-width:180px}
+.hero .cvl a{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:1px solid rgba(27,27,27,.25);font-weight:700;font-size:clamp(13px,.9vw,17px);letter-spacing:.06em;text-transform:uppercase;transition:color .25s}
+.hero .cvl a:hover{color:var(--or)}
+.hero .cvl b{font-family:'Bluescreens';font-weight:400;font-size:1.6em;line-height:.8;color:var(--or)}
+
+/* 2. манифест, глаголы, «вы сможете» */
+.intro .man{max-width:22em}
+.verbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,.8vw,16px);margin-top:clamp(64px,6vw,120px)}
+.vb{position:relative}
+.vb .pf{aspect-ratio:3/4}
+.vb>b{position:absolute;left:0;right:0;bottom:clamp(28px,2.6vw,52px);text-align:center;font-family:'Bluescreens';font-weight:400;text-transform:uppercase;font-size:clamp(40px,4.6vw,110px);line-height:.8;color:#fff;mix-blend-mode:difference;pointer-events:none}
+.vb:nth-child(2n)>b{color:var(--or);mix-blend-mode:normal}
+.vb figcaption{border:0;margin:0;padding:8px 0 0}
+.canh{margin-top:var(--sp);font-size:clamp(52px,7vw,180px)}
+.spds{display:grid;gap:clamp(56px,6vw,120px);margin-top:clamp(48px,5vw,96px)}
+.spd{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,40px);align-items:end}
+.spd figure{grid-column:1/span 7}
+.spd .pf{aspect-ratio:16/10}
+.spd .spt{grid-column:8/span 5;display:grid;gap:clamp(16px,1.6vw,28px);padding-bottom:clamp(24px,2.4vw,48px)}
+.spd:nth-child(2n) figure{grid-column:6/span 7;grid-row:1}
+.spd:nth-child(2n) .spt{grid-column:1/span 5;grid-row:1}
+.spd:nth-child(2n+1) .spt{padding-left:clamp(0px,1.2vw,24px)}
+.spt b{font-family:'Bluescreens';font-weight:400;font-size:clamp(90px,10vw,240px);line-height:.72;color:var(--or)}
+.spt p{font-weight:700;font-size:clamp(22px,2vw,42px);line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+.spt p em{font-style:normal;color:var(--or)}
+.band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:var(--sp);border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.band-h{grid-column:1/-1;display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--rule);font:500 clamp(10px,.7vw,13px) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.bi{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(20px,2vw,40px);padding:clamp(24px,2.4vw,48px) clamp(16px,1.6vw,32px) clamp(24px,2.4vw,40px);min-height:clamp(200px,16vw,320px)}
+.bi+.bi{border-left:1px solid var(--rule)}
+.bi:first-of-type{padding-left:0}
+.bi b{font-family:'Bluescreens';font-weight:400;font-size:clamp(90px,9vw,220px);line-height:.75}
+.bi em{font-family:'Bluescreens';font-style:normal;text-transform:uppercase;font-size:clamp(40px,3.4vw,84px);line-height:.85;color:var(--or)}
+.bi span{font-size:clamp(15px,1.05vw,20px);line-height:1.35;color:var(--mute);max-width:16em}
+
+/* 4. Марисабель — разворот 50/50 */
+.author .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;min-height:100svh}
+.sp-img{position:relative;display:flex;flex-direction:column}
+.sp-img img{flex:1;aspect-ratio:auto;width:100%;height:100%;min-height:70svh;object-fit:cover;object-position:50% 20%;border-radius:0;filter:grayscale(.15)}
+.sp-img figcaption{position:absolute;left:var(--pad);right:clamp(20px,2vw,40px);bottom:clamp(20px,2vw,40px);color:#fff;border-top-color:rgba(255,255,255,.5)}
+.sp-txt{padding:clamp(40px,5vw,120px) var(--pad) clamp(40px,5vw,120px) clamp(32px,5vw,120px);display:flex;flex-direction:column;justify-content:center;background:#e9e7e2}
+.author .sp-txt .h{margin:0 0 12px;font-size:clamp(64px,7.4vw,180px)}
+.author blockquote{position:relative;padding-left:clamp(20px,2vw,36px);border-left:3px solid var(--or);font-size:clamp(20px,1.6vw,34px);margin:clamp(24px,2.4vw,44px) 0}
+.author blockquote em{font-style:normal;color:var(--or)}
+.author .lead{max-width:none;font-size:clamp(17px,1.2vw,24px)}
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,.8vw,16px)}
+.proj .mono{grid-column:1/-1;padding-bottom:4px}
+.proj .pf{aspect-ratio:1}
+
+/* 5. Advisory Board — один крупный + сетка */
+.adv2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(32px,3vw,56px) clamp(14px,1.4vw,28px);margin-top:clamp(48px,5vw,100px)}
+.av figure{position:relative}
+.av figure>img,.av .pf{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;filter:grayscale(1);transition:filter .8s var(--ease)}
+.av:hover figure>img{filter:none}
+.av h3{font-family:'Bluescreens';font-weight:400;text-transform:uppercase;font-size:clamp(28px,2.2vw,48px);line-height:.88;margin:clamp(14px,1.2vw,22px) 0 8px}
+.av>p{font-size:clamp(14px,.95vw,17px);line-height:1.45;color:var(--mute);text-wrap:pretty}
+.av0{grid-column:span 2;grid-row:span 2}
+.av0 h3{font-size:clamp(48px,4.4vw,104px)}
+.av0>p{font-size:clamp(17px,1.25vw,24px);color:var(--ink);max-width:24em}
+.av0 figure>img,.av0 .pf{aspect-ratio:auto;height:clamp(420px,46vw,900px)}
+
+/* 6. Для кого — стопка журнальных карточек */
+.wcs{margin-top:clamp(48px,5vw,100px);display:grid;gap:clamp(16px,1.6vw,28px)}
+.wc{position:sticky;top:calc(var(--hh) + 16px + var(--i)*22px)}
+.wc-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,40px);padding:clamp(24px,2.4vw,48px);background:#ebe9e4;border-top:2px solid var(--ink);min-height:min(78svh,760px);box-shadow:0 -30px 60px -50px rgba(0,0,0,.35)}
+.wc:nth-child(2) .wc-in{background:#e3e0da}
+.wc:nth-child(3) .wc-in{background:var(--ink);color:#f2f2f0;border-top-color:var(--or)}
+.wc:nth-child(3) .mono,.wc:nth-child(3) .wc-c p{color:rgba(242,242,240,.7)}
+.wc:nth-child(3) .wc-c .or{color:var(--or)}
+.wc-n{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between}
+.wc-n b{font-family:'Bluescreens';font-weight:400;font-size:clamp(64px,6vw,140px);line-height:.75;color:var(--or)}
+.wc-n span{font:500 13px var(--mono);letter-spacing:.08em;color:var(--mute)}
+.wc figure{grid-column:1/span 5}
+.wc figure{display:flex;flex-direction:column}.wc figure .pf{flex:1;aspect-ratio:auto;height:100%;min-height:clamp(260px,26vw,520px)}
+.wc-t{grid-column:6/span 7;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(24px,2.4vw,48px)}
+.wc h3{margin:0;font-family:'Bluescreens';font-weight:400;text-transform:uppercase;font-size:clamp(40px,4vw,96px);line-height:.88;text-wrap:balance}
+.wc-c{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2vw,40px);border-top:1px solid var(--rule);padding-top:clamp(16px,1.4vw,24px)}
+.wc:nth-child(3) .wc-c{border-top-color:rgba(242,242,240,.2)}
+.wc-c .mono{margin-bottom:10px}
+.wc-c p:not(.mono){font-size:clamp(15px,1.05vw,20px);line-height:1.5;color:var(--mute)}
+.wc-c div+div p:not(.mono){color:var(--ink);font-weight:500}
+.wc:nth-child(3) .wc-c div+div p:not(.mono){color:#fff}
+.wfoot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,3vw,64px);align-items:end;margin-top:clamp(56px,6vw,120px);padding-top:clamp(24px,2vw,40px);border-top:1px solid var(--rule)}
+.wfoot .big{font-size:clamp(24px,2.4vw,52px);max-width:22em}
+
+/* 7. Что получите — 3×2 с фото */
+.gg2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(48px,4.4vw,88px) clamp(16px,1.6vw,32px);margin-top:clamp(48px,5vw,100px)}
+.g2 figure{position:relative}
+.g2 .pf{aspect-ratio:4/3}
+.g2 figure b{position:absolute;right:clamp(12px,1vw,20px);top:clamp(10px,.8vw,16px);font-family:'Bluescreens';font-weight:400;font-size:clamp(56px,5vw,120px);line-height:.8;color:#fff;mix-blend-mode:normal;text-shadow:0 2px 30px rgba(0,0,0,.08)}
+.g2:nth-child(3n+2) figure b{color:var(--or)}
+.g2 h3{margin:clamp(18px,1.6vw,28px) 0 12px;padding-top:12px;border-top:1px solid var(--ink);font-weight:700;font-size:clamp(21px,1.6vw,32px);line-height:1.12;letter-spacing:-.01em;text-transform:none;text-wrap:balance}
+.g2 .txt{font-size:clamp(15px,1.05vw,19px)}
+.g2:nth-child(2),.g2:nth-child(5){transform:translateY(clamp(0px,4vw,80px))}
+.g2:nth-child(2).in-v,.g2:nth-child(5).in-v{transform:translateY(clamp(0px,4vw,80px))}
+#gain{padding-bottom:clamp(0px,4vw,80px)}
+
+/* 8. программа: фото в панели луча */
+.pane-f{margin-bottom:clamp(20px,2vw,32px)}
+.pane-f .pf{aspect-ratio:16/9}
+
+/* 9. Special Guests — 4 колонки */
+.gh{font-size:clamp(44px,5vw,128px)}
+.gst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(40px,3.6vw,72px) clamp(14px,1.4vw,28px);margin-top:clamp(48px,5vw,100px)}
+.gs figure>img,.gs .pf{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 22%;filter:grayscale(1);transition:filter .8s var(--ease)}
+.gs:hover figure>img{filter:none}
+.gs .mono{margin:14px 0 8px;padding-top:10px;border-top:1px solid var(--rule)}
+.gs h3{margin:0 0 8px;font-family:'Bluescreens';font-weight:400;text-transform:uppercase;font-size:clamp(26px,1.9vw,40px);line-height:.9}
+.gs>p:last-child{font-size:clamp(14px,.92vw,16px);line-height:1.45;color:var(--mute)}
+.gs:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gs:nth-child(1) figure>img,.gs:nth-child(1) .pf{aspect-ratio:auto;height:clamp(380px,44vw,860px)}
+.gs:nth-child(1) h3{font-size:clamp(40px,3.6vw,84px)}
+.gs:nth-child(1)>p:last-child{font-size:clamp(16px,1.15vw,21px);color:var(--ink);max-width:26em}
+
+/* 10. ритм месяца — строки с фото */
+.mg .mh{position:sticky;top:calc(var(--hh) + 24px)}
+.fr2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,2vw,40px);padding:clamp(24px,2.2vw,40px) 0;border-top:1px solid var(--rule);align-items:start}
+.fr2:last-child{border-bottom:1px solid var(--rule)}
+.fr2 .pf{aspect-ratio:3/2}
+.fr2 .mono{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.fr2 .mono b{font-family:'Bluescreens';font-weight:400;font-size:clamp(30px,2.4vw,52px);line-height:.8;color:var(--or)}
+.fr2 .tag{padding:5px 10px;border-radius:99px;background:var(--or);color:#fff;font:700 11px 'Plumb',sans-serif;letter-spacing:.08em}
+.fr2 h4{margin:0 0 10px;font-weight:700;font-size:clamp(21px,1.6vw,32px);line-height:1.12;letter-spacing:-.01em}
+.fr2 .txt{font-size:clamp(15px,1.05vw,19px)}
+
+/* 11. кураторы */
+.cur{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,120px);align-items:start}
+.cur-t{position:sticky;top:calc(var(--hh) + 24px);display:grid;gap:clamp(18px,1.8vw,32px)}
+.cur-t .kk{margin-bottom:clamp(12px,1.4vw,28px)}
+.cur-p{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.4vw,28px)}
+.cu:nth-child(2){margin-top:clamp(60px,8vw,180px)}
+.cu .pf{aspect-ratio:3/4}
+.cu .mono{display:flex;justify-content:space-between;gap:10px;margin:14px 0 10px;padding-top:10px;border-top:1px solid var(--rule)}
+.cu h3{margin:0 0 8px;font-family:'Bluescreens';font-weight:400;text-transform:uppercase;font-size:clamp(32px,2.6vw,60px);line-height:.88}
+.cu>p:last-child{font-size:clamp(15px,1.05vw,19px);line-height:1.45;color:var(--mute)}
+
+/* 12. истории — журнальные карточки Было/Стало */
+.kc .pic{border-radius:0}
+.kc .pic .disc{background:radial-gradient(circle at 35% 30%,#fff,#dcdad4 70%)}
+.kc .pic.av{background:linear-gradient(160deg,#e9e7e2,#d9d6cf)}
+.kc .kn{position:absolute;left:12px;top:12px;font:500 11px var(--mono);letter-spacing:.08em;color:var(--ink);background:rgba(242,242,240,.8);padding:4px 8px}
+.ba{gap:0;border-top:1px solid var(--ink);margin-top:4px}
+.b0,.b1{border-radius:0;background:none;box-shadow:none;padding:14px 0}
+.b0{color:var(--mute);border-bottom:1px solid var(--rule)}
+.b1{padding-top:14px;color:var(--ink);font-weight:700}
+.b1:before{display:none}
+.ba span{padding:0;border-radius:0;box-shadow:none!important;background:none!important;font:500 11px var(--mono);letter-spacing:.1em}
+.b1 span{color:var(--or)!important}
+
+/* 13. тарифы */
+.tar-h{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.seats{display:flex;align-items:flex-end;gap:12px;flex:none}
+.seats b{font-family:'Bluescreens';font-weight:400;font-size:clamp(90px,9vw,220px);line-height:.72;color:var(--or)}
+.seats span{font-weight:700;font-size:clamp(13px,.9vw,17px);letter-spacing:.08em;text-transform:uppercase;line-height:1.2;padding-bottom:4px}
+.tar .grid{max-width:none;gap:0;border-top:2px solid var(--ink)}
+.card{border-radius:0;box-shadow:none;background:none;padding:clamp(28px,3vw,56px) clamp(0px,3vw,56px) clamp(28px,3vw,56px) 0}
+.card.ac{box-shadow:none;background:var(--ink);color:#f2f2f0;padding-left:clamp(24px,3vw,56px)}
+.card.ac .txt,.card.ac .dots li{color:#f2f2f0!important}
+.card.ac .dots li:before{background:#f2f2f0}
+.card.ac .dur,.card.ac .lab,.card.ac .row small,.card.ac .inst{color:rgba(242,242,240,.6)}
+.card.ac .row{border-top-color:rgba(242,242,240,.2)}
+.card .pr{font-family:'Bluescreens';font-weight:400;font-size:clamp(48px,4vw,96px)!important;line-height:.85}
+.card.ac .pr{color:var(--or)}
+.inst{font:500 clamp(11px,.75vw,13px)/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.both{border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:clamp(24px,2.4vw,44px) 0}
+.inst2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,.9fr);gap:clamp(20px,2.4vw,48px);margin-top:var(--sp);align-items:start}
+.i-h{display:grid;gap:clamp(14px,1.4vw,24px)}
+.i-h .lead{font-size:clamp(16px,1.1vw,21px)}
+.i-c{display:grid;gap:clamp(14px,1.2vw,22px);padding-top:clamp(16px,1.4vw,24px);border-top:2px solid var(--ink)}
+.i-c h3{margin:0;font-family:'Bluescreens';font-weight:400;text-transform:uppercase;font-size:clamp(30px,2.4vw,56px);line-height:.88}
+.i-c dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0;font-size:clamp(15px,1.05vw,19px)}
+.i-c dt{font-weight:700;color:var(--or);text-transform:uppercase;letter-spacing:.06em;font-size:.85em;padding-top:.15em}
+.i-c dd{margin:0}
+.i-c .btn{justify-self:start}
+.tbd{display:inline-block;padding:2px 8px;background:rgba(255,78,0,.12);color:var(--or);font:500 .8em var(--mono);text-transform:uppercase}
+
+/* 14. офлайн — тёмно-зелёный разворот */
+.off{margin-top:var(--sp);padding:var(--sp) 0;background:var(--gr);color:#f2f2f0}
+.off .kk{border-top-color:#f2f2f0}.off .kk i{background:#f2f2f0}.off .kk:after,.off .mono,.off figcaption{color:rgba(242,242,240,.6)}
+.off figcaption{border-top-color:rgba(242,242,240,.25)}
+.off .lead,.off .txt{color:rgba(242,242,240,.75)}
+.off-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,120px);align-items:end}
+.off-h .lead{max-width:none;font-size:clamp(17px,1.25vw,24px)}
+.off .pf{background:radial-gradient(60% 50% at 70% 30%,rgba(255,78,0,.22),transparent 70%),linear-gradient(160deg,#0d5a41,#033627)}
+.off .pf:before{background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 1px,transparent 1px 14px)}
+.off .pf span{color:rgba(242,242,240,.6)}
+.mos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(10px,1vw,20px);margin-top:clamp(48px,5vw,100px)}
+.mos .m1{grid-column:1/span 7;grid-row:span 2}.mos .m1 .pf{aspect-ratio:auto;height:clamp(420px,50vw,960px)}
+.mos .m2,.mos .m3{grid-column:8/span 5}.mos .m2 .pf,.mos .m3 .pf{aspect-ratio:auto;height:calc(clamp(420px,50vw,960px)/2 - 30px)}
+.films{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,1.6vw,32px);margin-top:var(--sp);align-items:end}
+.f-t{display:grid;gap:16px}
+.f-t .big{font-size:clamp(20px,1.6vw,34px);color:#f2f2f0}
+.vid{position:relative;aspect-ratio:16/9;background:#022a1e;overflow:hidden}
+.vid:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 50% 50%,rgba(255,78,0,.25),transparent 70%)}
+.vid button{position:absolute;left:50%;top:50%;width:clamp(64px,5vw,96px);height:clamp(64px,5vw,96px);transform:translate(-50%,-50%);border-radius:50%;border:0;background:var(--or);cursor:pointer;transition:transform .3s var(--ease)}
+.vid button:hover{transform:translate(-50%,-50%) scale(1.08)}
+.vid button i{position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}
+.vid>span{position:absolute;left:14px;bottom:12px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(242,242,240,.7)}
+.vid.soon>span:after{content:" · ссылка скоро";color:var(--or)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.camp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,120px);margin-top:var(--sp);padding-top:clamp(24px,2.4vw,44px);border-top:2px solid #f2f2f0;align-items:start}
+.c-d{display:flex;align-items:flex-end;gap:16px}
+.c-d b{font-family:'Bluescreens';font-weight:400;font-size:clamp(160px,18vw,420px);line-height:.7;color:var(--or)}
+.c-d span{font-weight:700;font-size:clamp(18px,1.5vw,30px);line-height:1.1;text-transform:uppercase;letter-spacing:.04em;padding-bottom:8px}
+.c-t{display:grid;gap:clamp(14px,1.4vw,24px)}
+.c-t .h2{font-size:clamp(44px,4.4vw,110px)}
+.c-t .h2 em{color:var(--or)}
+.note2{padding:14px 18px;border-left:3px solid var(--or);background:rgba(255,255,255,.06);font-size:clamp(14px,1vw,18px);line-height:1.45}
+.ugl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,96px);margin-top:var(--sp);align-items:end}
+.ugl .pf{aspect-ratio:16/10}
+.ugl>div{display:grid;gap:clamp(14px,1.4vw,24px);padding-bottom:clamp(20px,2vw,40px)}
+.ugl .h2{font-size:clamp(40px,3.6vw,88px)}
+
+/* 15. приложение */
+#appx .app{margin-top:0}
+/* 16. FAQ */
+.faq-g{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(32px,5vw,120px);align-items:start}
+.faq-g .acc{margin-top:0}
+.faq-g .h{position:sticky;top:calc(var(--hh) + 24px)}
+
+
+.adv2 .av:nth-child(n+6){grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(14px,1.4vw,28px);align-content:start}
+.adv2 .av:nth-child(n+6) figure{grid-row:span 3}
+.adv2 .av:nth-child(n+6) h3{margin-top:0}
+@media (max-width:1100px){.hnav{display:none}}
+@media (max-width:1000px){.adv2 .av:nth-child(n+6){grid-column:auto;display:block}}
+/* адаптив v2 */
+@media (max-width:1000px){
+ .hero .cvl{display:none}
+ .verbs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .spd{grid-template-columns:1fr;gap:16px}
+ .spd figure,.spd .spt,.spd:nth-child(2n) figure,.spd:nth-child(2n) .spt{grid-column:1;grid-row:auto}
+ .spd .spt{padding:0}
+ .band{grid-template-columns:1fr 1fr}
+ .bi:nth-of-type(3){border-left:0;padding-left:0}
+ .bi:nth-of-type(n+3){border-top:1px solid var(--rule)}
+ .author .split{grid-template-columns:1fr;min-height:0}
+ .sp-img img{min-height:0;aspect-ratio:4/5}
+ .sp-txt{padding:clamp(40px,8vw,80px) var(--pad)}
+ .adv2{grid-template-columns:1fr 1fr}
+ .av0{grid-column:1/-1;grid-row:auto}.av0 figure>img,.av0 .pf{height:auto;aspect-ratio:4/5}
+ .wc{position:relative;top:auto}
+ .wc-in{grid-template-columns:1fr;min-height:0}
+ .wc figure,.wc-t{grid-column:1}
+ .wc figure .pf{min-height:0;aspect-ratio:16/10}
+ .wfoot{grid-template-columns:1fr;justify-items:start}
+ .gg2{grid-template-columns:1fr 1fr}
+ .g2:nth-child(n){transform:none!important}
+ .gst{grid-template-columns:1fr 1fr}
+ .gs:nth-child(1){grid-column:1/-1;grid-row:auto}.gs:nth-child(1) figure>img,.gs:nth-child(1) .pf{height:auto;aspect-ratio:4/5}
+ .mg .mh,.cur-t,.faq-g .h{position:static}
+ .cur,.faq-g,.off-h,.camp,.ugl{grid-template-columns:1fr}
+ .inst2{grid-template-columns:1fr}
+ .tar .grid{grid-template-columns:1fr}
+ .card{padding-right:0}
+ .card.ac{padding-left:clamp(20px,5vw,40px);padding-right:clamp(20px,5vw,40px)}
+ .mos .m1,.mos .m2,.mos .m3{grid-column:1/-1;grid-row:auto}
+ .mos .m1 .pf,.mos .m2 .pf,.mos .m3 .pf{height:auto;aspect-ratio:4/3}
+ .films{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+ .kk:after{display:none}
+ .hero .issue span:nth-child(3){display:none}
+ .fr2{grid-template-columns:1fr}
+ .gg2,.cur-p{grid-template-columns:1fr}
+ .gst{gap:28px 12px}.gs h3{font-size:22px}
+ .vb .pf span{display:none}
+ .adv2{grid-template-columns:1fr 1fr;gap:28px 12px}
+ .cu:nth-child(2){margin-top:0}
+ .wc-c{grid-template-columns:1fr}
+ .tar-h{flex-direction:column;align-items:flex-start}
+ .proj{grid-template-columns:repeat(3,1fr)}
+ .c-d b{font-size:clamp(120px,40vw,200px)}
+}
 </style>
 </head>
 <body>
@@ -563,85 +869,125 @@ body.cl .mk{background:none}
 
 <header class="hd" id="hd"><div class="in">
   <a href="#top" aria-label="MATERIUM"><img src="img/logo-mark.svg" alt="MATERIUM"></a>
+  <nav class="hnav" aria-label="Разделы"><a href="#who">Для кого</a><a href="#program">Как устроена Среда</a><a href="#people">Люди Среды</a><a href="#offline">Офлайн</a><a class="hcta" href="#price">Стать участником</a></nav>
   <button class="burg" id="burg" type="button" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
 </div></header>
 <div class="menu" id="menu"><div class="in">
   <nav>
     <a href="#who" style="transition-delay:.05s">Для кого</a>
-    <a href="#gain" style="transition-delay:.1s">Что получите</a>
-    <a href="#program" style="transition-delay:.15s">Программа</a>
-    <a href="#people" style="transition-delay:.2s">Люди Среды</a>
-    <a href="#results" style="transition-delay:.25s">Результаты</a>
-    <a href="#price" style="transition-delay:.3s">Тарифы</a>
+    <a href="#program" style="transition-delay:.1s">Как устроена Среда</a>
+    <a href="#people" style="transition-delay:.15s">Люди Среды</a>
+    <a href="#offline" style="transition-delay:.2s">Офлайн</a>
+    <a href="#price" style="transition-delay:.25s">Стать участником</a>
   </nav>
   <a class="btn" href="#price">Присоединиться к&nbsp;Среде</a>
 </div></div>
 
 <main>
-<!-- 1. ПЕРВЫЙ ЭКРАН -->
+<!-- 1. ОБЛОЖКА -->
 <section class="hero" id="top">
+  <p class="issue" data-r style="--d:.4s"><span>/ Среда MATERIUM</span><span>Сезон 2027</span><span>12 месяцев · 4 сезона</span></p>
   <h1 class="h ttl" data-split>Среда Materium</h1>
   <div class="gls" id="gls" aria-hidden="true"><canvas class="sh"></canvas><div class="fr"></div><canvas class="rim"></canvas></div>
   <canvas id="cv" aria-hidden="true"></canvas>
   <div class="slot" id="heroSlot" data-orb></div>
+  <ul class="cvl" aria-label="В номере">
+    <li data-r style="--d:.9s"><a href="#who"><b>04</b>Для кого</a></li>
+    <li data-r style="--d:1s"><a href="#people"><b>03</b>Люди Среды</a></li>
+    <li data-r style="--d:1.1s"><a href="#offline"><b>12</b>Офлайн</a></li>
+  </ul>
   <div class="foot">
-    <p class="sub" data-r style="--d:.6s">Создавайте то, во&nbsp;что верите, с&nbsp;теми, с&nbsp;кем вам по&nbsp;пути</p>
-    <div class="btns" data-r style="--d:.8s"><a class="btn" href="#price">Присоединиться к&nbsp;Среде</a><a class="btn q" href="#about">Как устроена Среда</a></div>
+    <p class="sub" data-r style="--d:.6s">Раскрывайте свою гениальность и&nbsp;меняйте жизнь день за&nbsp;днём</p>
+    <div class="btns" data-r style="--d:.8s"><a class="btn" href="#price">Присоединиться к&nbsp;Среде</a><a class="btn q" href="#program">Как устроена Среда</a></div>
   </div>
 </section>
 
-<!-- 1б. О ПРОГРАММЕ -->
+<!-- 2. МАНИФЕСТ, ГЛАГОЛЫ, ВЫ СМОЖЕТЕ -->
 <section class="intro sec" id="about"><div class="in">
-  <h2 class="h2" data-split style="font-size:clamp(44px,5.6vw,140px);max-width:14em">Раскрывайте свою <em>гениальность</em> и&nbsp;меняйте жизнь день за&nbsp;днём</h2>
-  <p class="big" data-rv style="margin-top:calc(var(--sp)*.8)">MATERIUM&nbsp;— среда для&nbsp;предпринимателей и&nbsp;создателей, которые хотят <em>превратить свой опыт и&nbsp;идеи в&nbsp;востребованные проекты</em>, <em>найти союзников</em> и&nbsp;<em>зарабатывать на&nbsp;том, что действительно интересно</em> им и&nbsp;нужно людям</p>
-  <h2 class="h2" id="introH" data-split style="margin-top:var(--sp);font-size:clamp(40px,4.4vw,104px)">В&nbsp;<em>Среде</em> вы&nbsp;сможете</h2>
-  <ul class="can" style="margin-top:clamp(16px,1.4vw,26px)">
-    <li data-r><i></i><span>Найти своё направление и&nbsp;понять, какую ценность вы&nbsp;можете создавать для&nbsp;других на&nbsp;ближайшие 5–10&nbsp;лет</span></li>
-    <li data-r style="--d:.08s"><i></i><span>Проверять идеи на&nbsp;практике и&nbsp;получать чёткую стратегию их&nbsp;монетизации в&nbsp;предпринимательском окружении, которое не&nbsp;купишь за&nbsp;деньги</span></li>
-    <li data-r><i></i><span>Найти «своих», чей опыт, связи и&nbsp;ресурсы кратно усилят ваши. <em>1+1=11&nbsp;— это про&nbsp;Среду</em></span></li>
-    <li data-r style="--d:.08s"><i></i><span>Понять, как продвигать свой продукт, коммуницировать с&nbsp;аудиторией и&nbsp;клиентами и&nbsp;выходить на&nbsp;новые рынки в&nbsp;условиях кризиса</span></li>
-  </ul>
-  <div class="facts">
-    <div class="fact" data-r><b>12</b><span>месяцев участия</span></div>
-    <div class="fact" data-r style="--d:.1s"><b>4</b><span>сезона</span></div>
-    <div class="fact" data-r style="--d:.2s"><b>Онлайн</b><span>Встречи с&nbsp;Марисабель и&nbsp;спикерами мирового уровня</span></div>
-    <div class="fact" data-r style="--d:.3s"><b>Офлайн</b><span>Резиденции на&nbsp;Бали и&nbsp;в&nbsp;Угличе, однодневный кемп на&nbsp;Бали в&nbsp;январе</span></div>
+  <p class="kk" data-r><span class="kslot" data-orb></span><b>01</b><i></i>Среда</p>
+  <p class="big man" data-rv>MATERIUM&nbsp;— среда для&nbsp;предпринимателей и&nbsp;создателей, которые хотят <em>превратить свой опыт в&nbsp;востребованные проекты</em> и&nbsp;<em>зарабатывать на&nbsp;том, что действительно нужно людям</em></p>
+  <div class="verbs">
+    <figure class="vb" data-r><div class="pf"><span>Фото · дыхание, воздух, простор</span></div><b>Дыши</b><figcaption>01</figcaption></figure>
+    <figure class="vb" data-r style="--d:.08s"><div class="pf"><span>Фото · жизнь, люди, встреча</span></div><b>Живи</b><figcaption>02</figcaption></figure>
+    <figure class="vb" data-r style="--d:.16s"><div class="pf"><span>Фото · тело, касание, музыка</span></div><b>Чувствуй</b><figcaption>03</figcaption></figure>
+    <figure class="vb" data-r style="--d:.24s"><div class="pf"><span>Фото · руки, работа, материя</span></div><b>Создавай</b><figcaption>04</figcaption></figure>
+  </div>
+  <h2 class="h2 canh" data-split>В&nbsp;<em>Среде</em> вы&nbsp;сможете</h2>
+  <div class="spds">
+    <article class="spd" data-r><figure><div class="pf"><span>Фото · человек на&nbsp;пороге нового направления</span></div><figcaption><span>01 / 04</span><span>Направление</span></figcaption></figure><div class="spt"><b>01</b><p>Найти своё направление и&nbsp;понять, какую ценность вы&nbsp;можете создавать для&nbsp;других на&nbsp;ближайшие <em>5–10&nbsp;лет</em></p></div></article>
+    <article class="spd" data-r><figure><div class="pf"><span>Фото · обсуждение идеи в&nbsp;кругу предпринимателей</span></div><figcaption><span>02 / 04</span><span>Практика</span></figcaption></figure><div class="spt"><b>02</b><p>Проверять идеи на&nbsp;практике и&nbsp;получать чёткую стратегию их&nbsp;монетизации в&nbsp;предпринимательском окружении, <em>которое не&nbsp;купишь за&nbsp;деньги</em></p></div></article>
+    <article class="spd" data-r><figure><div class="pf"><span>Фото · «свои»: группа участников вместе</span></div><figcaption><span>03 / 04</span><span>Свои</span></figcaption></figure><div class="spt"><b>03</b><p>Найти «своих», чей опыт, связи и&nbsp;ресурсы кратно усилят ваши. <em>1+1=11&nbsp;— это про&nbsp;Среду</em></p></div></article>
+    <article class="spd" data-r><figure><div class="pf"><span>Фото · выступление, выход к&nbsp;аудитории</span></div><figcaption><span>04 / 04</span><span>Рынок</span></figcaption></figure><div class="spt"><b>04</b><p>Понять, как продвигать свой продукт, коммуницировать с&nbsp;аудиторией и&nbsp;клиентами и&nbsp;<em>выходить на&nbsp;новые рынки</em> в&nbsp;условиях кризиса</p></div></article>
+  </div>
+  <div class="band" data-r>
+    <p class="band-h"><span>Формат участия</span><span>12 месяцев участия · 4 сезона</span></p>
+    <div class="bi"><b>12</b><span>месяцев участия</span></div>
+    <div class="bi"><b>4</b><span>сезона</span></div>
+    <div class="bi"><em>Онлайн</em><span>Встречи и&nbsp;воркшопы со&nbsp;спикерами мирового уровня</span></div>
+    <div class="bi"><em>Офлайн</em><span>Выезды и&nbsp;резиденции в&nbsp;России, Узбекистане и&nbsp;Индонезии (о.&nbsp;Бали)</span></div>
   </div>
 </div></section>
 
-<!-- 2. ПЕРЕХОД -->
+<!-- 3. ПЕРЕХОД -->
 <section class="mani"><div class="in">
   <div class="slot" data-orb></div><h2 class="big" data-rv>С&nbsp;кем вы&nbsp;будете создавать <em>свой следующий год?</em></h2>
 </div></section>
 
-<!-- 3. ДЛЯ КОГО -->
-<section class="who sec" id="who"><div class="in">
-  <div class="head">
-    <p class="lab" data-r>Для кого</p>
-    <h2 class="h" data-split><em>Среда</em> точно для&nbsp;вас, если…</h2>
-    <p class="lead" data-r>Выберите ситуацию, в&nbsp;которой узнаёте себя.<br>В&nbsp;Среду можно прийти с&nbsp;действующим бизнесом, новой идеей или&nbsp;вопросом о&nbsp;том, что создавать дальше.</p>
+<!-- 4. МАРИСАБЕЛЬ -->
+<section class="author sec" id="author"><div class="split">
+  <figure class="sp-img"><img src="img/marisabel-team.webp" alt="Марисабель" loading="lazy"><figcaption><span>Марисабель</span><span>Основатель MATERIUM</span></figcaption></figure>
+  <div class="sp-txt">
+    <p class="kk" data-r><span class="kslot" data-orb></span><b>02</b><i></i>Создатель Среды</p>
+    <h2 class="h" data-split>Марисабель</h2>
+    <p class="role" data-r>Визионер. Креатор. Продюсер.</p>
+    <p class="lead" data-r>20&nbsp;лет профессионального опыта, жизнь в&nbsp;15&nbsp;странах и&nbsp;проекты на&nbsp;пересечении культуры, бизнеса и&nbsp;будущего. В&nbsp;2021–2024 годах&nbsp;— ведущая и&nbsp;креативный продюсер программы «Культурный код» Школы управления СКОЛКОВО. Автор лаборатории и&nbsp;метода MATERIUM.</p>
+    <blockquote data-r>«Моя суперсила&nbsp;— искусство соединять людей, идеи, культуры, бизнесы и&nbsp;деньги. Всю жизнь я&nbsp;умела открывать двери, создавать неожиданные союзы и&nbsp;материализовывать большие замыслы. Сегодня я&nbsp;превращаю свою суперсилу в&nbsp;технологию. <em>Именно для&nbsp;этого я&nbsp;создаю Среду MATERIUM</em>»</blockquote>
+    <div class="proj" data-r>
+      <p class="mono">Проекты</p>
+      <figure><div class="pf"><span>Фото проекта</span></div><figcaption>«Культурный код», СКОЛКОВО</figcaption></figure>
+      <figure><div class="pf"><span>Фото проекта</span></div><figcaption>Лаборатория MATERIUM</figcaption></figure>
+      <figure><div class="pf"><span>Фото проекта</span></div><figcaption>Ассамблея MATERIUM</figcaption></figure>
+    </div>
   </div>
-  <div class="sxs" id="sxs" data-r></div>
 </div></section>
 
-<!-- 4. ЧТО ПОЛУЧИТЕ -->
+<!-- 5. ADVISORY BOARD -->
+<section class="sec" id="people"><div class="in">
+  <p class="kk" data-r><span class="kslot" data-orb></span><b>03</b><i></i>Люди Среды</p>
+  <div class="advtop">
+    <h2 class="h" data-split>Advisory Board <em>Среды</em></h2>
+    <p class="lead" data-r>Предприниматели, продюсеры и&nbsp;художники, которые смотрят на&nbsp;ваш проект и&nbsp;помогают увидеть его масштаб. Весь состав.</p>
+  </div>
+  <div class="adv2" id="adv"></div>
+</div></section>
+
+<!-- 6. ДЛЯ КОГО -->
+<section class="who sec" id="who"><div class="in">
+  <p class="kk" data-r><span class="kslot" data-orb></span><b>04</b><i></i>Для кого</p>
+  <h2 class="h" data-split><em>Среда</em> точно для&nbsp;вас, если:</h2>
+  <div class="wcs" id="wcs"></div>
+  <div class="wfoot" data-r><p class="big">В&nbsp;Среду можно прийти с&nbsp;действующим бизнесом, новой идеей или&nbsp;вопросом о&nbsp;том, что создавать дальше.</p><a class="btn" href="#price">Присоединиться к&nbsp;Среде</a></div>
+</div></section>
+
+<!-- 7. ЧТО ПОЛУЧИТЕ -->
 <section class="sec" id="gain"><div class="in">
-  <div class="head"><p class="lab" data-r>Результат</p><h2 class="h" id="gainH" data-split>Что вы&nbsp;получите в&nbsp;<em>Среде</em></h2></div>
-  <div class="gg" id="gTrack"></div>
+  <p class="kk" data-r><span class="kslot" data-orb></span><b>05</b><i></i>Результат</p>
+  <h2 class="h" data-split>Что вы&nbsp;получите в&nbsp;<em>Среде</em></h2>
+  <div class="gg2" id="gTrack"></div>
 </div></section>
 
 <section class="quote"><div class="in">
   <p class="big" data-rv><em>Аутентичность</em> помогает быть понятным другим. Из&nbsp;совместного опыта рождается <em>доверие</em>, из&nbsp;доверия&nbsp;— <em>сотрудничество</em>, а&nbsp;из&nbsp;сотрудничества могут вырасти <em>проекты, влияние и&nbsp;новые деньги</em></p>
 </div></section>
 
-<!-- 5. ПРОГРАММА -->
+<!-- 8. ПРОГРАММА -->
 <section class="sec" id="program"><div class="in">
+  <p class="kk" data-r><span class="kslot" data-orb></span><b>06</b><i></i>Программа</p>
   <div class="head">
-    <p class="lab" data-r>Программа</p>
     <h2 class="h" data-split>Что внутри <em>Среды</em></h2>
-    <p class="lead" data-r>Движение по&nbsp;методу MATERIUM, чтобы сделать свой проект востребованным, пойти в&nbsp;медийность и&nbsp;масштаб</p>
+    <p class="lead" data-r>В&nbsp;каждом сезоне вы&nbsp;развиваете свой проект по&nbsp;4&nbsp;направлениям. Начинаете с&nbsp;того, что важнее для&nbsp;вас прямо сейчас.</p>
   </div>
-  <div class="venn">
+<div class="venn">
     <div class="pic" data-r>
       <svg viewBox="0 0 600 560" role="img" aria-label="Три ДНК метода MATERIUM: ДНК человека, ДНК эпохи, ДНК бизнеса; в пересечении — MATERIUM, материализация">
         <g style="mix-blend-mode:multiply">
@@ -698,16 +1044,152 @@ body.cl .mk{background:none}
     </div>
   </div>
 
-  <div class="month"><div class="mg">
-    <div class="head mh">
-      <p class="lab" data-r>Ритм</p>
-      <h2 class="h2" id="monthH" data-split style="font-size:clamp(52px,6vw,150px)">Как устроена работа в&nbsp;течение каждого месяца</h2>
-      <p class="lead" data-r>Вас ждут:</p>
-    </div>
-    <ol class="fl" id="bento"></ol>
-  </div></div>
+  </div></section>
 
-  <div class="app">
+<!-- 9. SPECIAL GUESTS -->
+<section class="sec" id="guests"><div class="in">
+  <p class="kk" data-r><span class="kslot" data-orb></span><b>07</b><i></i>Special Guests и&nbsp;ведущие мастерских</p>
+  <div class="advtop">
+    <h2 class="h2 gh" data-split>Мой мир всегда был больше <em>одной&nbsp;страны</em></h2>
+    <p class="lead" data-r>В&nbsp;Среде встречаются разные картины мира: предпринимателей, продюсеров, художников и&nbsp;исследователей. Знакомьтесь с&nbsp;теми, кто умеет то, чему стоит поучиться, и&nbsp;смотрите на&nbsp;свою идею глазами людей с&nbsp;другим опытом.</p>
+  </div>
+  <div class="gst" id="gst"></div>
+</div></section>
+
+<!-- 10. РИТМ МЕСЯЦА -->
+<section class="sec month" id="month"><div class="in"><div class="mg">
+  <div class="head mh">
+    <p class="kk" data-r><span class="kslot" data-orb></span><b>08</b><i></i>Ритм</p>
+    <h2 class="h2" data-split style="font-size:clamp(52px,5.4vw,140px)">Как устроена работа в&nbsp;течение каждого месяца</h2>
+    <p class="lead" data-r>На&nbsp;входе&nbsp;— диагностика ролей и&nbsp;потенциала вашей идеи, проекта или&nbsp;бизнеса. Вы&nbsp;выбираете задачу на&nbsp;сезон, получаете рекомендации и&nbsp;знакомитесь со&nbsp;своей «шестёркой».</p>
+  </div>
+  <ol class="fl" id="bento"></ol>
+</div></div></section>
+
+<!-- 11. КУРАТОРЫ -->
+<section class="sec" id="curators"><div class="in cur">
+  <div class="cur-t">
+    <p class="kk" data-r><span class="kslot" data-orb></span><b>09</b><i></i>Кураторы и&nbsp;сопровождение</p>
+    <h2 class="h2" data-split style="font-size:clamp(44px,4.6vw,120px)">Расти в&nbsp;проекте с&nbsp;поддержкой тех, кто <em>понимает</em></h2>
+    <p class="lead" data-r>За&nbsp;каждым проектом стоит человек со&nbsp;своими сомнениями, решениями и&nbsp;отношениями с&nbsp;другими. С&nbsp;кураторами вы&nbsp;будете работать над&nbsp;тем, как слышать себя, проявлять своё авторство и&nbsp;взаимодействовать с&nbsp;людьми.</p>
+  </div>
+  <div class="cur-p" id="cur"></div>
+</div></section>
+
+<!-- 12. РЕЗУЛЬТАТЫ -->
+<section class="sec" id="results">
+  <div class="in"><p class="kk" data-r><span class="kslot" data-orb></span><b>10</b><i></i>Истории</p></div>
+  <div class="in ks-top">
+    <h2 class="h" data-split>Что говорят люди <em>MATERIUM</em></h2>
+    <div class="nav2"><button class="arr" type="button" id="kPrev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arr" type="button" id="kNext" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="ks" id="ks" tabindex="0" aria-label="Истории участников"></div>
+</section>
+
+<!-- 13. ТАРИФЫ -->
+<section class="tar sec" id="price"><div class="in">
+  <p class="kk" data-r><span class="kslot" data-orb></span><b>11</b><i></i>Тарифы</p>
+  <div class="tar-h">
+    <h2 class="h" data-split>Выберите формат участия</h2>
+    <p class="seats" data-r><b>100</b><span>Всего<br>мест</span></p>
+  </div>
+  <div class="grid">
+    <div class="card" data-r>
+      <div class="top"><h3>Сезон</h3><span class="dur">3&nbsp;месяца</span></div>
+      <p class="txt" style="color:var(--ink)">Для тех, кто хочет познакомиться с&nbsp;методом и&nbsp;людьми, выбрать задачу и&nbsp;начать работу в&nbsp;Среде.</p>
+      <p class="lab">Что входит</p>
+      <ul class="dots">
+        <li>Диагностика шести ролей и&nbsp;потенциала твоей идеи, проекта или бизнеса&nbsp;— на&nbsp;входе и&nbsp;по итогам сезона</li>
+        <li>Персональные рекомендации в&nbsp;приложении под&nbsp;твою задачу на&nbsp;сезон</li>
+        <li>3 воркшопа с&nbsp;Марисабель, 3 встречи лектория о&nbsp;культуре и&nbsp;предпринимательстве, 3 игровые лаборатории</li>
+        <li>Подбор шестёрки по&nbsp;результатам диагностики и&nbsp;задачам сезона. Еженедельные самостоятельные встречи по&nbsp;протоколам</li>
+        <li>Участие в&nbsp;Ассамблее в&nbsp;статусе «Создатель». Возможность представить проект и&nbsp;получить разбор от&nbsp;Advisory Board по&nbsp;специальной цене</li>
+      </ul>
+      <div class="row"><div><b class="pr">90&nbsp;000&nbsp;₽</b><small>Бронь места&nbsp;— 5&nbsp;000&nbsp;₽</small></div><a class="btn q" href="#popup:tarif1">Забронировать сезон</a></div>
+      <p class="inst">Доступна банковская рассрочка до&nbsp;12&nbsp;месяцев&nbsp;— от&nbsp;7&nbsp;500&nbsp;₽ в&nbsp;месяц</p>
+    </div>
+    <div class="card ac" data-r style="--d:.12s">
+      <div class="top"><h3>Год</h3><span class="dur">12&nbsp;месяцев</span></div>
+      <p class="txt" style="color:var(--ink)">Годовое участие: четыре сезона, чтобы узнать друг друга и&nbsp;создать устойчивые партнёрские отношения.</p>
+      <p class="lab">Что входит</p>
+      <ul class="dots">
+        <li>Диагностика шести ролей и&nbsp;потенциала твоей идеи, проекта или бизнеса&nbsp;— в&nbsp;начале и&nbsp;в&nbsp;конце каждого сезона</li>
+        <li>Персональные рекомендации в&nbsp;приложении под&nbsp;твою задачу на&nbsp;сезон. Индивидуальные сессии с&nbsp;командой MATERIUM&nbsp;— разбор результатов диагностики</li>
+        <li>12 воркшопов с&nbsp;Марисабель, 12 встреч лектория о&nbsp;культуре и&nbsp;предпринимательстве, 12 игровых лабораторий</li>
+        <li>Подбор шестёрки по&nbsp;ролям и&nbsp;задачам каждого сезона. Еженедельные самостоятельные встречи по&nbsp;протоколам</li>
+        <li>Участие в&nbsp;Ассамблее в&nbsp;статусе Special Guest. Возможность представить проект и&nbsp;получить разбор от&nbsp;Advisory Board</li>
+      </ul>
+      <div class="row"><div><b class="pr">290&nbsp;000&nbsp;₽</b><small>Бронь места&nbsp;— 10&nbsp;000&nbsp;₽</small></div><a class="btn" href="#popup:tarif2">Забронировать год</a></div>
+      <p class="inst">Доступна банковская рассрочка до&nbsp;24&nbsp;месяцев&nbsp;— около 12&nbsp;083&nbsp;₽ в&nbsp;месяц</p>
+    </div>
+  </div>
+  <div class="both" data-r>
+    <p class="lab">В&nbsp;оба тарифа входят</p>
+    <ul class="dots">
+        <li>Полный доступ к&nbsp;приложению MATERIUM на&nbsp;срок участия</li>
+        <li>Индивидуальные практики и&nbsp;личный дневник в&nbsp;приложении</li>
+        <li>Культурные маршруты MATERIUM и&nbsp;доступ к&nbsp;«Голому чату»</li>
+        <li>Возможность создать исследовательский хаб и&nbsp;запустить свою лабораторию</li>
+    </ul>
+  </div>
+
+  <div class="inst2" id="installment">
+    <div class="i-h">
+      <p class="mono" data-r>Рассрочка и&nbsp;способы оплаты</p>
+      <h2 class="h2" data-split>Доступна внутренняя и&nbsp;банковская <em>рассрочки</em></h2>
+      <p class="lead" data-r>Чтобы стать частью Среды, не&nbsp;нужно вносить всю сумму сразу. Вы&nbsp;можете разделить оплату сезона на&nbsp;12&nbsp;месяцев, а&nbsp;года&nbsp;— на&nbsp;24&nbsp;месяца и&nbsp;участвовать в&nbsp;программе ещё до&nbsp;первого взноса. Выбирайте полную оплату, банковскую рассрочку от&nbsp;наших партнёров или&nbsp;внутреннюю рассрочку MATERIUM.</p>
+    </div>
+    <div class="i-c" data-r>
+      <h3>Банковская рассрочка</h3>
+      <dl><dt>Сезон</dt><dd>до&nbsp;12 месяцев, от&nbsp;7&nbsp;500&nbsp;₽ в&nbsp;месяц</dd><dt>Год</dt><dd>до&nbsp;24 месяцев, около 12&nbsp;083&nbsp;₽ в&nbsp;месяц</dd></dl>
+      <p class="txt">Рассрочка доступна участникам из&nbsp;следующих стран: <span class="tbd">список уточняется</span></p>
+    </div>
+    <div class="i-c" data-r style="--d:.1s">
+      <h3>Внутренняя рассрочка</h3>
+      <p class="txt">Нужен другой график платежей? Можно разделить оплату напрямую с&nbsp;MATERIUM. Напишите нашей команде&nbsp;— обсудим вашу ситуацию и&nbsp;согласуем условия внутренней рассрочки.</p>
+      <a class="btn q" href="https://t.me/m/CJ7Efb3cOGYy" target="_blank" rel="noopener">Хочу внутреннюю рассрочку</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- 14. ОФЛАЙН -->
+<section class="off" id="offline"><div class="in">
+  <p class="kk" data-r><span class="kslot" data-orb></span><b>12</b><i></i>Офлайн</p>
+  <div class="off-h">
+    <h2 class="h" data-split>Офлайн&nbsp;— сердце <em>Среды</em></h2>
+    <p class="lead" data-r>Исследовать культурный код&nbsp;— действия из&nbsp;сердца длиною в&nbsp;жизнь. На&nbsp;наших живых встречах мы&nbsp;вместе создаём, исследуем, играем и&nbsp;проживаем новый человеческий, культурный и&nbsp;творческий опыт. Здесь можно узнать друг друга по-настоящему и&nbsp;почувствовать: «Это свои». Так рождаются доверие и&nbsp;желание создавать вместе.</p>
+  </div>
+  <div class="mos">
+    <figure class="m1" data-r><div class="pf"><span>Фото · Бали, встреча MATERIUM</span></div><figcaption><span>Бали</span><span>Индонезия</span></figcaption></figure>
+    <figure class="m2" data-r style="--d:.08s"><div class="pf"><span>Фото · Москва</span></div><figcaption><span>Москва</span><span>Россия</span></figcaption></figure>
+    <figure class="m3" data-r style="--d:.16s"><div class="pf"><span>Фото · Алтай</span></div><figcaption><span>Алтай</span><span>Россия</span></figcaption></figure>
+  </div>
+  <div class="films">
+    <div class="f-t" data-r><p class="mono">Смотреть фильмы MATERIUM</p><p class="big">Бали, Москва, Алтай&nbsp;— посмотрите фильмы о&nbsp;наших встречах и&nbsp;почувствуйте, что происходит, когда рядом собираются люди, которым интересно создавать новое.</p></div>
+    <div class="vid" data-r data-yt=""><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 01</span></div>
+    <div class="vid" data-r style="--d:.1s" data-yt=""><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 02</span></div>
+  </div>
+  <div class="camp">
+    <div class="c-d" data-r><b>17</b><span>января<br>Бали</span></div>
+    <div class="c-t">
+      <p class="mono" data-r>17 января · Бали</p>
+      <h3 class="h2" data-split>Один день в&nbsp;окружении <em>своих</em></h3>
+      <p class="lead" data-r>17&nbsp;января встречаемся на&nbsp;Бали на&nbsp;однодневном кемпе MATERIUM. Игра, музыка и&nbsp;влияние&nbsp;— через работу с&nbsp;телом и&nbsp;проявленностью, воркшопы, разговоры на&nbsp;камеру, перформанс и&nbsp;общую рефлексию.</p>
+      <p class="txt" data-r>С&nbsp;утра до&nbsp;вечера рядом с&nbsp;Марисабель, предпринимателями и&nbsp;создателями. Будем знакомиться, пробовать новое и&nbsp;проживать опыт, который хочется разделить со&nbsp;своими.</p>
+      <p class="note2" data-r>Участие в&nbsp;самом кемпе 17&nbsp;января бесплатно для&nbsp;участников Среды. Перелёт на&nbsp;Бали участник оплачивает самостоятельно.</p>
+    </div>
+  </div>
+  <div class="ugl">
+    <figure data-r><div class="pf"><span>Фото · дом MATERIUM в&nbsp;Угличе</span></div><figcaption><span>Углич</span><span>Резиденция MATERIUM</span></figcaption></figure>
+    <div data-r style="--d:.1s"><p class="mono">Резиденция</p><h3 class="h2">Резиденция в&nbsp;Угличе</h3><p class="lead">Резиденция MATERIUM в&nbsp;Угличе&nbsp;— собственный дом и&nbsp;пространство для&nbsp;живых встреч участников.</p></div>
+  </div>
+  <!-- Здесь будет блок с тарифом «Друг» (к 22 декабря) -->
+</div></section>
+
+<!-- 15. ПРИЛОЖЕНИЕ -->
+<section class="sec" id="appx"><div class="in">
+  <p class="kk" data-r><span class="kslot" data-orb></span><b>13</b><i></i>Между встречами</p>
+<div class="app">
     <div class="apph"><p class="lab" data-r>Между встречами</p><h2 class="h" data-split>Приложение <em>MATERIUM</em></h2></div>
     <div class="appg">
       <p class="big" data-r>Ваш профиль, идеи и&nbsp;знакомства остаются в&nbsp;одном пространстве, чтобы взаимодействие продолжалось между встречами.</p>
@@ -727,103 +1209,23 @@ body.cl .mk{background:none}
   </div>
 </div></section>
 
-<!-- 6. ADVISORY BOARD -->
-<section class="sec" id="people">
-  <div class="in">
-    <div class="advtop">
-      <div class="head">
-        <p class="lab" data-r>Спикеры</p>
-        <h2 class="h" id="advH" data-split>Advisory Board <em>Среды</em></h2>
-      </div>
-      <p class="lead" data-r>Мы&nbsp;соединяем вас с&nbsp;теми, кто строил большое: от&nbsp;Третьяковской галереи до&nbsp;агрохолдинга на&nbsp;45&nbsp;000 гектаров. Их&nbsp;взгляд на&nbsp;вашу идею проявит её&nbsp;масштаб и&nbsp;карту нелинейных ходов</p>
-    </div>
-    <div class="advg" id="adv" aria-label="Advisory Board"></div>
-  </div>
-</section>
-
-<!-- 7. РЕЗУЛЬТАТЫ -->
-<section class="sec" id="results">
-  <div class="in ks-top">
-    <div class="head"><p class="lab" data-r>Результаты</p><h2 class="h" id="casesH" data-split>Что говорят люди <em>MATERIUM</em></h2></div>
-    <div class="nav2"><button class="arr" type="button" id="kPrev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arr" type="button" id="kNext" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-  </div>
-  <div class="ks" id="ks" tabindex="0" aria-label="Истории участников"></div>
-</section>
-
-<!-- 8. АВТОР -->
-<section class="author sec" id="author"><div class="in grid">
-  <img src="img/marisabel-team.webp" alt="Марисабель" data-r>
-  <div>
-    <p class="lab" data-r>Создатель <em style="font-style:normal;color:var(--or)">Среды</em></p>
-    <h2 class="h" data-split>Марисабель</h2>
-    <p class="role" data-r>Визионер. Креатор. Продюсер.</p>
-    <blockquote data-r>«Моя задача&nbsp;— создавать среду для&nbsp;раскрытия вашей гениальности. Среду, где мы&nbsp;питаем друг друга, развиваемся, делаем новые проекты и&nbsp;вместе поддерживаем друг друга»</blockquote>
-    <p class="lead" data-r style="--d:.1s">Создатель культурных проектов федерального и&nbsp;международного масштаба. 13&nbsp;лет создаёт проекты, которые начинаются с&nbsp;образа будущего.</p>
-    <ul class="dots" data-r style="--d:.15s">
-      <li>Основательница LAB&nbsp;ABC&nbsp;— лаборатории стратегии, культуры и&nbsp;будущего</li>
-      <li>В&nbsp;2021–2024 годах&nbsp;— ведущая и&nbsp;креативный продюсер программы «Культурный код» Школы управления СКОЛКОВО</li>
-      <li>Автор лаборатории и&nbsp;метода MATERIUM</li>
-    </ul>
-  </div>
-</div></section>
-
-<!-- 9. ТАРИФЫ -->
-<section class="tar sec" id="price" style="padding-bottom:var(--sp)"><div class="in">
-  <div class="head">
-    <p class="lab" data-r>Тарифы</p>
-    <h2 class="h" id="priceH" data-split>Выберите формат участия</h2>
-  </div>
-  <div class="grid">
-    <div class="card" data-r>
-      <div class="top"><h3>Сезон</h3><span class="dur">3&nbsp;месяца</span></div>
-      <p class="txt" style="color:var(--ink)">Для тех, кто хочет познакомиться с&nbsp;методом и&nbsp;людьми, выбрать задачу и&nbsp;начать работу в&nbsp;Среде.</p>
-      <p class="lab">Что входит</p>
-      <ul class="dots">
-        <li>Диагностика шести ролей и&nbsp;потенциала твоей идеи, проекта или бизнеса&nbsp;— на&nbsp;входе и&nbsp;по итогам сезона</li>
-        <li>Персональные рекомендации в&nbsp;приложении под&nbsp;твою задачу на&nbsp;сезон</li>
-        <li>3 воркшопа с&nbsp;Марисабель, 3 встречи лектория о&nbsp;культуре и&nbsp;предпринимательстве, 3 игровые лаборатории</li>
-        <li>Подбор шестёрки по&nbsp;результатам диагностики и&nbsp;задачам сезона. Еженедельные самостоятельные встречи по&nbsp;протоколам</li>
-        <li>Участие в&nbsp;Ассамблее в&nbsp;статусе «Создатель». Возможность представить проект и&nbsp;получить разбор от&nbsp;Advisory Board по&nbsp;специальной цене</li>
-      </ul>
-      <div class="row"><div><b class="mk">90&nbsp;000&nbsp;₽</b><small class="mk">Бронь места&nbsp;— 5&nbsp;000&nbsp;₽</small></div><a class="btn q" href="#popup:tarif1">Войти на&nbsp;сезон</a></div>
-    </div>
-    <div class="card ac" data-r style="--d:.12s">
-      <div class="top"><h3>Год</h3><span class="dur">12&nbsp;месяцев</span></div>
-      <p class="txt" style="color:var(--ink)">Годовое участие: четыре сезона, чтобы узнать друг друга и&nbsp;создать устойчивые партнёрские отношения.</p>
-      <p class="lab">Что входит</p>
-      <ul class="dots">
-        <li>Диагностика шести ролей и&nbsp;потенциала твоей идеи, проекта или бизнеса&nbsp;— в&nbsp;начале и&nbsp;в&nbsp;конце каждого сезона</li>
-        <li>Персональные рекомендации в&nbsp;приложении под&nbsp;твою задачу на&nbsp;сезон. Индивидуальные сессии с&nbsp;командой MATERIUM&nbsp;— разбор результатов диагностики</li>
-        <li>12 воркшопов с&nbsp;Марисабель, 12 встреч лектория о&nbsp;культуре и&nbsp;предпринимательстве, 12 игровых лабораторий</li>
-        <li>Подбор шестёрки по&nbsp;ролям и&nbsp;задачам каждого сезона. Еженедельные самостоятельные встречи по&nbsp;протоколам</li>
-        <li>Участие в&nbsp;Ассамблее в&nbsp;статусе Special Guest. Возможность представить проект и&nbsp;получить разбор от&nbsp;Advisory Board</li>
-      </ul>
-      <div class="row"><div><b class="mk">290&nbsp;000&nbsp;₽</b><small class="mk">Бронь места&nbsp;— 10&nbsp;000&nbsp;₽</small></div><a class="btn" href="#popup:tarif2">Присоединиться на&nbsp;год</a></div>
-    </div>
-  </div>
-  <div class="both" data-r>
-    <p class="lab">В&nbsp;оба тарифа входят</p>
-    <ul class="dots">
-        <li>Полный доступ к&nbsp;приложению MATERIUM на&nbsp;срок участия</li>
-        <li>Индивидуальные практики и&nbsp;личный дневник в&nbsp;приложении</li>
-        <li>Культурные маршруты MATERIUM и&nbsp;доступ к&nbsp;«Голому чату»</li>
-        <li>Возможность создать исследовательский хаб и&nbsp;запустить свою лабораторию</li>
-    </ul>
-    <p class="camp"><b>Кемп MATERIUM на&nbsp;Бали в&nbsp;январе</b> доступен участникам обоих тарифов. Билет приобретается отдельно.</p>
-  </div>
-  <div class="faq">
-    <div class="head"><p class="lab" data-r>Вопросы</p><h2 class="h" data-split id="faqH">FAQ</h2></div>
+<!-- 16. FAQ -->
+<section class="sec faq" id="faqs" style="padding-bottom:var(--sp)"><div class="in">
+  <p class="kk" data-r><span class="kslot" data-orb></span><b>14</b><i></i>Вопросы</p>
+  <div class="faq-g">
+    <h2 class="h" data-split>FAQ</h2>
     <ul class="acc" id="faq" data-r style="--d:.1s"></ul>
   </div>
 </div></section>
 
-<!-- 10. ФИНАЛ -->
+<!-- 17. ФИНАЛ -->
 <section class="fin" id="join"><div class="st">
   <h2 class="h ttl">Дом без&nbsp;границ</h2>
   <canvas id="cv2" aria-hidden="true"></canvas>
   <div class="slot" id="finSlot" data-orb></div>
   <div class="bar">
-    <p>Создавайте то, во&nbsp;что верите, с&nbsp;теми, с&nbsp;кем вам по&nbsp;пути</p>
+    <p>С&nbsp;кем вы&nbsp;будете создавать свой следующий год?</p>
+    <p>Ваша идея может быть гораздо больше, чем вы&nbsp;пока представляете. Приходите со&nbsp;своим замыслом, действующим проектом или&nbsp;вопросом о&nbsp;том, что создавать дальше. Будем создавать то, во&nbsp;что верим, с&nbsp;теми, с&nbsp;кем нам по&nbsp;пути.</p>
     <a class="btn" href="#price">Присоединиться к&nbsp;Среде</a>
   </div>
 </div></section>
@@ -856,54 +1258,28 @@ burg.addEventListener('click',()=>menu(!document.body.classList.contains('mo')))
 $$('#menu a').forEach(a=>a.addEventListener('click',()=>menu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 
-/* ДЛЯ КОГО */
-const WHO=[
- {t:'Вы&nbsp;построили бизнес, но&nbsp;хотите вернуть себе жизнь',a:'hub',p:['Большинство вопросов команды по-прежнему проходят через&nbsp;вас.','Вы&nbsp;боитесь отпустить контроль: кажется, без&nbsp;вашего участия всё развалится.','Даже в&nbsp;отпуске&nbsp;— с&nbsp;телефоном, на&nbsp;связи и&nbsp;в&nbsp;бесконечных согласованиях.','На&nbsp;новые идеи, близких и&nbsp;собственные интересы постоянно не&nbsp;хватает времени.','Вы&nbsp;умеете справляться с&nbsp;трудностями, но&nbsp;устали каждый раз вытягивать всё на&nbsp;себе.','Всё чаще возникает вопрос: «Я&nbsp;хотел создать бизнес ради свободы, почему теперь вся моя жизнь&nbsp;— работа в&nbsp;найме у&nbsp;самого себя?»'],
-  w:'Пересмотреть свою роль в&nbsp;бизнесе, делегировать операционку команде, найти сильные кадры и&nbsp;получить опыт от&nbsp;собственников бизнеса с&nbsp;оборотами на&nbsp;миллионы долларов.'},
- {t:'Вы&nbsp;многого достигли, но&nbsp;больше не&nbsp;понимаете, ради чего двигаться дальше',a:'peak',p:['Привычные цели достигнуты, они не&nbsp;приносят радости, а&nbsp;истинно ваших, новых&nbsp;— нет.','Ещё один запуск или&nbsp;рост оборота уже не&nbsp;вызывают интереса.','Вы&nbsp;чувствуете, что можете больше, но&nbsp;пока не&nbsp;понимаете, в&nbsp;чём это «больше» заключается.','Накопили опыт в&nbsp;разных сферах и&nbsp;не&nbsp;знаете, как соединить его в&nbsp;одной идее, которая будет востребована.','Прежняя профессия или&nbsp;бизнес стали тесными, но&nbsp;бросать всё и&nbsp;начинать с&nbsp;нуля не&nbsp;хочется.','Хочется создать проект, который будет важен лично вам и&nbsp;принесёт пользу другим.'],
-  w:'Исследовать свои таланты, ценности и&nbsp;новые ориентиры на&nbsp;ближайшие 5–10&nbsp;лет, выбрать новое направление и&nbsp;понять, как монетизировать его на&nbsp;практике прямо сейчас.'},
- {t:'У&nbsp;вас есть идея, но&nbsp;она так и&nbsp;не&nbsp;стала прибыльным бизнесом',a:'idea',p:['Вы&nbsp;давно обдумываете замысел, но&nbsp;постоянно откладываете первый шаг.','Сложно объяснить другим, что именно вы&nbsp;хотите создать.','Непонятно, кому нужен будущий продукт и&nbsp;за&nbsp;что люди будут платить.','После чужой критики и&nbsp;негативного опыта вы&nbsp;сомневаетесь, стоит&nbsp;ли вообще продолжать.','Попали в&nbsp;капкан перфекционизма и&nbsp;доводите идею до&nbsp;совершенства, хотя ещё не&nbsp;проверили её&nbsp;с&nbsp;потенциальными клиентами.','За&nbsp;плечами&nbsp;— много обучений, но&nbsp;вы&nbsp;так и&nbsp;не&nbsp;переходите к&nbsp;последовательным действиям, которые принесут медийность, масштаб и&nbsp;деньги.'],
-  w:'Оформить идею в&nbsp;востребованный продукт, найти сильных людей в&nbsp;команду, обрести крутых партнёров или&nbsp;инвесторов, получить практическую стратегию монетизации и&nbsp;дорожную карту к&nbsp;желаемой точке&nbsp;Б.'},
- {t:'Есть крутой проект, но&nbsp;для&nbsp;масштаба не&nbsp;хватает людей и&nbsp;ресурсов',a:'net',p:['Вы&nbsp;видите, как развивать проект, но&nbsp;собственных компетенций уже недостаточно.','Приходится разбираться во&nbsp;всём самостоятельно.','Нужны партнёры, но&nbsp;непонятно, кого искать и&nbsp;как оценить совместимость.','Сложно объяснить ценность проекта людям, которых хотите привлечь.','Понимаете, что роль основателя должна меняться, но&nbsp;пока не&nbsp;знаете как, и&nbsp;остаётесь рабочей лошадкой.','Вы&nbsp;выросли, а&nbsp;ваше окружение нет. Не&nbsp;знаете, где искать сильных и&nbsp;«своих».'],
-  w:'Понять, как развивать проект на&nbsp;ближайшие 5–10&nbsp;лет, найти сильных людей в&nbsp;команду, обрести новых партнёров или&nbsp;инвесторов, получить бесценный опыт собственников бизнеса с&nbsp;вашей точкой&nbsp;Б&nbsp;— на&nbsp;практике.'}
-];
-const pt=(a,r)=>[(200+r*Math.cos(a)).toFixed(1),(200+r*Math.sin(a)).toFixed(1)];
-const ART={
- hub:()=>{let h='';for(let k=0;k<9;k++){const a=k/9*Math.PI*2-Math.PI/2,[x,y]=pt(a,140);h+=`<path d="M200 200 L${x} ${y}" stroke="#ff4e00" stroke-opacity=".35" stroke-width="2"/>`}for(let k=0;k<9;k++){const a=k/9*Math.PI*2-Math.PI/2,[x,y]=pt(a,140);h+=`<circle cx="${x}" cy="${y}" r="22" fill="url(#gM)"/>`}return h},
- peak:()=>{let h='<path d="M40 340 L360 340" stroke="#1b1b1b" stroke-opacity=".12" stroke-width="2"/>';[[60,290],[130,240],[200,190],[270,140]].forEach(([x,y],i)=>{h+=`<rect x="${x}" y="${y}" width="58" height="${340-y}" rx="6" fill="url(#gM)" opacity="${.55+i*.12}"/>`});h+='<g fill="none" stroke="#1b1b1b" stroke-opacity=".3" stroke-dasharray="4 7" stroke-width="2"><circle cx="330" cy="70" r="34"/><circle cx="262" cy="46" r="16"/></g>';return h},
- idea:()=>'<ellipse cx="200" cy="352" rx="76" ry="9" fill="#000" opacity=".05"/><path d="M144 350 L158 292 L242 292 L256 350 Z" fill="none" stroke="#1b1b1b" stroke-opacity=".3" stroke-dasharray="5 6" stroke-width="2"/><path d="M200 244 L200 286" stroke="#1b1b1b" stroke-opacity=".25" stroke-dasharray="4 6" stroke-width="2"/><g fill="none" stroke="#ff4e00" stroke-opacity=".45" stroke-width="2"><circle cx="200" cy="190" r="62"/><circle cx="200" cy="190" r="98" stroke-dasharray="3 8"/></g>',
- net:()=>{let h='<circle cx="200" cy="200" r="132" fill="none" stroke="#1b1b1b" stroke-opacity=".1" stroke-width="2"/>';const f=[0,2,5];for(let k=0;k<8;k++){const a=k/8*Math.PI*2-Math.PI/2,[x,y]=pt(a,132);h+=f.includes(k)?`<circle cx="${x}" cy="${y}" r="27" fill="url(#${k===2?'gG':'gM'})"/>`:`<circle cx="${x}" cy="${y}" r="25" fill="none" stroke="#1b1b1b" stroke-opacity=".3" stroke-dasharray="4 6" stroke-width="2"/>`}return h}
-};
-const sxs=$('#sxs'),DN='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
-sxs.innerHTML=WHO.map((s,i)=>`<div class="sx" style="--r:${i+1}"><button class="hb" type="button" aria-expanded="false"><span class="n">0${i+1}</span><b>${s.t}</b><i>${ARR}</i></button><div class="bd"><div><div class="bdi"><div class="bdh"><p class="lab">Узнаёте себя?</p><span class="art"><svg viewBox="0 0 400 400" aria-hidden="true">${ART[s.a]()}</svg></span></div><ul class="chk">${li(s.p.slice(0,3))}</ul><div class="more"><div><ul class="chk">${li(s.p.slice(3))}</ul></div></div><button class="mt" type="button">Ещё ${s.p.length-3} признака ${DN}</button><div class="why"><b>Зачем вам Среда</b>${s.w}<div><a class="btn" href="#price">Присоединиться к&nbsp;Среде</a></div></div></div></div></div></div>`).join('');
-const SX=$$('.sx'),wSlot=document.createElement('div');wSlot.className='slot';wSlot.setAttribute('data-orb','');
-const mobW=()=>innerWidth<=1000;
-const pickSit=(i,user)=>{const L=SX[i],mob=mobW(),open=mob&&user&&L.classList.contains('on')?-1:i;
- SX.forEach((x,j)=>{x.classList.toggle('on',j===open);x.firstChild.setAttribute('aria-expanded',j===open)});
- if(open>=0)SX[open].querySelector('.art').appendChild(wSlot);
- if(mob&&user&&open>=0)setTimeout(()=>{const t=L.getBoundingClientRect().top;if(t<70||t>innerHeight*.5)scrollBy({top:t-90,behavior:reduce?'auto':'smooth'})},reduce?0:280)};
-SX.forEach((x,i)=>{x.querySelector('.hb').addEventListener('click',()=>pickSit(i,true));x.querySelector('.mt').addEventListener('click',e=>{const a=x.classList.toggle('all');e.currentTarget.innerHTML=(a?'Свернуть ':'Ещё '+(WHO[i].p.length-3)+' признака ')+DN})});
-pickSit(0);
+/* типографика: неразрывные пробелы после коротких слов и перед тире */
+const T=s=>{for(let k=0;k<2;k++)s=s.replace(/(^|[\s(«])([а-яёА-ЯЁ]{1,2}|для|без|что|как|или|при|над|под|его|её|их)\s/g,'$1$2&nbsp;');return s.replace(/\s[-—]\s/g,'&nbsp;— ').replace(/(\d)\s(\d{3})/g,'$1&nbsp;$2').replace(/(\d)\s(₽|млн|лет|месяц)/g,'$1&nbsp;$2')};
+const PF=(t,c)=>`<div class="pf${c?' '+c:''}"><span>${t}</span></div>`;
 
-/* ЧТО ПОЛУЧИТЕ — горизонтальный скролл */
-const GI=[
- '<circle cx="40" cy="40" r="22" fill="url(#gP)"/><circle cx="40" cy="40" r="34" fill="none" stroke="#ff4e00" stroke-opacity=".35" stroke-width="1.5"/>',
- '<path d="M14 58h52" stroke="#1b1b1b" stroke-opacity=".15" stroke-width="1.5"/><circle cx="26" cy="46" r="10" fill="url(#gM)"/><circle cx="54" cy="30" r="14" fill="url(#gP)"/><path d="M34 42l10-8" stroke="#1b1b1b" stroke-opacity=".3" stroke-dasharray="3 4" stroke-width="1.5"/>',
- '<circle cx="28" cy="48" r="14" fill="url(#gM)"/><circle cx="52" cy="48" r="14" fill="url(#gM)"/><circle cx="40" cy="26" r="14" fill="url(#gP)"/>',
- (()=>{let h='';for(let k=0;k<6;k++){const a=k/6*Math.PI*2;h+=`<circle cx="${(40+24*Math.cos(a)).toFixed(1)}" cy="${(40+24*Math.sin(a)).toFixed(1)}" r="8" fill="url(#${k%3?'gM':'gG'})"/>`}return h+'<circle cx="40" cy="40" r="10" fill="url(#gP)"/>'})(),
- '<circle cx="26" cy="40" r="16" fill="url(#gM)"/><circle cx="54" cy="40" r="16" fill="url(#gP)" opacity=".9"/>',
- '<path d="M12 62 C30 60 34 30 66 18" fill="none" stroke="#1b1b1b" stroke-opacity=".25" stroke-dasharray="3 5" stroke-width="1.5"/><circle cx="14" cy="62" r="6" fill="url(#gM)"/><circle cx="64" cy="18" r="12" fill="url(#gP)"/>'
+/* ДЛЯ КОГО — три журнальные карточки: ситуация и что делаем */
+const WHO=[
+ {t:'Проект есть. Нужны люди, деньги и выход на новые возможности',ph:'Фото · участник представляет проект',a:'Вы хотите перейти от частных заказов к большим проектам, выйти на бренды, девелоперов или новые рынки. Но предложения и сметы не превращаются в договорённости, а для реализации не хватает партнёров, площадок, команды или финансирования. Вы знаете, что создавать, но пока не знаете, с кем и как сделать следующий шаг.',b:'В Среде вы сможете представить проект Advisory Board и участникам, сформулировать конкретный запрос, получить обратную связь и обсудить возможное сотрудничество. Не начинать поиск идеи заново, а работать с тем, что уже важно вам.'},
+ {t:'Всё получилось. А что дальше?',ph:'Фото · разговор, поиск нового направления',a:'Вы построили бизнес, вышли из операционки или сменили роль. Прежние цели достигнуты, но больше не увлекают. Идей много, выбрать свою не получается, а вопрос «Кто я теперь и что останется после меня?» занимает сильнее, чем очередная финансовая цель.',b:'В Среде вы будете исследовать свою аутентичность, пробовать новые роли и выбирать следующий проект, который будет актуален для вас и людей на ближайшие 5–10 лет.'},
+ {t:'Продукт не упакован, кому продвигать — непонятно',ph:'Фото · работа над продуктом в шестёрке',a:'Вы умеете делать своё дело, но пока непонятно, кому и как его предлагать: трудно объяснить ценность продукта, назначить цену и найти первых клиентов. Идеи откладываются, потому что кажутся «не востребованными», а без обратной связи сложно увидеть, за что вам действительно готовы платить.',b:'В Среде вы сможете сформулировать предложение, показать первую версию продукта и проверить, как люди понимают его ценность. Приходить с готовым проектом не обязательно: можно начать с идеи и вопроса о первом шаге.'}
 ];
+$('#wcs').innerHTML=WHO.map((w,i)=>`<article class="wc" style="--i:${i}"><div class="wc-in"><div class="wc-n"><b>0${i+1}</b><span>/ 03</span></div><figure>${PF(w.ph)}</figure><div class="wc-t"><h3>${T(w.t)}</h3><div class="wc-c"><div><p class="mono">Ситуация</p><p>${T(w.a)}</p></div><div><p class="mono or">Что делаем в&nbsp;Среде</p><p>${T(w.b)}</p></div></div></div></div></article>`).join('');
+
+/* ЧТО ПОЛУЧИТЕ — шесть результатов с фото */
 const GAIN=[
- ['Свой талант как&nbsp;основу проекта','Исследуете, в&nbsp;чём ваша сильная сторона, что вам интересно создавать и&nbsp;какую задачу других людей вы&nbsp;можете решить. Сформулируете направление, которое опирается на&nbsp;ваш опыт и&nbsp;аутентичность, и&nbsp;получите стратегию, благодаря которой сможете зарабатывать самые большие деньги в&nbsp;вашей жизни.'],
- ['Проверку идеи до&nbsp;больших вложений','В&nbsp;окружении предпринимателей и&nbsp;визионеров вы&nbsp;покажете пилотные идеи продукта, получите обратную связь и&nbsp;проверите предположения о&nbsp;ценности продукта ещё до&nbsp;вложений. Увидите, что стоит развивать, что изменить и&nbsp;какие вопросы ещё нужно проверить с&nbsp;клиентами.'],
- ['Способы монетизации','Рассмотрите, кто может платить за&nbsp;ваш продукт, за&nbsp;что именно и&nbsp;в&nbsp;каком формате. Проверите бизнес-гипотезы и&nbsp;наметите путь от&nbsp;идеи к&nbsp;продукту и&nbsp;дальнейшему развитию бизнеса.'],
- ['Людей и&nbsp;ресурсы для&nbsp;реализации','Определите, какого опыта, связей, площадок или&nbsp;других ресурсов вам не&nbsp;хватает. Будете знакомиться с&nbsp;участниками и&nbsp;обсуждать, какой вклад каждый может внести в&nbsp;совместный проект.'],
- ['Навык договариваться','На&nbsp;практике научитесь объяснять свой замысел, слышать других и&nbsp;обсуждать условия сотрудничества. Во&nbsp;встречах с&nbsp;сильным окружением, шестёрках и&nbsp;игровых лабораториях попробуете разные способы общения и&nbsp;перенесёте полезные решения в&nbsp;работу.'],
- ['Понятный маршрут на&nbsp;5–10&nbsp;лет','Зафиксируете исходную точку, выберете задачу и&nbsp;будете двигаться через практику, обсуждение и&nbsp;новые действия, опираясь на&nbsp;опыт людей с&nbsp;вашей точкой&nbsp;Б.']
+ ['Свой талант как основу проекта','То, что для вас естественно, может быть огромной ценностью для других, за которую готовы щедро платить. Вы увидите, на какие таланты, опыт и интересы опереться, чтобы усилить свой продукт и найти самый короткий путь к его масштабированию.','Фото · человек за любимым делом'],
+ ['Проверку идеи до больших вложений','Даже гениальную идею можно годами хранить в голове. В Среде вы покажете первые версии предпринимателям, создателям и экспертам международного уровня, получите обратную связь и поймёте, что развивать, что изменить и что проверить с клиентами.','Фото · питч перед экспертами'],
+ ['Способы монетизации','За что люди готовы платить вам уже сейчас? Рассмотрите аудиторию, ценность, цену и формат продукта, проверите бизнес-гипотезы и построите стратегию продвижения вашего продукта на 2027 год.','Фото · стратегическая сессия'],
+ ['Людей и ресурсы для реализации','Сформулируете, чего не хватает проекту: партнёров, команды, площадки, связей или другого опыта. В Среде вы найдёте людей, чьи возможности дополнят ваши.','Фото · знакомство участников'],
+ ['Навык договариваться','Большие замыслы материализуются вместе с другими людьми. На встречах, в «шестёрках» и игровых лабораториях будете учиться объяснять свою идею, слышать других и обсуждать конкретные условия сотрудничества.','Фото · игровая лаборатория'],
+ ['Свой вектор на ближайшие 5–10 лет','Определите, что хотите создавать дальше, на какие способности опираться и с кем двигаться. Выберете задачу и следующие шаги, чтобы большой замысел обрёл новую сильную форму и приносил вам деньги.','Фото · горизонт, взгляд вперёд']
 ];
-const gT=$('#gTrack');
-gT.innerHTML=GAIN.map((g,i)=>`<article class="gc" data-r style="--d:${(i%3*.08).toFixed(2)}s;--i:${i}"><div class="n"><span>0${i+1}</span><svg viewBox="0 0 80 80" aria-hidden="true">${GI[i]}</svg></div><h3>${g[0]}</h3><p class="txt">${g[1]}</p></article>`).join('');
+$('#gTrack').innerHTML=GAIN.map((g,i)=>`<article class="g2" data-r style="--d:${(i%3*.08).toFixed(2)}s"><figure>${PF(g[2])}<b>0${i+1}</b></figure><h3>${T(g[0])}</h3><p class="txt">${T(g[1])}</p></article>`).join('');
 
 /* СЕЗОНЫ */
 const SEAS=[
@@ -913,6 +1289,9 @@ const SEAS=[
  {n:'Культурный капитал',s:'',p:['Расширить круг идей и&nbsp;людей, на&nbsp;которые вы&nbsp;можете опереться в&nbsp;построении продукта с&nbsp;большой миссией','Культура, искусство и&nbsp;новые картины мира как источники проектных решений','Насмотренность и&nbsp;способность замечать возможности за&nbsp;пределами своей отрасли','Новые формы сотрудничества на&nbsp;пересечении бизнеса, культуры и&nbsp;творчества в&nbsp;окружении людей, в&nbsp;которое невозможно попасть случайно','Долгосрочный взгляд: какие проекты и&nbsp;образ жизни вы&nbsp;хотите создавать и&nbsp;монетизировать в&nbsp;ближайшие 5–10&nbsp;лет'],w:'Находите новых партнёров и&nbsp;единомышленников для&nbsp;развития своего проекта, чтобы создавать новое и&nbsp;востребованное вместе, усиливая друг друга.'}
 ];
 
+const SEAS_S=['Поймёте, что вы хотите создавать и на какие свои способности можете опереться. Сформулируете своё направление, которое сделаете востребованным в 2027 году, и критерии, по которым будете выбирать проекты и партнёров.','Придадите замыслу форму, которая станет востребована. Создаёте концепцию продукта на стыке миссии, вашей аутентичности и истинного запроса людей, за решение которого вам будут платить.','Построите стратегию продвижения и монетизации вашего продукта в условиях кризиса, которую сможете реализовать прямо сейчас, опираясь на опыт предпринимателей с вашей точкой Б.','Находите новых партнёров и единомышленников для развития своего проекта, чтобы создавать новое и востребованное вместе, усиливая друг друга.'];
+const SEAS_P=['Фото · диагностика, исследование себя','Фото · работа над концепцией продукта','Фото · стратегия и продюсирование','Фото · партнёры и единомышленники'];
+SEAS.forEach((x,i)=>{x.s=T(SEAS_S[i]);x.ph=SEAS_P[i];x.w=''});
 /* КОНТИНУУМ: среда-сфера, частицы по осям и по кругу коммуникации */
 const RAY={a:0,h:-1};
 (()=>{const cv=$('#cv3'),box=$('#cont'),x=cv.getContext('2d');const W=1000,H=720,C=[500,370],RR=250;
@@ -946,7 +1325,7 @@ const RAY={a:0,h:-1};
 })();
 const stabs=$('#stabs');
 stabs.insertAdjacentHTML('beforeend',SEAS.map((s,i)=>`<button class="st-b" type="button" role="tab" aria-selected="false"><span>Луч 0${i+1}</span><b>${s.n}</b></button>`).join(''));
-$('#panes').innerHTML=SEAS.map((s,i)=>`<div class="pane" role="tabpanel" aria-label="${s.n}"><div><h3 class="h2">${s.n}</h3>${s.s?`<p class="lead">${s.s}</p>`:''}${s.a?`<p class="rtag">${s.a}</p>`:''}<a class="btn" href="#price">Попасть в&nbsp;Среду</a></div>${s.p.length?`<div><ul class="dots">${li(s.p)}</ul>${s.w?`<div class="why"><b>С&nbsp;чем работаете</b>${s.w}</div>`:''}</div>`:''}</div>`).join('');
+$('#panes').innerHTML=SEAS.map((s,i)=>`<div class="pane" role="tabpanel" aria-label="${s.n}"><div><figure class="pane-f">${PF(s.ph)}<figcaption><span>Луч 0${i+1}</span><span>${s.n}</span></figcaption></figure><h3 class="h2">${s.n}</h3>${s.s?`<p class="lead">${s.s}</p>`:''}${s.a?`<p class="rtag">${s.a}</p>`:''}<a class="btn" href="#price">Попасть в&nbsp;Среду</a></div>${s.p.length?`<div><ul class="dots">${li(s.p)}</ul>${s.w?`<div class="why"><b>С&nbsp;чем работаете</b>${s.w}</div>`:''}</div>`:''}</div>`).join('');
 const sb=$$('.st-b'),panes=$$('.pane'),sFill=$('#sFill'),sSlot=$('#sSlot');let sCur=0;
 const ink=i=>{const b=sb[i],t=b.querySelector('b');const w=Math.min(b.offsetWidth-8,t.scrollWidth||b.offsetWidth);sFill.style.left=b.offsetLeft+'px';sFill.style.width=w+'px'};
 const season=(i,fromBtn)=>{sCur=i;sb.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});panes.forEach((p,j)=>p.classList.toggle('on',j===i));$$('#cont .ray,#cont .rl').forEach(r=>r.classList.toggle('on',+r.dataset.i===i));RAY.a=i;ink(i);stabs.scrollTo({left:Math.max(0,sb[i].offsetLeft-24),behavior:reduce?'auto':'smooth'});
@@ -959,49 +1338,75 @@ season(0);addEventListener('resize',()=>season(sCur));
 /* ФОРМАТЫ МЕСЯЦА */
 const ring=(n,r,cx,cy,rad,f)=>{let h='';for(let k=0;k<n;k++){const a=k/n*Math.PI*2-Math.PI/2;h+=`<circle cx="${(cx+rad*Math.cos(a)).toFixed(1)}" cy="${(cy+rad*Math.sin(a)).toFixed(1)}" r="${r}" fill="url(#${f(k)})"/>`}return h};
 const FMT=[
- {t:'Воркшопы с&nbsp;Марисабель',x:'Исследуете тему месяца и&nbsp;применяете её&nbsp;к&nbsp;своей задаче. После встречи у&nbsp;вас остаются материал для&nbsp;самостоятельной работы и&nbsp;вопросы для&nbsp;обсуждения в&nbsp;группе.',c:'w2',i:'<circle cx="60" cy="60" r="30" fill="url(#gP)"/><circle cx="60" cy="60" r="46" fill="none" stroke="#ff4e00" stroke-opacity=".3" stroke-width="1.5"/>'+ring(8,5,60,60,46,k=>'gM')},
- {t:'Лекторий MATERIUM',x:'Встречаетесь с&nbsp;приглашёнными экспертами и&nbsp;рассматриваете свою задачу через культуру, предпринимательство и&nbsp;опыт других дисциплин.',i:'<circle cx="60" cy="60" r="22" fill="url(#gM)"/><circle cx="60" cy="60" r="40" fill="none" stroke="#1b1b1b" stroke-opacity=".15" stroke-width="1.5"/><circle cx="60" cy="20" r="8" fill="url(#gP)"/>'},
- {t:'Игровые лаборатории',x:'Прокачиваете роли, которые вам рекомендуется усилить в&nbsp;результате входной диагностики. Проверяете варианты действий в&nbsp;игровой ситуации, прежде чем переносить их&nbsp;в&nbsp;свой проект.',i:'<circle cx="42" cy="60" r="22" fill="url(#gM)"/><circle cx="78" cy="60" r="22" fill="url(#gP)"/>'},
- {t:'Еженедельные встречи «шестёрки»',x:'Группа «своих» на&nbsp;сезон, с&nbsp;которой вы&nbsp;вместе работаете над&nbsp;продуктом, позиционированием, тестом гипотез, стратегией и&nbsp;конкретными шагами.',c:'w2 gr',tag:'Каждую неделю',i:ring(6,14,60,60,34,k=>k?'gM':'gP')},
- {t:'Индивидуальные практики и&nbsp;дневник',x:'Фиксируете наблюдения, проверяете выбранные действия и&nbsp;замечаете, что меняется в&nbsp;проекте и&nbsp;собственных решениях.',i:'<rect x="30" y="18" width="50" height="70" rx="8" fill="#fff" stroke="#1b1b1b" stroke-opacity=".2" stroke-width="1.5"/><path d="M42 38h26M42 50h26M42 62h16" stroke="#1b1b1b" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/><circle cx="82" cy="84" r="14" fill="url(#gP)"/>'},
- {t:'Участие в&nbsp;Ассамблеях',x:'Представляете результат работы за&nbsp;сезон и&nbsp;формулируете запрос к&nbsp;экспертам и&nbsp;участникам, где получаете обратную связь для&nbsp;следующего шага.',c:'w2',i:'<circle cx="60" cy="60" r="18" fill="url(#gP)"/>'+ring(10,7,60,60,40,k=>k%3?'gM':'gG')}
+ {t:'Воркшопы с Марисабель',x:'Берёте тему месяца и применяете её к своей задаче. Выходите с материалом для работы и вопросами, которые сможете обсудить со своими.',p:'Фото · Марисабель ведёт воркшоп'},
+ {t:'Лекторий MATERIUM',x:'Встречаетесь с приглашёнными экспертами и смотрите на свою задачу через культуру, предпринимательство и опыт других дисциплин.',p:'Фото · спикер общается с участниками'},
+ {t:'Игровые лаборатории',x:'Пробуете новые роли и варианты действий в игре, прежде чем переносить их в собственный проект.',p:'Фото · работа в игровой лаборатории'},
+ {t:'Встреча «шестёрки»',tag:'Каждую неделю',x:'Группа своих на сезон. Самостоятельно встречаетесь по протоколам, обсуждаете продукт, позиционирование, гипотезы и конкретные следующие шаги.',p:'Фото · встреча «шестёрки»'},
+ {t:'Индивидуальные практики и дневник',x:'Фиксируете наблюдения, пробуете выбранные действия и видите, что меняется в проекте и ваших решениях.',p:'Фото · дневник, практика'},
+ {t:'Ассамблея',tag:'В конце сезона',x:'Показываете, что создали, формулируете запрос к экспертам и участникам и получаете обратную связь. Формат представления проекта и разбора Advisory Board зависит от тарифа.',p:'Фото · представление проекта на Ассамблее'}
 ];
-$('#bento').innerHTML=FMT.map((f,i)=>`<li class="fr" data-r><svg class="ic" viewBox="0 0 120 120" aria-hidden="true">${f.i}</svg><div>${f.tag?`<span class="tag">${f.tag}</span>`:''}<h4>${f.t}${f.s?`<small>${f.s}</small>`:''}</h4><p class="txt">${f.x}</p></div></li>`).join('');
+$('#bento').innerHTML=FMT.map((f,i)=>`<li class="fr2" data-r><figure>${PF(f.p)}</figure><div><p class="mono"><b>0${i+1}</b>${f.tag?`<span class="tag">${f.tag}</span>`:''}</p><h4>${T(f.t)}</h4><p class="txt">${T(f.x)}</p></div></li>`).join('');
 
-/* ADVISORY BOARD — данные Ассамблеи */
+
+/* ADVISORY BOARD — обновлённый состав (ТЗ 2.0) */
 const ADV=[
- ['ppl-tregulova.webp','tregulova','Зельфира Трегулова','Москва','Искусствовед, куратор масштабных международных выставочных проектов. Создательница первых в&nbsp;России выставок-блокбастеров. Экс-генеральный директор Третьяковской галереи','Поможет увидеть масштаб идеи и&nbsp;понять, как представить её&nbsp;так, чтобы привлечь аудиторию, партнёров и&nbsp;деньги.'],
- ['ppl-anikina3.webp','anikina','Евгения Аникина','Дубай','Сооснователь EntSpace&nbsp;— экосистемы для&nbsp;компаний с&nbsp;оборотом от&nbsp;$1&nbsp;млн до&nbsp;$100&nbsp;млн. Архитектор предпринимательских образовательных программ, в&nbsp;том числе «СКОЛКОВО Практикум»','Поможет увидеть в&nbsp;вашей идее бизнес-логику, реакцию людей и&nbsp;слабые места, которые важно проверить.'],
- ['ppl-komarov.webp','komarov','Алексей Комаров','Дубай','Сооснователь EntSpace. Стратег по&nbsp;развитию бизнеса. Экс-ведущий проектной работы и&nbsp;игрового режима «СКОЛКОВО Практикум»','Поможет определить, на&nbsp;каком этапе находится ваша идея и&nbsp;какой следующий ход приведёт её&nbsp;к&nbsp;росту.'],
- ['ppl-nedostoev.webp','nedostoev','Павел Недостоев','Москва','Художник, креатор и&nbsp;предприниматель. Сооснователь PANTERRA, DEPARTAMENT, EVENT&nbsp;MBA, «Юности&nbsp;83» и&nbsp;Fonoteca Listening Bar','Поможет сохранить авторскую силу идеи, сделав её&nbsp;понятной аудитории и&nbsp;жизнеспособной для&nbsp;бизнеса.'],
- ['ppl-savchenko.webp','savchenko','Анастасия Савченко','Москва','Заместитель директора Департамента внешних коммуникаций Минпросвещения России','Поможет увидеть, как идея может стать значимой для&nbsp;большего числа людей и&nbsp;получить развитие через образование.'],
- ['ppl-german.webp','german','Анна Герман','Москва','Предприниматель, совладелец и&nbsp;директор агрохолдинга «Дары Малиновки». Развила бизнес от&nbsp;300 до&nbsp;45&nbsp;000 гектаров','Посмотрит на&nbsp;идею как на&nbsp;будущую систему: на&nbsp;чём она заработает и&nbsp;что позволит ей&nbsp;расти годами.'],
- ['ppl-ivanov2.webp','ivanov','Пётр Иванов','Красноярск','Предприниматель из&nbsp;Красноярска, основатель VISUVA&nbsp;S2&nbsp;— внедорожного суперкара','Поможет увидеть первый реальный ход от&nbsp;смелой гипотезы к&nbsp;продукту и&nbsp;людям, готовым в&nbsp;него поверить.'],
- ['ppl-shorgin.webp','shorgin','Георгий Шоргин','Москва','Креативный директор, куратор и&nbsp;стратег. Создавал проекты для&nbsp;Hermès, Cartier, Chanel, ЦУМа и&nbsp;«Цветного»','Поможет найти идее выразительную форму и&nbsp;стратегию воплощения, не&nbsp;потеряв её&nbsp;оригинальности.'],
- ['ppl-solo.webp','solo','Татьяна Соло','Санкт-Петербург','Предприниматель и&nbsp;энергокоуч, основатель Школы энергокоучинга, автор книг','Поможет увидеть, хватит&nbsp;ли автору идеи фокуса, энергии и&nbsp;способности вовлечь других.'],
- ['ppl-gerankin.webp','gerankin','Евгений Геранькин','Санкт-Петербург','Предприниматель и&nbsp;цифровой психолог, основатель Института цифровой психологии','Поможет увидеть, как собрать вокруг своей идеи сообщество и&nbsp;создать модель монетизации.']
+ ['Дария Бикбаева','Предприниматель, международный продюсер, автор книг. Эксперт в событийной индустрии и бизнес-творчестве.'],
+ ['Владимир Перельман','Ресторатор, предприниматель, основатель ресторанного холдинга Perelman People.'],
+ ['Андрей Фомин','Актёр, продюсер, креатор, создатель Andrey Fomin Production.'],
+ ['Мари Мирай','Артистка, певица, актриса, хореограф. Автор музыкально-поэтических проектов и перформансов.'],
+ ['Пётр Иванов','Девелопер, основатель автомобилестроительной компании VISUVA.','ppl-ivanov2.webp'],
+ ['Ангелина Николау','Художница, перформер, руфер с международной известностью. Героиня документального фильма Netflix Skywalkers: A Love Story (2024). Совершила восхождение на Empire State Building в Нью-Йорке.'],
+ ['Ангелина Поветьева','Современная художница, работающая с живописью и исследующая через искусство психологические состояния человека.']
 ];
-$('#adv').innerHTML=ADV.map((p,i)=>`<article class="sk" data-r style="--d:${(i%5*.06).toFixed(2)}s"><div class="ph1"><img src="img/${p[0]}" alt="${p[2]}" loading="lazy"><span class="loc">${p[3]}</span></div><h3>${p[2]}</h3><div class="idea"><span><img src="img/idea-${p[1]}.webp" alt="" loading="lazy"></span><p>${p[5]}</p></div><p class="rg">${p[4]}</p></article>`).join('');
+const face=(p,n)=>p?`<img src="img/${p}" alt="${n}" loading="lazy">`:PF('Портрет · '+n);
+$('#adv').innerHTML=ADV.map((p,i)=>`<article class="av${i?'':' av0'}" data-r style="--d:${(i%3*.06).toFixed(2)}s"><figure>${face(p[2],p[0])}<figcaption><span>Advisory Board</span><span>${String(i+1).padStart(2,'0')} / 07</span></figcaption></figure><h3>${p[0]}</h3><p>${T(p[1])}</p></article>`).join('');
+
+/* SPECIAL GUESTS И ВЕДУЩИЕ МАСТЕРСКИХ */
+const GST=[
+ ['Нина Урюпина','Предприниматель, бизнес-ментор, основательница IT-платформы «ИИ-команда». 15 лет в бизнесе, более 1 500 часов стратегических сессий с предпринимателями.'],
+ ['Наталья Ткачёва','Технологический предприниматель, эксперт по искусственному интеллекту, соосновательница AI MUSE Lab. «Женщина №1 в ИИ 2025 года».',0,'META MUSE'],
+ ['Георгий Шоргин','Креатор, куратор, стратег. Экс-креативный директор «Цветного», ЦУМа, Esentai Mall и агентства Glyph. Более 16 лет в международной креативной индустрии.','ppl-shorgin.webp'],
+ ['Гульнара Оспанова','Предприниматель, соосновательница JARDIN Design & Production в Казахстане. Автор проекта «Культурные территории Казахстана».','k10.webp'],
+ ['Мила Литвинская','Технологический предприниматель в образовании, продюсер образовательных проектов, основательница продюсерского центра.'],
+ ['Игорь Будников','Основатель Академии WelcomeBackHome и ювелирного бренда Bud-in-Love.'],
+ ['Наталья Будникова','Преподаватель йоги и медитации, автор образовательных программ для женщин, соосновательница ретритного центра «Дана» в Крыму.'],
+ ['Юлия Рублёва','Практикующий психолог, семейный терапевт, писательница. Член Международной ассоциации групповой психотерапии (IAGP).'],
+ ['Анна Лейфилд','Креативный предприниматель, продюсер, куратор, основательница BEYOND Festival. Создательница международных креативных пространств и сообществ в Лондоне, Мумбаи и Кейптауне.'],
+ ['Дари Малаховская','Терапевт, исследователь, основательница проекта «Союз с собой», автор метода «Точка выбора».'],
+ ['Анастасия Филатова','Партнёр и генеральный продюсер SILA SVETA, международной студии мультимедийного искусства и иммерсивных шоу. Генеральный продюсер церемонии закрытия чемпионата мира по футболу FIFA 2022 в Катаре.'],
+ ['Яна Блиндер','Певица, композитор, автор песен, участница проекта «Голос». Соавтор международного музыкального проекта Los Havtanos совместно с Евгением Хавтаном и кубинскими музыкантами.'],
+ ['Юлия Белоусова','Куратор, продюсер, стратег культурных проектов. Работает с международными художественными институциями, создаёт арт-резиденции и культурные коллаборации.']
+];
+$('#gst').innerHTML=GST.map((p,i)=>`<article class="gs" data-r style="--d:${(i%4*.06).toFixed(2)}s"><figure>${face(p[2],p[0])}</figure><p class="mono">${String(i+1).padStart(2,'0')}${p[3]?' · '+p[3]:''}</p><h3>${p[0]}</h3><p>${T(p[1].replace('&','&amp;'))}</p></article>`).join('');
+
+/* КУРАТОРЫ */
+const CUR=[
+ ['Анна Каменец','Психолог, эксперт по раскрытию аутентичности.','Психотерапия'],
+ ['Иван Ершов','Коуч, основатель школы глубинного лидерства в Москве.','Коучинг и метанавыки']
+];
+$('#cur').innerHTML=CUR.map((p,i)=>`<article class="cu" data-r style="--d:${(i*.1).toFixed(2)}s"><figure>${PF('Портрет · '+p[0])}</figure><p class="mono"><span>Куратор 0${i+1}</span><span class="or">${p[2]}</span></p><h3>${p[0]}</h3><p>${T(p[1])}</p></article>`).join('');
+
+/* ВИДЕО: плеер подставляет YouTube по клику (ссылки появятся в data-yt) */
+$$('.vid').forEach(v=>v.querySelector('button').addEventListener('click',()=>{const id=(v.dataset.yt||'').trim();if(!id){v.classList.add('soon');return}
+ v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Фильм MATERIUM" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;v.classList.add('play')}));
 const carousel=(ks,pv,nx)=>{const step=()=>ks.firstElementChild.offsetWidth+24;const upd=()=>{pv.disabled=ks.scrollLeft<4;nx.disabled=ks.scrollLeft>ks.scrollWidth-ks.clientWidth-4};
  pv.addEventListener('click',()=>ks.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'}));nx.addEventListener('click',()=>ks.scrollBy({left:step(),behavior:reduce?'auto':'smooth'}));
  ks.addEventListener('scroll',upd,{passive:true});ks.addEventListener('keydown',e=>{if(e.key==='ArrowRight')nx.click();if(e.key==='ArrowLeft')pv.click()});upd();addEventListener('resize',upd)};
 
 /* РЕЗУЛЬТАТЫ: 12 историй; у кого нет фото — мраморный объект на круге */
 const K=[
- {f:'k09.webp',n:'Пётр Иванов',r:'основатель компании Visuva',a:'Локальный предприниматель из&nbsp;Красноярска',b:'Федеральный визионер, который объединяет людей, капитал и&nbsp;технологии. Закрыл сделку на&nbsp;140&nbsp;млн&nbsp;₽'},
- {f:'k07.webp',n:'Вера Прадченко',r:'основательница доставки еды и&nbsp;сети ресторанов «Важная рыба», Санкт-Петербург',a:'Полностью отождествляла себя с&nbsp;бизнесом',b:'Поставила себя в&nbsp;центр жизни, вышла из&nbsp;операционного управления и&nbsp;создаёт новую форму самореализации'},
- {f:'k10.webp',n:'Гульнара Оспанова',r:'сооснователь бюро ландшафтного дизайна',a:'Успешная предпринимательница',b:'Создательница национального Парка скульптур в&nbsp;Казахстане. Масштаб проектов вырос в&nbsp;4&nbsp;раза'},
- {f:'k08.webp',n:'Нелли Гранд',r:'серийный предприниматель, пять бизнесов',a:'Реализовала все материальные цели',b:'Проектирует вторую половину жизни через баланс материального и&nbsp;духовного, вышла из&nbsp;кризиса достигатора'},
- {o:'idea-b-mobius.webp',d:'#ff6a1f',n:'Наталья Вычегжанина',r:'руководитель закрытого бизнес-сообщества «Альфа-Групп»',a:'Объединяла людей вокруг статуса и&nbsp;профессиональных интересов',b:'Архитектор сообщества с&nbsp;культурной идентичностью, использует культурное проектирование'},
- {o:'idea-b-tower.webp',d:'#0b4a36',n:'Анна Димова',r:'основательница нескольких компаний',a:'Интуитивно соединяла бизнес и&nbsp;творчество',b:'Визионер, мыслящий категориями среды и&nbsp;культурного влияния. Создала «Лабораторию визионеров»'},
- {o:'idea-balayants.webp',d:'#ff6a1f',n:'Вадим Балаянц',r:'основатель клубного посёлка «Искона Парк»',a:'Истощение и&nbsp;потеря веры в&nbsp;собственное видение',b:'Вернул внутреннюю опору, автор социально-экономической модели «Арктория», разрабатывает IT-платформу для&nbsp;сообществ'},
- {o:'idea-tyurina.webp',d:'#0b4a36',n:'Алина Тюрина',r:'предприниматель, инвестор',a:'Глубокий переход и&nbsp;кризис смыслов',b:'Визионер, который хочет, чтобы технологии освобождали человека для&nbsp;творчества и&nbsp;любви. Совладелица «Робота Володи»'},
- {o:'idea-b-city.webp',d:'#ff6a1f',n:'Алексей Мальцев',r:'собственник строительного бизнеса',a:'Строил качественные объекты',b:'Создатель среды, который через архитектуру, культуру и&nbsp;дизайн формирует новый образ жизни'},
- {o:'idea-b-station.webp',d:'#0b4a36',n:'Юлия Воликова',r:'основательница технологического стартапа Lumi',a:'Основательница функционального продукта',b:'Создала сильный бренд, сделала ребрендинг и&nbsp;перенесла фокус с&nbsp;поиска инвестиций на&nbsp;систему продаж'},
- {o:'idea-b-dome.webp',d:'#ff6a1f',n:'Ирина Ольшанникова',r:'предприниматель и&nbsp;финансовый стратег',a:'Эксперт, готовый отказаться от&nbsp;своей идеи',b:'Автор методологии управления личным капиталом. Запустила программу «Стратегия на&nbsp;миллион» и&nbsp;строит образовательный бизнес'},
- {o:'idea-kapitanov.webp',d:'#0b4a36',n:'Ирина Вахрушева',r:'предприниматель, ресторатор, основательница сети проектов',a:'Полностью погружена в&nbsp;операционное управление',b:'Передала управление операционному директору, создаёт пространство для&nbsp;жизни, семьи и&nbsp;новых проектов'}
+ {f:'k09.webp',n:'Пётр Иванов',r:'Основатель компании VISUVA',a:'Локальный предприниматель из Красноярска',b:'Федеральный визионер, который объединяет людей, капитал и технологии. Закрыл сделку на 140 млн ₽'},
+ {f:'k07.webp',n:'Вера Прадченко',r:'Основательница доставки еды и сети ресторанов «Важная рыба», Санкт-Петербург',a:'Полностью отождествляла себя с бизнесом',b:'Поставила себя в центр жизни, вышла из операционного управления и создаёт новую форму самореализации'},
+ {f:'k10.webp',n:'Гульнара Оспанова',r:'Соосновательница бюро ландшафтного дизайна',a:'Успешная предпринимательница с идеей общественного парка',b:'Создала концепцию Парка скульптур национального масштаба в Казахстане, собрала Advisory Board и начала подготовку материалов для государства и меценатов'},
+ {f:'k08.webp',n:'Нелли Гранд',r:'Серийный предприниматель, пять бизнесов',a:'Реализовала все материальные цели',b:'Проектирует вторую половину жизни через баланс материального и духовного, вышла из кризиса достигатора'},
+ {o:'idea-balayants.webp',n:'Вадим Балаянц',r:'Основатель клубного посёлка «Искона Парк»',a:'Истощение и потеря веры в собственное видение',b:'Вернул внутреннюю опору, автор социально-экономической модели «Арктория», разрабатывает IT-платформу для сообществ'},
+ {o:'idea-tyurina.webp',n:'Алина Тюрина',r:'Предприниматель, инвестор',a:'Глубокий переход и кризис смыслов',b:'Визионер, который хочет, чтобы технологии освобождали человека для творчества и любви. Совладелица «Робота Володи»'},
+ {o:'idea-b-city.webp',n:'Алексей Мальцев',r:'Собственник строительного бизнеса',a:'Строил качественные объекты',b:'Создатель среды, который через архитектуру, культуру и дизайн формирует новый образ жизни'},
+ {o:'idea-b-station.webp',n:'Юлия Воликова',r:'Основательница технологического стартапа Lumi',a:'Основательница функционального продукта',b:'Создала сильный бренд, сделала ребрендинг и перенесла фокус с поиска инвестиций на систему продаж'},
+ {o:'idea-b-dome.webp',n:'Ирина Ольшанникова',r:'Предприниматель и финансовый стратег',a:'Эксперт, готовый отказаться от своей идеи',b:'Автор методологии управления личным капиталом. Запустила программу «Стратегия на миллион» и строит образовательный бизнес'},
+ {o:'idea-kapitanov.webp',n:'Ирина Вахрушева',r:'Предприниматель, ресторатор, основательница сети проектов',a:'Полностью погружена в операционное управление',b:'Передала управление операционному директору, создаёт пространство для жизни, семьи и новых проектов'}
 ];
-$('#ks').innerHTML=K.map((k,n)=>`<article class="kc"><div class="pic${k.f?'':' av'}">${k.f?`<img class="ph0" src="img/${k.f}" alt="${k.n}" loading="lazy">`:`<span class="disc" style="background:${n%2?'#d6d6d2':'#e2e2de'}"></span><img class="obj" src="img/${k.o}" alt="" loading="lazy">`}</div><h3>${k.n}</h3><p class="role">${k.r}</p><div class="ba"><div class="b0"><span>Было</span><p>${k.a}</p></div><div class="b1"><span>Стало</span><p>${k.b}</p></div></div></article>`).join('');
+$('#ks').innerHTML=K.map((k,n)=>`<article class="kc"><div class="pic${k.f?'':' av'}">${k.f?`<img class="ph0" src="img/${k.f}" alt="${k.n}" loading="lazy">`:`<span class="disc"></span><img class="obj" src="img/${k.o}" alt="" loading="lazy">`}<span class="kn">${String(n+1).padStart(2,'0')} / ${K.length}</span></div><h3>${k.n}</h3><p class="role">${T(k.r)}</p><div class="ba"><div class="b0"><span>Было</span><p>${T(k.a)}</p></div><div class="b1"><span>Стало</span><p>${T(k.b)}</p></div></div></article>`).join('');
 {const ks=$('#ks'),pv=$('#kPrev'),nx=$('#kNext');const step=()=>ks.querySelector('.kc').offsetWidth+parseFloat(getComputedStyle(ks).columnGap||24);
  const upd=()=>{pv.disabled=ks.scrollLeft<4;nx.disabled=ks.scrollLeft>ks.scrollWidth-ks.clientWidth-4};
  pv.addEventListener('click',()=>ks.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'}));nx.addEventListener('click',()=>ks.scrollBy({left:step(),behavior:reduce?'auto':'smooth'}));
@@ -1009,13 +1414,13 @@ $('#ks').innerHTML=K.map((k,n)=>`<article class="kc"><div class="pic${k.f?'':' a
 
 /* FAQ */
 const FAQ=[
- ['Можно ли прийти без готовой идеи?','Да. Вы&nbsp;можете начать с&nbsp;вопроса о&nbsp;новом направлении, своём опыте и&nbsp;том, какую ценность хотите создавать.'],
- ['Нужно ли проходить сезоны строго по&nbsp;порядку?','Нет. Вы&nbsp;выбираете фокус по&nbsp;своей задаче и&nbsp;рекомендациям диагностики. К&nbsp;нужным материалам можно возвращаться в&nbsp;течение участия.'],
- ['Как устроена работа?','Общие воркшопы, лекторий и&nbsp;игровые лаборатории сочетаются с&nbsp;самостоятельными встречами шестёрки, индивидуальными практиками и&nbsp;действиями в&nbsp;своём проекте.'],
- ['Мне нужно бросать действующий бизнес?','Нет. В&nbsp;Среду можно прийти с&nbsp;действующим бизнесом и&nbsp;работать с&nbsp;конкретным вопросом его развития или&nbsp;с&nbsp;новым направлением.'],
- ['Будет&nbsp;ли у&nbsp;меня личное сопровождение Марисабель?','Основная работа организована через общие форматы и&nbsp;шестёрки. Индивидуальная работа с&nbsp;Марисабель не&nbsp;заявлена в&nbsp;составе этих тарифов.'],
- ['Что произойдёт после оплаты?','Вы&nbsp;получите инструкцию по&nbsp;входу в&nbsp;Среду и&nbsp;доступу к&nbsp;предусмотренным вашим тарифом материалам и&nbsp;форматам.']
-];
+ ['Можно ли прийти без готовой идеи?','Да. Приходите с вопросом о том, что создавать дальше. Вам не нужно сначала придумать идеальный проект, чтобы стать частью Среды: начнёте с диагностики и выберете задачу на сезон.'],
+ ['У меня уже есть проект. Мне подойдёт Среда?','Да. Приходите со своим делом и задачей, которая вас занимает: проверить новый продукт, найти другой ход или познакомиться с потенциальными партнёрами. Ваш опыт станет отправной точкой.'],
+ ['Среда гарантирует заказы, инвестиции или доход?','Нет. Мы организуем встречи, практики и обратную связь. Решения, договорённости и действия в проекте остаются за вами.'],
+ ['Будет ли у меня личное сопровождение Марисабель?','Основная работа организована через общие форматы и шестёрки. Индивидуальная работа с Марисабель не заявлена в составе этих тарифов.'],
+ ['Можно ли платить частями?','Да. Доступны банковская рассрочка от партнёров и внутренняя рассрочка MATERIUM. Сезон можно разделить на срок до 12 месяцев, год — до 24 месяцев по банковской программе. Напишите куратору, чтобы подобрать вариант.'],
+ ['Нужно ли отдельно покупать билет на кемп?','Нет. Сам кемп на Бали 17 января бесплатный для участников Среды. Перелёт оплачивается самостоятельно. По вопросам резиденций и проживания напишите куратору.']
+].map(f=>[T(f[0]),T(f[1])]);
 {const ul=$('#faq');ul.innerHTML=FAQ.map(f=>`<li><button class="tg" type="button" aria-expanded="false"><b>${f[0]}</b><i></i></button><div class="d"><div><p>${f[1]}</p></div></div></li>`).join('');
  ul.addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b)return;const L=b.parentNode,o=!L.classList.contains('on');L.classList.toggle('on',o);b.setAttribute('aria-expanded',o)});}
 
@@ -1027,8 +1432,6 @@ else(function rv(){for(const r of RV){const b=r.el.getBoundingClientRect();if(b.
 
 /* заголовки по словам + появления */
 $$('[data-split]').forEach(h=>{const parts=h.innerHTML.split(/\s+/);h.innerHTML=parts.map((w,i)=>`<span class="w" style="--d:${(i*.08).toFixed(2)}s"><span>${w}</span></span>`).join(' ');h.classList.add('sp')});
-['introH','gainH','monthH','advH','casesH','priceH','faqH'].forEach(id=>{const h=document.getElementById(id);if(h)h.insertAdjacentHTML('beforeend','<span class="hslot" data-orb></span>')});
-$('.author .role').insertAdjacentHTML('beforeend','<span class="hslot" data-orb></span>');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-v');io.unobserve(e.target)}}),{rootMargin:'0px 0px -4% 0px'});
 $$('[data-r],.sp,.venn .pic').forEach(el=>{if(el.closest('#top'))setTimeout(()=>el.classList.add('in-v'),reduce?0:300);else io.observe(el)});
 
@@ -1184,9 +1587,9 @@ function DotSphere(cv,o){
 }
 
 const S2=DotSphere($('#cv2'),{n:1500,nm:950,r:.25,rm:.4,rh:.27,cy:.5,cycle:7});
-let finVis=false,finP=0;new IntersectionObserver(e=>{finVis=e[0].isIntersecting;if(!finVis&&fin.getBoundingClientRect().top>0){document.body.style.backgroundColor='';$('#price').style.opacity=1;hd.classList.remove('dk')}},{rootMargin:'200px'}).observe(fin);
+let finVis=false,finP=0;new IntersectionObserver(e=>{finVis=e[0].isIntersecting;if(!finVis&&fin.getBoundingClientRect().top>0){document.body.style.backgroundColor='';$('#faqs').style.opacity=1;hd.classList.remove('dk')}},{rootMargin:'200px'}).observe(fin);
 (function loop2(now){if(finVis){const r=fin.getBoundingClientRect(),H=fin.offsetHeight-innerHeight;finP=H>0?cl(-r.top/H):1;
-  const bg=sm(cl((innerHeight*.9-r.top)/(innerHeight*.9)));document.body.style.backgroundColor='rgb('+mix(BG0,BG1,bg)+')';fin.style.setProperty('--gl',sm(cl((bg-.5)/.5)).toFixed(3));$('#price').style.opacity=1-bg*.9;
+  const bg=sm(cl((innerHeight*.9-r.top)/(innerHeight*.9)));document.body.style.backgroundColor='rgb('+mix(BG0,BG1,bg)+')';fin.style.setProperty('--gl',sm(cl((bg-.5)/.5)).toFixed(3));$('#faqs').style.opacity=1-bg*.9;
   hd.classList.toggle('dk',bg>.6&&r.bottom>innerHeight*.5);
   const join=sm(cl((finP-.32)/.22));S2.glow=join;
   fin.classList.toggle('on',finP>.5);
