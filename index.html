@@ -1122,6 +1122,113 @@ figcaption{display:block;border:0;padding:0;margin-top:12px;font:700 clamp(12px,
 }
 #mn#mn :is(.grs,.off,.ors2) :is(.lead,.txt){color:rgba(242,242,240,.78)}
 #mn#mn :is(.grs,.off,.ors2) .big{color:#f2f2f0}
+
+/* ===== v2.7: изящнее, тоньше, один акцент, крупные фото на полэкрана ===== */
+:root{--ink:#161616;--bg:#f6f6f4;--mute:#6b6b70;--t2:clamp(28px,2.4vw,40px)}
+body{font-weight:400}
+#mn#mn :is(h2,h3):is(.h,.h2),#mn#mn .canh{font:500 var(--t2)/1.08 'Plumb',-apple-system,sans-serif!important;letter-spacing:-.028em!important}
+#mn#mn :is(h2,h3):is(.h,.h2) em{color:inherit!important;font-style:normal}
+#mn#mn :is(.av,.gs,.cu,.kc,.i-c,.g2) h3,#mn#mn .wc h3,#mn#mn .fr2 h4,#mn#mn .card h3{font-weight:500!important;letter-spacing:-.02em!important}
+#mn#mn .big,#mn#mn .big.man,#mn#mn .mani .big,#mn#mn .wfoot .big,#mn#mn .quote .big{font-weight:500!important;letter-spacing:-.028em!important;line-height:1.14!important}
+#mn#mn .big em{color:inherit;opacity:.5;font-style:normal}
+em .wd,em .wd.on{color:inherit}
+#mn#mn .lead,#mn#mn .txt,.acc .d p{font-weight:400}
+#mn#mn .spt p{font-weight:500}
+.btn{font-weight:500;height:48px;padding:0 26px;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.btn.q{box-shadow:inset 0 0 0 1px rgba(22,22,22,.35)}
+/* цвет: чёрный, серый, белый; оранжевый только в кнопках, мелких метках и шаре */
+#mn#mn .spt b,#mn#mn .wc-nn,#mn#mn .fn b,#mn#mn .bi b,#mn#mn .bi em,#mn#mn .seats b,#mn#mn .c-d b,#mn#mn .vb>b,#mn#mn .card.ac .pr{color:inherit;font-weight:400}
+#mn#mn .spt b,#mn#mn .wc-nn,#mn#mn .fn b{opacity:.9}
+.spt p em,.wc-c .wl.or,.gs-b,.cu-d,.i-c dt{color:inherit}
+.wl.or,.gs-b,.cu-d{color:var(--or)!important;font-weight:500}
+.pf{background:linear-gradient(160deg,#e6e5e1,#d6d4cf)}
+.dks .pf,.grs .pf,.ors2 .pf{background:linear-gradient(160deg,#2b2b2a,#1f1f1e)}
+.off .pf{background:linear-gradient(160deg,#2b2b2a,#1d1d1c)}
+.band{background:var(--ink)}
+.bi:nth-of-type(3){background:transparent!important}
+.bi{border-color:rgba(255,255,255,.18)!important}
+.card.ac,.wc:nth-child(3) .wc-in{background:var(--ink)}
+.card.ac .pr{color:#fff}
+.grs,.ors2{background:var(--ink)}
+.ors.quote{background:var(--ink);color:#f2f2f0}
+.ors .wd{color:rgba(255,255,255,.28)}.ors .wd.on{color:#fff}
+.off{background:#111}
+.off .kk{display:none}
+.tbd{background:rgba(22,22,22,.06);color:var(--ink)}
+.fr2 .tag{background:var(--ink)}
+/* 0. манифест — разворот: фото на полэкрана + тёмная панель (как главная Dazed) */
+.hs{display:grid;grid-template-columns:3fr 2fr;min-height:92svh}
+.hs-f{margin:0;display:flex}
+.hs-f .pf{flex:1;aspect-ratio:auto;min-height:100%;height:auto}
+.hs-t{background:var(--ink);color:#f6f6f4;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:clamp(32px,5vw,96px) var(--pad) clamp(32px,5vw,96px) clamp(28px,3.4vw,64px)}
+.hs-t .big{font-size:clamp(24px,2.3vw,38px)!important;color:#f6f6f4;max-width:18em}
+.hs-t .wd{color:rgba(255,255,255,.28)}.hs-t .wd.on{color:#fff}
+.hs-t .big em{opacity:1}
+#about{padding-top:calc(var(--sp)*.9)}
+/* глаголы: полоса из четырёх высоких фото на всю ширину */
+.verbs{margin:0 calc(50% - 50vw) 0;gap:0;grid-template-columns:repeat(4,1fr)}
+.vb .pf{aspect-ratio:auto;height:min(84svh,760px)}
+.vb>b{font-weight:400;font-size:clamp(28px,3.2vw,52px);color:#fff;mix-blend-mode:normal;text-shadow:0 1px 30px rgba(0,0,0,.25);letter-spacing:-.01em}
+.vb:nth-child(2n)>b{color:#fff}
+.vb .pf{background:linear-gradient(160deg,#cfcdc8,#b9b6b0)}
+.vb:nth-child(2n) .pf{background:linear-gradient(160deg,#bdbbb5,#a7a49e)}
+.vb figcaption{display:none}
+.canh{margin-top:var(--sp)}
+/* Марисабель: тёмная панель, как у Dazed */
+.author .sp-txt{background:var(--ink);color:#f6f6f4}
+.author .sp-txt .lead,.author .sp-txt blockquote{color:rgba(246,246,244,.78)}
+.author blockquote{border-left-color:rgba(255,255,255,.35);font-weight:400}
+.author .sp-txt .role{color:rgba(246,246,244,.6)}
+.author blockquote em{color:#fff}
+.author .split{min-height:92svh}
+/* для кого и карточки: светлые, без акцентов */
+.wcs.rail .wc-in{background:#ecebe7}
+.wc-c p:not(.wl){opacity:1;color:var(--ink)}
+/* ритм месяца — лента из шести карточек с фото */
+#month .mg{display:block!important}
+#month .mg .mh{position:static;margin-bottom:clamp(8px,1vw,16px)}
+#month .mh .h2{font-size:var(--t2)!important;line-height:1.08!important}
+#month .fl{display:flex;gap:clamp(14px,1.4vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1*var(--pad));padding-right:var(--pad)}
+#month .fl::-webkit-scrollbar{display:none}
+#month .fr2{display:block;flex:0 0 clamp(260px,26vw,390px);scroll-snap-align:start;padding:0}
+#month .fr2 .pf{aspect-ratio:4/5}
+#month .fr2 figure{margin-bottom:14px}
+/* офлайн: три фото на всю ширину по 85% высоты экрана */
+.off .mos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:clamp(32px,3vw,56px) calc(50% - 50vw) 0}
+.off .mos .m1,.off .mos .m2,.off .mos .m3{grid-column:auto;grid-row:auto}
+.off .mos .pf{aspect-ratio:auto!important;height:min(86svh,820px)!important}
+.off .mos figure{position:relative}
+.off .mos figcaption{position:absolute;left:clamp(16px,1.6vw,28px);bottom:clamp(16px,1.6vw,28px);margin:0;color:#fff;font-weight:500;font-size:clamp(15px,1.2vw,19px);text-transform:none;letter-spacing:-.01em}
+.off .camp{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:var(--sp) calc(50% - 50vw) 0;padding:0;align-items:stretch}
+.camp-f{margin:0;display:flex}
+.camp-f .pf{flex:1;aspect-ratio:auto;height:auto;min-height:min(80svh,760px)}
+.camp .c-d{display:none}
+.camp .c-t{background:#f6f6f4;color:var(--ink);padding:clamp(32px,5vw,96px) var(--pad) clamp(32px,5vw,96px) clamp(28px,4vw,80px);align-content:center}
+.camp .c-t .lead,.camp .c-t .txt{color:var(--mute)}
+.camp .note2{background:rgba(22,22,22,.05);border-left-color:var(--ink);color:var(--ink)}
+.off .ugl{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 calc(50% - 50vw);align-items:stretch}
+.ugl figure{margin:0;display:flex}
+.ugl .pf{flex:1;aspect-ratio:auto;height:auto;min-height:min(70svh,640px)}
+.ugl figcaption{display:none}
+.ugl>div{background:#1d1d1c;padding:clamp(32px,5vw,96px) var(--pad) clamp(32px,5vw,96px) clamp(28px,4vw,80px);align-content:center}
+/* faq */
+.faq-g .acc li{border-color:rgba(22,22,22,.14)}
+.acc .tg b{font-weight:500;font-size:clamp(17px,1.35vw,22px)}
+@media (max-width:1000px){
+ .hs{grid-template-columns:1fr;min-height:0}
+ .hs-f .pf{aspect-ratio:4/5}
+ .verbs{grid-template-columns:1fr 1fr}
+ .vb .pf{height:62svh}
+ #month .fr2{flex-basis:70vw}
+ .off .mos{grid-template-columns:1fr}
+ .off .mos .pf{height:62svh!important}
+ .off .camp,.off .ugl{grid-template-columns:1fr}
+ .camp-f .pf,.ugl .pf{min-height:0;aspect-ratio:4/5}
+}
+#mn#mn .author .sp-txt .lead{color:rgba(246,246,244,.8)}
+#mn#mn .camp .c-t :is(.lead,.txt){color:var(--mute)}
+#mn#mn .camp .c-t .note2{color:var(--ink)}
+#mn#mn .ugl :is(.lead){color:rgba(246,246,244,.78)}
 </style>
 </head>
 <body>
@@ -1266,9 +1373,9 @@ figcaption{display:block;border:0;padding:0;margin-top:12px;font:700 clamp(12px,
 </section>
 
 <!-- 2. МАНИФЕСТ, ГЛАГОЛЫ, ВЫ СМОЖЕТЕ -->
+<section class="hs" id="hs"><figure class="hs-f"><div class="pf"><span>Фото · участники Среды</span></div></figure><div class="hs-t"><div class="kslot" data-orb></div><p class="big man" data-rv>MATERIUM&nbsp;— среда для&nbsp;предпринимателей и&nbsp;создателей, которые хотят <em>превратить свой опыт в&nbsp;востребованные проекты</em> и&nbsp;<em>зарабатывать на&nbsp;том, что действительно нужно людям</em></p></div></section>
+
 <section class="intro sec" id="about"><div class="in">
-  <div class="kslot" data-orb></div>
-  <p class="big man" data-rv>MATERIUM&nbsp;— среда для&nbsp;предпринимателей и&nbsp;создателей, которые хотят <em>превратить свой опыт в&nbsp;востребованные проекты</em> и&nbsp;<em>зарабатывать на&nbsp;том, что действительно нужно людям</em></p>
   <div class="verbs">
     <figure class="vb" data-r><div class="pf"><span>Фото · дыхание, воздух, простор</span></div><b>Дыши</b></figure>
     <figure class="vb" data-r style="--d:.08s"><div class="pf"><span>Фото · жизнь, люди, встреча</span></div><b>Живи</b></figure>
@@ -1531,6 +1638,7 @@ figcaption{display:block;border:0;padding:0;margin-top:12px;font:700 clamp(12px,
     <div class="vid" data-r style="--d:.1s" data-yt=""><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 02</span></div>
   </div>
   <div class="camp">
+    <figure class="camp-f" data-r><div class="pf"><span>Фото · кемп на Бали</span></div></figure>
     <div class="c-d" data-r><b>17</b><span>января<br>Бали</span></div>
     <div class="c-t">
             <h3 class="h2" data-split>Один день в&nbsp;окружении <em>своих</em></h3>
