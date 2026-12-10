@@ -1047,6 +1047,64 @@ figcaption{display:block;border:0;padding:0;margin-top:12px;font:700 clamp(12px,
  .bi b,.bi em{font-size:clamp(46px,14vw,76px)}
  .seats b{font-size:110px}
 }
+
+/* ===== v2.5: правки по комментариям v2-4 ===== */
+:root{--poster:clamp(48px,8.2vw,220px);--stmt:clamp(30px,4.2vw,110px)}
+#people .advtop .h{font-size:clamp(60px,11.5vw,300px)!important}
+.canh{font-size:var(--poster)!important}
+.big.man{font-size:clamp(26px,3.6vw,76px)}
+.spt b{font-size:clamp(70px,7vw,170px)}
+.spt p{font-size:clamp(20px,1.7vw,36px)}
+.wfoot .big{font-size:clamp(24px,2.9vw,64px)!important}
+.mani .big{font-size:var(--stmt)!important}
+.quote .big{font-size:clamp(30px,4.2vw,110px)}
+.c-t .h2,.ugl .h2,.inst2 .h2{font-size:clamp(40px,4.6vw,120px)!important}
+.author .sp-txt .h{font-size:clamp(56px,6.4vw,170px)!important}
+.seats b{font-size:clamp(90px,8vw,200px)}
+.bi b,.bi em{font-size:clamp(56px,6.2vw,170px)}
+/* белые отступы перед цветными блоками убраны */
+.grs,.ors2,.off{margin-top:0}
+.ors.quote{margin-top:0}
+.sec{padding-top:calc(var(--sp)*.85)}
+.dks,.grs,.ors2{padding-top:calc(var(--sp)*.85)}
+#gain{padding-top:calc(var(--sp)*1.2)}
+#faqs{padding-top:calc(var(--sp)*.4);padding-bottom:calc(var(--sp)*.4)}
+/* факты: третья ячейка чёрная */
+.bi:nth-of-type(3){background:var(--ink)}
+/* гости: ровная сетка */
+.gs.m h3{font-size:clamp(26px,2.1vw,52px)!important}
+.gs.g13{grid-column:span 3!important}
+.gst .gs:nth-child(4n+2){margin-top:clamp(24px,3vw,56px)}
+.gst .gs:nth-child(4n+4){margin-top:clamp(12px,1.5vw,28px)}
+.gs.g2,.gs.g3,.gs.g5{margin-top:0}
+/* ритм месяца: как в v2.1 */
+.mg{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;gap:clamp(32px,6vw,140px)}
+.mg .mh{position:sticky;top:calc(var(--hh) + 24px)}
+#month .mh .h2{font-size:clamp(52px,5.4vw,140px)!important;line-height:.9!important}
+#month .fr2 h4{font-size:clamp(21px,1.6vw,32px)}
+/* рассрочка: заголовок слева, карточки в ряд */
+.inst2{grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,48px);align-items:stretch}
+.i-h{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:end;column-gap:clamp(24px,5vw,120px)}
+.i-h .mono{grid-column:1/-1}
+.i-h .lead{max-width:none}
+.i-c{background:#e9e7e2;min-height:clamp(220px,18vw,360px);align-content:start}
+@media (max-width:1000px){
+ #month .mh .h2{font-size:clamp(46px,9vw,90px)!important}
+ .mg{grid-template-columns:1fr!important}
+ .mg .mh{position:static}
+ .i-h,.inst2{grid-template-columns:1fr}
+ .bi:nth-of-type(3){background:var(--ink)}
+}
+@media (max-width:700px){
+ :root{--poster:clamp(44px,13vw,100px);--stmt:clamp(28px,8.4vw,56px)}
+ #people .advtop .h{font-size:clamp(56px,15.5vw,120px)!important}
+ #month .mh .h2{font-size:clamp(40px,12vw,90px)!important}
+ .spt b{font-size:90px}.spt p{font-size:22px}
+ .big.man{font-size:28px}
+ .inst2 .h2{font-size:clamp(36px,10.5vw,70px)!important}
+ .gst .gs:nth-child(n){margin-top:0}
+ .wfoot .big{font-size:24px!important}
+}
 </style>
 </head>
 <body>
@@ -1662,7 +1720,7 @@ const GST=[
  ['Яна Блиндер','Певица, композитор, автор песен, участница проекта «Голос». Соавтор международного музыкального проекта Los Havtanos совместно с Евгением Хавтаном и кубинскими музыкантами.'],
  ['Юлия Белоусова','Куратор, продюсер, стратег культурных проектов. Работает с международными художественными институциями, создаёт арт-резиденции и культурные коллаборации.']
 ];
-const GSZ=['xl','m','m','l','l','l','m','xl','m','l','l','l','xl'];
+const GSZ=['m','m','m','m','m','m','m','m','m','m','m','m','m'];
 $('#gst').innerHTML=GST.map((p,i)=>`<article class="gs ${GSZ[i]} g${i+1}" data-r style="--d:${(i%3*.06).toFixed(2)}s"><figure>${face(p[2],p[0])}</figure><h3>${p[0]}</h3>${p[3]?`<p class="gs-b">${p[3]}</p>`:''}<p>${T(p[1].replace('&','&amp;'))}</p></article>`).join('');
 
 /* КУРАТОРЫ */
