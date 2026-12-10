@@ -1047,6 +1047,81 @@ figcaption{display:block;border:0;padding:0;margin-top:12px;font:700 clamp(12px,
  .bi b,.bi em{font-size:clamp(46px,14vw,76px)}
  .seats b{font-size:110px}
 }
+
+/* ===== v2.6: по рефу Dazed — гротескная типографика, поля 90px, ленты-слайдеры ===== */
+:root{--pad:clamp(20px,6.25vw,120px);--sp:clamp(64px,6vw,112px);--t2:clamp(28px,2.5vw,42px)}
+#mn#mn :is(h2,h3):is(.h,.h2),#mn#mn .canh{font:700 var(--t2)/1.04 'Plumb',-apple-system,sans-serif!important;letter-spacing:-.03em!important;text-transform:none!important;text-wrap:balance}
+#mn#mn :is(h2,h3):is(.h,.h2) em{font-style:normal;color:var(--or)}
+#mn#mn .sp-txt .h{font-size:clamp(34px,3.4vw,56px)!important}
+#mn#mn :is(.av,.gs,.cu,.kc,.i-c,.g2) h3,#mn#mn .wc h3,#mn#mn .fr2 h4{font:700 clamp(19px,1.6vw,24px)/1.12 'Plumb',sans-serif!important;letter-spacing:-.02em!important;text-transform:none!important;margin:14px 0 8px!important}
+#mn#mn .card h3{font:700 clamp(30px,2.5vw,40px)/1 'Plumb',sans-serif!important;letter-spacing:-.03em!important;text-transform:none!important}
+#mn#mn .wc h3{font-size:clamp(22px,2vw,30px)!important}
+#mn#mn .big,#mn#mn .big.man,#mn#mn .mani .big,#mn#mn .wfoot .big,#mn#mn .quote .big{font:700 clamp(24px,2.5vw,38px)/1.12 'Plumb',sans-serif!important;letter-spacing:-.03em!important;text-wrap:balance}
+#mn#mn .lead{font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:var(--mute);max-width:36em}
+#mn#mn .txt{font-size:clamp(15px,1.05vw,17px)}
+#mn#mn .spt b{font-size:clamp(44px,4vw,64px)}
+#mn#mn .spt p{font-size:clamp(17px,1.4vw,22px);font-weight:700}
+#mn#mn .wc-nn{font-size:clamp(48px,4.4vw,72px)}
+#mn#mn .bi b,#mn#mn .bi em{font-size:clamp(44px,5vw,84px)}
+#mn#mn .bi{min-height:clamp(160px,13vw,230px)}
+#mn#mn .seats b{font-size:clamp(60px,5vw,90px)}
+#mn#mn .c-d b{font-size:clamp(120px,12vw,200px)}
+#mn#mn .vb>b{font-size:clamp(28px,3vw,48px)}
+#mn#mn .card .pr{font-size:clamp(34px,2.8vw,48px)!important}
+.kslot{width:26px;height:26px;margin-bottom:18px}
+.rn{display:flex;justify-content:flex-end;gap:10px;margin:calc(-1*clamp(36px,3vw,52px)) 0 clamp(14px,1.4vw,24px)}
+.rn .arr{width:44px;height:44px}
+.grs .rn .arr,.ors2 .rn .arr{color:#f2f2f0;box-shadow:inset 0 0 0 1.5px rgba(242,242,240,.35)}
+.grs .rn .arr:hover{background:#f2f2f0;color:var(--ink)}
+.rail{display:flex!important;gap:clamp(14px,1.4vw,24px)!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1*var(--pad));padding-right:var(--pad);margin-top:clamp(24px,2.4vw,40px)}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:0 0 clamp(250px,22vw,330px)!important;scroll-snap-align:start;grid-column:auto!important;grid-row:auto!important;margin-top:0!important}
+.rail .av figure>img,.rail .av .pf,.rail .gs figure>img,.rail .gs .pf{aspect-ratio:4/5!important;height:auto!important;width:100%}
+.rail .av>p,.rail .gs>p{font-size:clamp(13px,.95vw,15px)!important;color:var(--mute);max-width:none}
+.grs .rail .av>p{color:rgba(242,242,240,.7)}
+.spds.rail>.spd{display:block;flex:0 0 clamp(260px,26vw,380px)!important}
+.spds.rail .spd figure{grid-column:auto}
+.spds.rail .spd .pf{aspect-ratio:4/5}
+.spds.rail .spt{padding:14px 0 0;display:grid;gap:8px}
+.wcs.rail>.wc{position:static!important;flex:0 0 clamp(300px,40vw,600px)!important}
+.wcs.rail .wc-in{display:flex;flex-direction:column;min-height:0;height:100%}
+.wcs.rail .wc figure{display:block}
+.wcs.rail .wc figure .pf{aspect-ratio:16/10;height:auto;min-height:0}
+.wcs.rail .wc-t{padding:clamp(20px,2vw,32px)}
+.wcs.rail .wc-c{grid-template-columns:1fr;gap:16px}
+.wcs.rail .wc-c p:not(.wl){font-size:clamp(14px,1vw,16px)}
+.verbs{gap:clamp(10px,1vw,18px)}
+.vb:nth-child(n){margin-top:0}
+.vb .pf{aspect-ratio:4/5}
+.g2:nth-child(n){transform:none!important}
+.gg2{gap:clamp(32px,3vw,56px) clamp(14px,1.4vw,24px)}
+.g2 .pf{aspect-ratio:3/2}
+.cur-p{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.4vw,24px)}
+.cu:nth-child(1),.cu:nth-child(2){grid-column:auto;margin-top:0}
+.cu:nth-child(1) .pf,.cu:nth-child(2) .pf{aspect-ratio:4/3}
+.cu-t>p:last-child{font-size:clamp(14px,1vw,16px)}
+.sec{padding-top:var(--sp)}
+.dks,.grs,.ors2{padding-top:var(--sp);padding-bottom:var(--sp)}
+#gain{padding-top:var(--sp)}
+.mani{padding:var(--sp) 0}
+.ors.quote{padding:var(--sp) 0;min-height:0}
+#faqs{padding-top:var(--sp);padding-bottom:var(--sp)}
+.hero .ttl{font-size:clamp(88px,17vw,360px)}
+@media (max-width:1000px){
+ .wcs.rail>.wc{flex-basis:78vw!important}
+ .cur-p{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+ :root{--t2:clamp(26px,7.4vw,34px)}
+ .rail>*{flex-basis:70vw!important}
+ .spds.rail>.spd{flex-basis:72vw!important}
+ .rn{margin-top:0}
+ #mn#mn .bi b,#mn#mn .bi em{font-size:clamp(38px,12vw,60px)}
+ #mn#mn .c-d b{font-size:clamp(100px,34vw,160px)}
+ #mn#mn .seats b{font-size:64px}
+}
+#mn#mn :is(.grs,.off,.ors2) :is(.lead,.txt){color:rgba(242,242,240,.78)}
+#mn#mn :is(.grs,.off,.ors2) .big{color:#f2f2f0}
 </style>
 </head>
 <body>
@@ -1177,7 +1252,7 @@ figcaption{display:block;border:0;padding:0;margin-top:12px;font:700 clamp(12px,
   <a class="btn" href="#price">Присоединиться к&nbsp;Среде</a>
 </div></div>
 
-<main>
+<main id="mn">
 <!-- 1. ОБЛОЖКА -->
 <section class="hero" id="top">
   <h1 class="h ttl" data-split>Среда Materium</h1>
@@ -1882,6 +1957,15 @@ let finVis=false,finP=0;new IntersectionObserver(e=>{finVis=e[0].isIntersecting;
   const f=S2.draw(now,{scale:.85+bg*.15});
   finSlot.style.top=(f.cy)+'px';fTtl.style.top=Math.max(innerHeight*.08,f.cy-f.R-fTtl.offsetHeight*.62)+'px';}
  requestAnimationFrame(loop2)})(performance.now());
+
+
+/* ленты-слайдеры (по рефу Dazed): стрелки над лентой */
+$$('#adv,#gst,.spds,#wcs').forEach(r=>{r.classList.add('rail');
+ r.insertAdjacentHTML('beforebegin','<div class="rn"><button class="arr" type="button" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arr" type="button" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>');
+ const [pv,nx]=r.previousElementSibling.querySelectorAll('button');const st=()=>r.firstElementChild.offsetWidth+24;
+ const upd=()=>{pv.disabled=r.scrollLeft<4;nx.disabled=r.scrollLeft>r.scrollWidth-r.clientWidth-4};
+ pv.addEventListener('click',()=>r.scrollBy({left:-st(),behavior:reduce?'auto':'smooth'}));nx.addEventListener('click',()=>r.scrollBy({left:st(),behavior:reduce?'auto':'smooth'}));
+ r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()});
 
 /* шар-проводник: выпадает из первого шара, проходит год, встраивается в финальный */
 {const orb=$('#slOrb'),ic=$('#slIc');
