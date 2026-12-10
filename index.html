@@ -806,6 +806,109 @@ figcaption{display:block;border:0;padding:0;margin-top:12px;font:700 clamp(12px,
 #gain{padding-bottom:0}
 .inst{font:500 clamp(13px,.85vw,15px)/1.5 'Plumb',sans-serif;letter-spacing:0;text-transform:none}
 .vid>span{display:none}
+
+/* ===== v2.2: плакатная типографика ===== */
+:root{--poster:clamp(72px,18.5vw,480px)}
+#who .h,#gain .h,#people .advtop .h,#program>.in>.head .h,#guests .gh,#month .mh .h2,#curators .cur-t .h2,#results .ks-top .h,#price .tar-h .h,#offline .off-h .h,.canh,#faqs .faq-g .h,.apph .h,#program .head .h2{font-size:var(--poster)!important;line-height:.8!important;letter-spacing:-.01em;text-wrap:balance}
+.author .sp-txt .h{font-size:clamp(72px,11vw,280px)!important;line-height:.8}
+.c-t .h2,.ugl .h2,.inst2 .h2{font-size:clamp(56px,9vw,230px)!important;line-height:.82}
+.canh{margin-top:var(--sp)}
+/* заголовок на всю ширину, текст под ним */
+.advtop,.off-h,.faq-g,.cur,.mg{grid-template-columns:1fr!important}
+.advtop .lead,.off-h .lead{justify-self:start;max-width:34em}
+.tar-h{flex-direction:column;align-items:flex-start;gap:clamp(20px,2vw,40px)}
+.cur-t,.mg .mh,.faq-g .h{position:static}
+.ks-top{flex-direction:column;align-items:flex-start;gap:clamp(20px,2vw,40px)}
+.faq-g .h{margin-bottom:clamp(24px,3vw,56px)}
+.head{max-width:none}
+.head .lead{max-width:34em}
+.kslot{margin-bottom:clamp(24px,2.4vw,48px)}
+/* разделы дышат */
+.sec{padding-top:calc(var(--sp)*1.15)}
+.dks{padding-top:calc(var(--sp)*1.15)}
+/* крупные фразы-плакаты */
+.big.man{font-size:clamp(34px,5.4vw,140px);line-height:1.02;max-width:none}
+.quote .big{font-size:clamp(40px,7.2vw,190px);line-height:1;max-width:none}
+.mani .big{font-size:clamp(52px,12vw,300px);line-height:.92}
+.wfoot .big{font-size:clamp(28px,3.6vw,90px)}
+.spt p{font-size:clamp(24px,2.6vw,60px)}
+.wc h3{font-size:clamp(44px,6vw,150px)}
+.g2 h3{font-size:clamp(24px,2.2vw,50px)}
+.fr2 h4{font-size:clamp(26px,2.4vw,56px)}
+.f-t .big{font-size:clamp(24px,2.4vw,56px)}
+.c-d b{font-size:clamp(200px,26vw,640px)}
+.av0 h3{font-size:clamp(64px,7vw,170px)}
+.gs:nth-child(1) h3{font-size:clamp(52px,5.2vw,130px)}
+.cu h3{font-size:clamp(40px,4vw,100px)}
+.kc h3{font-size:clamp(32px,2.8vw,64px)}
+.card h3{font-size:clamp(72px,7vw,170px)}
+.seats b{font-size:clamp(130px,14vw,340px)}
+.verbs .vb>b{font-size:clamp(44px,6.2vw,160px)}
+.bi b{font-size:clamp(110px,12vw,300px)}
+.bi em{font-size:clamp(48px,5vw,120px)}
+
+/* ===== мобильная ===== */
+@media (max-width:700px){
+ :root{--pad:20px;--sp:88px;--poster:clamp(60px,21.5vw,160px)}
+ body{font-size:17px}
+ .h,.h2{text-wrap:wrap}
+ #who .h,#gain .h,#people .advtop .h,#program>.in>.head .h,#guests .gh,#month .mh .h2,#curators .cur-t .h2,#results .ks-top .h,#price .tar-h .h,#offline .off-h .h,.canh,#faqs .faq-g .h,.apph .h,#program .head .h2{font-size:var(--poster)!important;line-height:.82!important;overflow-wrap:anywhere}
+ #month .mh .h2,#curators .cur-t .h2{font-size:clamp(46px,15vw,110px)!important}
+ .author .sp-txt .h{font-size:clamp(64px,22vw,150px)!important}
+ .c-t .h2,.ugl .h2,.inst2 .h2{font-size:clamp(46px,15.5vw,110px)!important}
+ .lead{font-size:19px;line-height:1.35}
+ .big.man{font-size:31px;line-height:1.08}
+ .quote .big{font-size:clamp(34px,10.4vw,70px)}
+ .mani .big{font-size:clamp(46px,14.5vw,100px)}
+ .kslot{width:30px;height:30px;margin-bottom:22px}
+ .hero .ttl{font-size:clamp(86px,29vw,200px);line-height:.78;white-space:normal;top:34%;padding:0 12px}
+ .hero .sub{white-space:normal;font-size:21px}
+ /* глаголы: 2 колонки лесенкой */
+ .verbs{grid-template-columns:1fr 1fr;gap:12px}
+ .vb:nth-child(2){margin-top:44px}.vb:nth-child(3){margin-top:0}.vb:nth-child(4){margin-top:44px}
+ .vb>b{font-size:clamp(34px,11.5vw,70px)}
+ .spds{gap:56px}
+ .spt b{font-size:100px}
+ .spt p{font-size:24px}
+ .band{grid-template-columns:1fr 1fr;padding:28px 22px;gap:28px 16px}
+ .bi b{font-size:92px}.bi em{font-size:38px}.bi span{font-size:14px}
+ .bi{border:0!important}
+ /* Марисабель */
+ .sp-txt{padding:48px 20px 56px}
+ .proj{grid-template-columns:repeat(3,1fr)}
+ .author blockquote{font-size:20px}
+ /* люди */
+ .adv2{grid-template-columns:1fr 1fr;gap:36px 12px}
+ .av h3{font-size:26px}.av0 h3{font-size:clamp(52px,17vw,100px)}
+ .av>p{font-size:14px}
+ .adv2 .av:nth-child(n+6){display:block}
+ .gst{grid-template-columns:1fr 1fr;gap:36px 12px}
+ .gs h3{font-size:22px}
+ .gs:nth-child(1) h3{font-size:clamp(46px,14vw,90px)}
+ .wc-in{padding:20px}
+ .wc h3{font-size:clamp(40px,14vw,96px)}
+ .wc-n b{font-size:64px}
+ .wc-c{gap:20px}
+ .wc-c p:not(.wl){font-size:16px}
+ .wfoot .big{font-size:26px}
+ .gg2{gap:44px}
+ .g2 h3{font-size:26px}
+ .g2 .txt{font-size:16px}
+ .g2 figure b{font-size:64px}
+ .fr2{gap:14px}
+ .fr2 h4{font-size:28px}
+ .cu h3{font-size:44px}
+ .kc{flex-basis:78vw}
+ .kc h3{font-size:34px}
+ .card h3{font-size:clamp(72px,24vw,140px)}
+ .card .pr{font-size:60px!important}
+ .seats b{font-size:150px}
+ .i-c h3{font-size:44px}
+ .c-d b{font-size:clamp(200px,60vw,320px)}
+ .f-t .big{font-size:24px}
+ .acc .tg b{font-size:21px}
+ .ba{font-size:16px}
+}
 </style>
 </head>
 <body>
