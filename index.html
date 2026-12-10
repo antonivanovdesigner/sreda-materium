@@ -909,6 +909,119 @@ figcaption{display:block;border:0;padding:0;margin-top:12px;font:700 clamp(12px,
  .acc .tg b{font-size:21px}
  .ba{font-size:16px}
 }
+
+/* ===== v2.3: правки по комментариям Vercel ===== */
+/* шапка: меню по центру, без бургера на десктопе */
+@media (min-width:1101px){
+ #burg{display:none}
+ .hd .in{position:relative}
+ .hnav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+}
+/* пробелы: переход «С кем вы будете» плотнее, отступ после «Для кого» больше */
+.mani{padding:calc(var(--sp)*.55) 0 calc(var(--sp)*.5)}
+.mani .slot{margin-bottom:clamp(12px,1.4vw,24px)}
+:root{--stmt:clamp(38px,6.4vw,170px)}
+.mani .big,.wfoot .big{font-size:var(--stmt)!important;line-height:1;max-width:none;text-align:center}
+.wfoot{display:flex;flex-direction:column;align-items:center;gap:clamp(24px,2.4vw,44px);text-align:center;margin-top:clamp(72px,8vw,160px)}
+#gain{padding-top:calc(var(--sp)*1.8)}
+/* факты: зелёная плашка на всю ширину, таблица */
+.band{background:var(--gr);color:#fff;box-shadow:0 0 0 100vmax var(--gr);clip-path:inset(0 -100vmax);padding:0;gap:0;border:0;margin-top:calc(var(--sp)*1.3)}
+.bi{padding:clamp(28px,3vw,56px) clamp(16px,2vw,40px)!important;border:0!important;border-left:1px solid rgba(255,255,255,.3)!important;border-top:1px solid rgba(255,255,255,.3)!important;border-bottom:1px solid rgba(255,255,255,.3)!important;gap:clamp(18px,2vw,36px);justify-content:space-between;min-height:clamp(280px,26vw,520px)}
+.bi:first-of-type{border-left:0!important;padding-left:0!important}
+.bi b,.bi em{font-family:'Bluescreens';font-weight:400;font-style:normal;text-transform:uppercase;font-size:clamp(70px,8.6vw,230px);line-height:.8;color:#fff}
+.bi span{color:#fff;font-size:clamp(15px,1.15vw,22px);line-height:1.35;max-width:none}
+/* Для кого: фото впритык, номер над заголовком */
+.wc-in{padding:0;gap:0;min-height:min(80svh,780px);align-items:stretch}
+.wc figure{grid-column:1/span 5;margin:0;display:flex}
+.wc figure .pf{aspect-ratio:auto;min-height:100%;height:100%}
+.wc-t{grid-column:6/span 7;justify-content:flex-start;gap:clamp(18px,1.8vw,32px);padding:clamp(28px,3vw,60px)}
+.wc-nn{font-family:'Bluescreens';font-weight:400;font-size:clamp(110px,11vw,280px);line-height:.72;color:var(--or)}
+.wc h3{font-size:clamp(40px,4.6vw,120px)}
+.wc-c{padding-top:clamp(8px,1vw,20px)}
+.wc-c p:not(.wl){font-weight:500;color:var(--ink);opacity:.85}
+.wc:nth-child(3) .wc-in{background:var(--gr);border-top-color:var(--or)}
+.wc:nth-child(3) .wc-c p:not(.wl){color:#fff;opacity:.9}
+.wc:nth-child(3) .wl{color:rgba(255,255,255,.7)}
+/* цитата на весь экран */
+.quote.ors{min-height:100svh;display:flex;align-items:center}
+.quote.ors .in{width:100%}
+/* схема сезонов на всю ширину */
+.sbox{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;padding-left:var(--pad);padding-right:var(--pad)}
+/* Advisory Board на зелёном */
+.grs{background:var(--gr);color:#f2f2f0;margin-top:var(--sp);padding-bottom:var(--sp)}
+.grs .lead,.grs .av>p{color:rgba(242,242,240,.75)}
+.grs .av0>p{color:#fff}
+.grs .pf{background:radial-gradient(70% 60% at 70% 30%,rgba(255,78,0,.2),transparent 70%),linear-gradient(160deg,#0d5a41,#033627)}
+.grs .h em{color:var(--or)}
+/* гости: разные масштабы */
+.gst{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,4vw,80px) clamp(14px,1.6vw,32px);align-items:start}
+.gst .gs{grid-column:auto!important;grid-row:auto!important}
+.gs.xl{grid-column:span 6!important}.gs.l{grid-column:span 4!important}.gs.m{grid-column:span 3!important}
+.gs.xl figure>img,.gs.xl .pf{aspect-ratio:4/5!important;height:auto!important}
+.gs.l figure>img,.gs.l .pf{aspect-ratio:1/1!important;height:auto!important}
+.gs.m figure>img,.gs.m .pf{aspect-ratio:3/4!important;height:auto!important}
+.gs.xl h3{font-size:clamp(52px,5.4vw,140px)!important}
+.gs.l h3{font-size:clamp(32px,2.8vw,70px)!important}
+.gs.m h3{font-size:clamp(26px,2.1vw,52px)!important}
+.gs.xl>p:last-child{font-size:clamp(16px,1.2vw,22px);color:var(--ink);max-width:28em}
+.gs.g2,.gs.g5{margin-top:clamp(40px,6vw,120px)}
+.gs.g3{margin-top:clamp(20px,3vw,60px)}
+.gs.g13{grid-column:4/span 6!important}
+/* кураторы: два портрета разного масштаба */
+.cur{display:block}
+.cur-t{display:grid;gap:clamp(20px,2vw,36px);margin-bottom:clamp(48px,5vw,100px)}
+.cur-t .lead{justify-self:end;max-width:30em}
+.cur-p{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,40px);align-items:start}
+.cu{display:grid;gap:clamp(14px,1.4vw,24px)}
+.cu:nth-child(1){grid-column:1/span 7}
+.cu:nth-child(2){grid-column:9/span 4;margin-top:clamp(120px,16vw,360px)}
+.cu:nth-child(1) .pf{aspect-ratio:16/11}
+.cu:nth-child(2) .pf{aspect-ratio:3/4}
+.cu h3{font-size:clamp(48px,6vw,160px);line-height:.82;margin:0}
+.cu:nth-child(2) h3{font-size:clamp(40px,4.2vw,110px)}
+.cu-t{display:grid;gap:12px}
+.cu-t>p:last-child{font-size:clamp(16px,1.2vw,22px);line-height:1.45;color:var(--mute);max-width:26em}
+/* истории: тёмно-оранжевый фон */
+.ors2{background:#b83700;color:#fff;margin-top:var(--sp);padding-bottom:var(--sp)}
+.ors2 .h em{color:#fff;opacity:.9}
+.ors2 .arr{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.ors2 .arr:hover{background:#fff;color:#b83700}
+.ors2 .kc .role,.ors2 .b0{color:rgba(255,255,255,.8)}
+.ors2 .b1{color:#fff}
+.ors2 .b1 span{color:#fff!important}
+.ors2 .kslot{filter:none}
+.ors2 .kc .pic.av{background:linear-gradient(160deg,#cf4b0e,#a02f00)}
+.ors2 .kc .pic .disc{background:radial-gradient(circle at 35% 30%,#e9722f,#b53c05 70%)}
+/* тариф «Год» на зелёном */
+.card.ac{background:var(--gr)}
+/* FAQ: заголовок и список по центру, меньше воздуха */
+#faqs{padding-top:calc(var(--sp)*.7);padding-bottom:calc(var(--sp)*.8)}
+.faq-g{justify-items:center;text-align:center}
+.faq-g .h{margin-bottom:clamp(20px,2.4vw,44px)}
+.faq-g .acc{width:100%;max-width:1100px;text-align:left}
+@media (max-width:1000px){
+ .gs.xl,.gs.l,.gs.m,.gs.g13{grid-column:span 6!important}
+ .gs.xl{grid-column:1/-1!important}
+ .gs.g2,.gs.g3,.gs.g5{margin-top:0}
+ .cu:nth-child(1),.cu:nth-child(2){grid-column:1/-1;margin-top:0}
+ .cur-t .lead{justify-self:start}
+ .wc-in{display:flex;flex-direction:column;min-height:0}
+ .wc figure .pf{aspect-ratio:16/10;min-height:0}
+ .band{grid-template-columns:1fr 1fr}
+ .bi:nth-of-type(3){border-left:0!important;padding-left:0!important}
+}
+@media (max-width:700px){
+ :root{--stmt:clamp(32px,9.6vw,64px)}
+ .wc-t{padding:22px 20px 28px}
+ .wc-nn{font-size:100px}
+ .bi b,.bi em{font-size:clamp(54px,17vw,90px)}
+ .bi{min-height:190px;padding:20px 14px!important}
+ .gs.xl{grid-column:1/-1!important}.gs.l,.gs.m{grid-column:span 6!important}
+ .gs.l h3,.gs.m h3{font-size:24px!important}
+ .gs.xl h3{font-size:clamp(46px,14vw,90px)!important}
+ .cu h3,.cu:nth-child(2) h3{font-size:clamp(44px,14vw,80px)}
+}
+@media (max-width:700px){.quote .big{font-size:clamp(28px,8.4vw,60px)!important;overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -1092,8 +1205,7 @@ figcaption{display:block;border:0;padding:0;margin-top:12px;font:700 clamp(12px,
     <p class="lead" data-r>20&nbsp;лет профессионального опыта, жизнь в&nbsp;15&nbsp;странах и&nbsp;проекты на&nbsp;пересечении культуры, бизнеса и&nbsp;будущего. В&nbsp;2021–2024 годах&nbsp;— ведущая и&nbsp;креативный продюсер программы «Культурный код» Школы управления СКОЛКОВО. Автор лаборатории и&nbsp;метода MATERIUM.</p>
     <blockquote data-r>«Моя суперсила&nbsp;— искусство соединять людей, идеи, культуры, бизнесы и&nbsp;деньги. Всю жизнь я&nbsp;умела открывать двери, создавать неожиданные союзы и&nbsp;материализовывать большие замыслы. Сегодня я&nbsp;превращаю свою суперсилу в&nbsp;технологию. <em>Именно для&nbsp;этого я&nbsp;создаю Среду MATERIUM</em>»</blockquote>
     <div class="proj" data-r>
-      <p class="mono">Проекты</p>
-      <figure><div class="pf"><span>Фото проекта</span></div><figcaption>«Культурный код», СКОЛКОВО</figcaption></figure>
+            <figure><div class="pf"><span>Фото проекта</span></div><figcaption>«Культурный код», СКОЛКОВО</figcaption></figure>
       <figure><div class="pf"><span>Фото проекта</span></div><figcaption>Лаборатория MATERIUM</figcaption></figure>
       <figure><div class="pf"><span>Фото проекта</span></div><figcaption>Ассамблея MATERIUM</figcaption></figure>
     </div>
@@ -1101,7 +1213,7 @@ figcaption{display:block;border:0;padding:0;margin-top:12px;font:700 clamp(12px,
 </div></section>
 
 <!-- 5. ADVISORY BOARD -->
-<section class="sec dks" id="people"><div class="in">
+<section class="sec grs" id="people"><div class="in">
   <div class="kslot" data-orb></div>
   <div class="advtop">
     <h2 class="h" data-split>Advisory Board <em>Среды</em></h2>
@@ -1226,7 +1338,7 @@ figcaption{display:block;border:0;padding:0;margin-top:12px;font:700 clamp(12px,
 </div></section>
 
 <!-- 12. РЕЗУЛЬТАТЫ -->
-<section class="sec dks" id="results">
+<section class="sec ors2" id="results">
   <div class="in"><div class="kslot" data-orb></div></div>
   <div class="in ks-top">
     <h2 class="h" data-split>Что говорят люди <em>MATERIUM</em></h2>
@@ -1358,7 +1470,7 @@ figcaption{display:block;border:0;padding:0;margin-top:12px;font:700 clamp(12px,
 </div></section>
 
 <!-- 16. FAQ -->
-<section class="sec faq" id="faqs" style="padding-bottom:var(--sp)"><div class="in">
+<section class="sec faq" id="faqs"><div class="in">
   <div class="kslot" data-orb></div>
   <div class="faq-g">
     <h2 class="h" data-split>FAQ</h2>
@@ -1416,7 +1528,7 @@ const WHO=[
  {t:'Всё получилось. А что дальше?',ph:'Фото · разговор, поиск нового направления',a:'Вы построили бизнес, вышли из операционки или сменили роль. Прежние цели достигнуты, но больше не увлекают. Идей много, выбрать свою не получается, а вопрос «Кто я теперь и что останется после меня?» занимает сильнее, чем очередная финансовая цель.',b:'В Среде вы будете исследовать свою аутентичность, пробовать новые роли и выбирать следующий проект, который будет актуален для вас и людей на ближайшие 5–10 лет.'},
  {t:'Продукт не упакован, кому продвигать — непонятно',ph:'Фото · работа над продуктом в шестёрке',a:'Вы умеете делать своё дело, но пока непонятно, кому и как его предлагать: трудно объяснить ценность продукта, назначить цену и найти первых клиентов. Идеи откладываются, потому что кажутся «не востребованными», а без обратной связи сложно увидеть, за что вам действительно готовы платить.',b:'В Среде вы сможете сформулировать предложение, показать первую версию продукта и проверить, как люди понимают его ценность. Приходить с готовым проектом не обязательно: можно начать с идеи и вопроса о первом шаге.'}
 ];
-$('#wcs').innerHTML=WHO.map((w,i)=>`<article class="wc" style="--i:${i}"><div class="wc-in"><div class="wc-n"><b>0${i+1}</b></div><figure>${PF(w.ph)}</figure><div class="wc-t"><h3>${T(w.t)}</h3><div class="wc-c"><div><p class="wl">Ситуация</p><p>${T(w.a)}</p></div><div><p class="wl or">Что делаем в&nbsp;Среде</p><p>${T(w.b)}</p></div></div></div></div></article>`).join('');
+$('#wcs').innerHTML=WHO.map((w,i)=>`<article class="wc" style="--i:${i}"><div class="wc-in"><figure>${PF(w.ph)}</figure><div class="wc-t"><b class="wc-nn">0${i+1}</b><h3>${T(w.t)}</h3><div class="wc-c"><div><p class="wl">Ситуация</p><p>${T(w.a)}</p></div><div><p class="wl or">Что делаем в&nbsp;Среде</p><p>${T(w.b)}</p></div></div></div></div></article>`).join('');
 
 /* ЧТО ПОЛУЧИТЕ — шесть результатов с фото */
 const GAIN=[
@@ -1525,14 +1637,15 @@ const GST=[
  ['Яна Блиндер','Певица, композитор, автор песен, участница проекта «Голос». Соавтор международного музыкального проекта Los Havtanos совместно с Евгением Хавтаном и кубинскими музыкантами.'],
  ['Юлия Белоусова','Куратор, продюсер, стратег культурных проектов. Работает с международными художественными институциями, создаёт арт-резиденции и культурные коллаборации.']
 ];
-$('#gst').innerHTML=GST.map((p,i)=>`<article class="gs" data-r style="--d:${(i%4*.06).toFixed(2)}s"><figure>${face(p[2],p[0])}</figure><h3>${p[0]}</h3>${p[3]?`<p class="gs-b">${p[3]}</p>`:''}<p>${T(p[1].replace('&','&amp;'))}</p></article>`).join('');
+const GSZ=['xl','m','m','l','l','l','m','xl','m','l','l','l','xl'];
+$('#gst').innerHTML=GST.map((p,i)=>`<article class="gs ${GSZ[i]} g${i+1}" data-r style="--d:${(i%3*.06).toFixed(2)}s"><figure>${face(p[2],p[0])}</figure><h3>${p[0]}</h3>${p[3]?`<p class="gs-b">${p[3]}</p>`:''}<p>${T(p[1].replace('&','&amp;'))}</p></article>`).join('');
 
 /* КУРАТОРЫ */
 const CUR=[
  ['Анна Каменец','Психолог, эксперт по раскрытию аутентичности.','Психотерапия'],
  ['Иван Ершов','Коуч, основатель школы глубинного лидерства в Москве.','Коучинг и метанавыки']
 ];
-$('#cur').innerHTML=CUR.map((p,i)=>`<article class="cu" data-r style="--d:${(i*.1).toFixed(2)}s"><figure>${PF('Портрет · '+p[0])}</figure><h3>${p[0]}</h3><p>${T(p[1])}</p><p class="cu-d">${p[2]}</p></article>`).join('');
+$('#cur').innerHTML=CUR.map((p,i)=>`<article class="cu" data-r style="--d:${(i*.1).toFixed(2)}s"><figure>${PF('Портрет · '+p[0])}</figure><div class="cu-t"><h3>${p[0]}</h3><p class="cu-d">${p[2]}</p><p>${T(p[1])}</p></div></article>`).join('');
 
 /* ВИДЕО: плеер подставляет YouTube по клику (ссылки появятся в data-yt) */
 $$('.vid').forEach(v=>v.querySelector('button').addEventListener('click',()=>{const id=(v.dataset.yt||'').trim();if(!id){v.classList.add('soon');return}
