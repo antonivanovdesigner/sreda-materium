@@ -808,9 +808,9 @@ figcaption{display:block;border:0;padding:0;margin-top:12px;font:700 clamp(12px,
 .vid>span{display:none}
 
 /* ===== v2.2: плакатная типографика ===== */
-:root{--poster:clamp(72px,18.5vw,480px)}
+:root{--poster:clamp(60px,11.5vw,300px)}
 #who .h,#gain .h,#people .advtop .h,#program>.in>.head .h,#guests .gh,#month .mh .h2,#curators .cur-t .h2,#results .ks-top .h,#price .tar-h .h,#offline .off-h .h,.canh,#faqs .faq-g .h,.apph .h,#program .head .h2{font-size:var(--poster)!important;line-height:.8!important;letter-spacing:-.01em;text-wrap:balance}
-.author .sp-txt .h{font-size:clamp(72px,11vw,280px)!important;line-height:.8}
+.author .sp-txt .h{font-size:clamp(64px,8vw,200px)!important;line-height:.8}
 .c-t .h2,.ugl .h2,.inst2 .h2{font-size:clamp(56px,9vw,230px)!important;line-height:.82}
 .canh{margin-top:var(--sp)}
 /* заголовок на всю ширину, текст под ним */
@@ -828,28 +828,28 @@ figcaption{display:block;border:0;padding:0;margin-top:12px;font:700 clamp(12px,
 .dks{padding-top:calc(var(--sp)*1.15)}
 /* крупные фразы-плакаты */
 .big.man{font-size:clamp(34px,5.4vw,140px);line-height:1.02;max-width:none}
-.quote .big{font-size:clamp(40px,7.2vw,190px);line-height:1;max-width:none}
-.mani .big{font-size:clamp(52px,12vw,300px);line-height:.92}
+.quote .big{font-size:clamp(34px,5.2vw,140px);line-height:1;max-width:none}
+.mani .big{font-size:clamp(40px,7vw,180px);line-height:.95}
 .wfoot .big{font-size:clamp(28px,3.6vw,90px)}
 .spt p{font-size:clamp(24px,2.6vw,60px)}
-.wc h3{font-size:clamp(44px,6vw,150px)}
+.wc h3{font-size:clamp(36px,3.8vw,96px)}
 .g2 h3{font-size:clamp(24px,2.2vw,50px)}
 .fr2 h4{font-size:clamp(26px,2.4vw,56px)}
 .f-t .big{font-size:clamp(24px,2.4vw,56px)}
-.c-d b{font-size:clamp(200px,26vw,640px)}
-.av0 h3{font-size:clamp(64px,7vw,170px)}
+.c-d b{font-size:clamp(160px,18vw,440px)}
+.av0 h3{font-size:clamp(48px,5vw,120px)}
 .gs:nth-child(1) h3{font-size:clamp(52px,5.2vw,130px)}
 .cu h3{font-size:clamp(40px,4vw,100px)}
 .kc h3{font-size:clamp(32px,2.8vw,64px)}
-.card h3{font-size:clamp(72px,7vw,170px)}
-.seats b{font-size:clamp(130px,14vw,340px)}
+.card h3{font-size:clamp(56px,5.2vw,130px)}
+.seats b{font-size:clamp(100px,10vw,240px)}
 .verbs .vb>b{font-size:clamp(44px,6.2vw,160px)}
 .bi b{font-size:clamp(110px,12vw,300px)}
 .bi em{font-size:clamp(48px,5vw,120px)}
 
 /* ===== мобильная ===== */
 @media (max-width:700px){
- :root{--pad:20px;--sp:88px;--poster:clamp(60px,21.5vw,160px)}
+ :root{--pad:20px;--sp:88px;--poster:clamp(48px,15.5vw,120px)}
  body{font-size:17px}
  .h,.h2{text-wrap:wrap}
  #who .h,#gain .h,#people .advtop .h,#program>.in>.head .h,#guests .gh,#month .mh .h2,#curators .cur-t .h2,#results .ks-top .h,#price .tar-h .h,#offline .off-h .h,.canh,#faqs .faq-g .h,.apph .h,#program .head .h2{font-size:var(--poster)!important;line-height:.82!important;overflow-wrap:anywhere}
@@ -1022,6 +1022,31 @@ figcaption{display:block;border:0;padding:0;margin-top:12px;font:700 clamp(12px,
  .cu h3,.cu:nth-child(2) h3{font-size:clamp(44px,14vw,80px)}
 }
 @media (max-width:700px){.quote .big{font-size:clamp(28px,8.4vw,60px)!important;overflow-wrap:anywhere}}
+/* v2.4: черные блоки, умеренные заголовки */
+.grs{background:var(--ink)}
+.grs .pf{background:radial-gradient(70% 60% at 70% 30%,rgba(255,78,0,.16),transparent 70%),linear-gradient(160deg,#2c2c2b,#222221)}
+.ors2{background:var(--ink)}
+.ors2 .h em{color:var(--or);opacity:1}
+.ors2 .b1 span{color:var(--or)!important}
+.ors2 .kc .pic.av{background:linear-gradient(160deg,#2c2c2b,#222221)}
+.ors2 .kc .pic .disc{background:radial-gradient(circle at 35% 30%,#4a4a48,#2a2a29 70%)}
+.ors2 .arr:hover{color:var(--ink)}
+.wc-nn{font-size:clamp(80px,7.5vw,190px)}
+.gs.xl h3{font-size:clamp(40px,4vw,100px)!important}
+.cu h3{font-size:clamp(40px,4.4vw,110px)}
+.cu:nth-child(2) h3{font-size:clamp(34px,3.4vw,90px)}
+.bi b,.bi em{font-size:clamp(60px,7vw,190px)}
+@media (max-width:700px){
+ #month .mh .h2,#curators .cur-t .h2{font-size:clamp(40px,12vw,90px)!important}
+ .author .sp-txt .h{font-size:clamp(56px,17vw,120px)!important}
+ .c-t .h2,.ugl .h2,.inst2 .h2{font-size:clamp(40px,12vw,90px)!important}
+ .gs.xl h3{font-size:clamp(40px,11vw,70px)!important}
+ .cu h3,.cu:nth-child(2) h3{font-size:clamp(38px,11vw,64px)}
+ .wc-nn{font-size:80px}
+ .card h3{font-size:clamp(60px,18vw,110px)}
+ .bi b,.bi em{font-size:clamp(46px,14vw,76px)}
+ .seats b{font-size:110px}
+}
 </style>
 </head>
 <body>
