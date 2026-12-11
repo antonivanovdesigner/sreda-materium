@@ -784,9 +784,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 .vb:nth-child(odd){margin-top:clamp(28px,7vw,130px)}
 /* манифест: контраст слов */
 .wd{color:#a9a9a4}em .wd{color:#f0ad8a}
-.mani{background:var(--ink);color:#f2f2f0;margin:var(--sp) clamp(8px,1vw,20px) 0;padding:var(--sp) 0;border-radius:calc(var(--r)*1.6)}
-.mani .wd{color:#66665f}.mani .wd.on{color:#fff}.mani em .wd{color:#7d3b1c}.mani em .wd.on{color:var(--or)}
-.mani .big{color:#f2f2f0}
+
 /* «формат участия» — чёрная плашка */
 .band{background:var(--ink);color:#f2f2f0;border:0;border-radius:var(--r);padding:0 clamp(20px,2.4vw,48px)}
 .band-h{border-bottom-color:rgba(242,242,240,.2);color:rgba(242,242,240,.65)}
@@ -868,6 +866,24 @@ body.mo .fab{display:none}
 @media (max-width:700px){.fab{left:12px;right:12px;bottom:12px;justify-content:flex-end}.fab-pay{flex:none}.fab-up{width:52px;height:52px}}
 @media (max-width:900px){.inst2{grid-template-columns:minmax(0,1fr)}.inst2 .i-h{grid-row:auto;position:static}.inst2 .i-c{grid-column:1}}
 @media (max-width:700px){.gg2{grid-template-columns:minmax(0,1fr)}.g2:nth-child(even),.g2:nth-child(even).in-v{transform:none}#gain{padding-bottom:0}.fab-pay{flex:none;padding:0 22px}.vb:nth-child(odd){margin-top:clamp(20px,8vw,40px)}}
+
+/* v2.8 · правки 2 */
+.hero .ttl{top:45%}
+.hero .issue{justify-content:space-between}
+.hero .issue span{padding:0;background:none}
+.hero .cvl{display:none}
+#people{margin:var(--sp) clamp(8px,1vw,20px) 0;padding-bottom:var(--sp);background:var(--ink);color:#f2f2f0;border-radius:calc(var(--r)*1.8)}
+#people .kk{border-top-color:#f2f2f0}#people .kk i{background:#f2f2f0}#people .kk:after{color:rgba(242,242,240,.6)}
+#people .lead{color:rgba(242,242,240,.75)}
+#people .av>p{color:rgba(242,242,240,.7)}#people .av0>p{color:#f2f2f0}
+#people .av:hover{background:rgba(255,255,255,.08)}
+#people .av:hover p{color:rgba(242,242,240,.8)!important}#people .av:hover .av0>p{color:#fff!important}
+.wc-n{grid-column:auto;margin-bottom:clamp(10px,1vw,18px)}
+.wc-t{justify-content:flex-start}
+.wc-c{margin-top:auto}
+.wc-in{min-height:0}
+:root{--ri:clamp(8px,.8vw,14px)}
+.wc-in .pf,.pane .pf,.gs figure,.gs figure>img,.gs .pf,.av figure,.av figure>img,.av .pf,.cu figure,.cu .pf{border-radius:var(--ri)}
 </style>
 </head>
 <body>
@@ -1001,7 +1017,7 @@ body.mo .fab{display:none}
 <main>
 <!-- 1. ОБЛОЖКА -->
 <section class="hero" id="top">
-  <p class="issue" data-r style="--d:.4s"><span>Среда MATERIUM · Сезон 2027 · 12 месяцев · 4 сезона</span></p>
+  <p class="issue" data-r style="--d:.4s"><span>Среда MATERIUM · Сезон 2027</span><span>12 месяцев · 4 сезона</span></p>
   <h1 class="h ttl" data-split aria-label="Среда MATERIUM">Среда Materium</h1>
   <div class="gls" id="gls" aria-hidden="true"><canvas class="sh"></canvas><div class="fr"></div><canvas class="rim"></canvas></div>
   <canvas id="cv" aria-hidden="true"></canvas>
@@ -1035,7 +1051,7 @@ body.mo .fab{display:none}
     <article class="spd" data-r><figure><div class="pf"><span>Фото · выступление, выход к&nbsp;аудитории</span></div><figcaption><span>04 / 04</span><span>Рынок</span></figcaption></figure><div class="spt"><b>04</b><p>Понять, как продвигать свой продукт, коммуницировать с&nbsp;аудиторией и&nbsp;клиентами и&nbsp;<em>выходить на&nbsp;новые рынки</em> в&nbsp;условиях кризиса</p></div></article>
   </div>
   <div class="band" data-r>
-    <p class="band-h"><span>Формат участия</span><span>12 месяцев участия · 4 сезона</span></p>
+    <p class="band-h"><span>Формат участия</span></p>
     <div class="bi"><b>12</b><span>месяцев участия</span></div>
     <div class="bi"><b>4</b><span>сезона</span></div>
     <div class="bi"><em>Онлайн</em><span>Встречи и&nbsp;воркшопы со&nbsp;спикерами мирового уровня</span></div>
@@ -1357,7 +1373,7 @@ const WHO=[
  {t:'Всё получилось. А что дальше?',ph:'Фото · разговор, поиск нового направления',a:'Вы построили бизнес, вышли из операционки или сменили роль. Прежние цели достигнуты, но больше не увлекают. Идей много, выбрать свою не получается, а вопрос «Кто я теперь и что останется после меня?» занимает сильнее, чем очередная финансовая цель.',b:'В Среде вы будете исследовать свою аутентичность, пробовать новые роли и выбирать следующий проект, который будет актуален для вас и людей на ближайшие 5–10 лет.'},
  {t:'Продукт не упакован, кому продвигать — непонятно',ph:'Фото · работа над продуктом в шестёрке',a:'Вы умеете делать своё дело, но пока непонятно, кому и как его предлагать: трудно объяснить ценность продукта, назначить цену и найти первых клиентов. Идеи откладываются, потому что кажутся «не востребованными», а без обратной связи сложно увидеть, за что вам действительно готовы платить.',b:'В Среде вы сможете сформулировать предложение, показать первую версию продукта и проверить, как люди понимают его ценность. Приходить с готовым проектом не обязательно: можно начать с идеи и вопроса о первом шаге.'}
 ];
-$('#wcs').innerHTML=WHO.map((w,i)=>`<article class="wc" style="--i:${i}"><div class="wc-in"><div class="wc-n"><b>0${i+1}</b></div><figure>${PF(w.ph)}</figure><div class="wc-t"><h3>${T(w.t)}</h3><div class="wc-c"><div><p class="mono">Ситуация</p><p>${T(w.a)}</p></div><div><p class="mono or">Что делаем в&nbsp;Среде</p><p>${T(w.b)}</p></div></div></div></div></article>`).join('');
+$('#wcs').innerHTML=WHO.map((w,i)=>`<article class="wc" style="--i:${i}"><div class="wc-in"><figure>${PF(w.ph)}</figure><div class="wc-t"><div class="wc-n"><b>0${i+1}</b></div><h3>${T(w.t)}</h3><div class="wc-c"><div><p class="mono">Ситуация</p><p>${T(w.a)}</p></div><div><p class="mono or">Что делаем в&nbsp;Среде</p><p>${T(w.b)}</p></div></div></div></div></article>`).join('');
 
 /* ЧТО ПОЛУЧИТЕ — шесть результатов с фото */
 const GAIN=[
@@ -1449,7 +1465,7 @@ const ADV=[
  ['Ангелина Поветьева','Современная художница, работающая с живописью и исследующая через искусство психологические состояния человека.']
 ];
 const face=(p,n)=>p?`<img src="img/${p}" alt="${n}" loading="lazy">`:PF('Портрет · '+n);
-$('#adv').innerHTML=ADV.map((p,i)=>`<article class="av${i?'':' av0'}" data-r style="--d:${(i%3*.06).toFixed(2)}s"><figure>${face(p[2],p[0])}<figcaption><span>Advisory Board</span><span>${String(i+1).padStart(2,'0')} / 07</span></figcaption></figure><h3>${p[0]}</h3><p>${T(p[1])}</p></article>`).join('');
+$('#adv').innerHTML=ADV.map((p,i)=>`<article class="av${i?'':' av0'}" data-r style="--d:${(i%3*.06).toFixed(2)}s"><figure>${face(p[2],p[0])}</figure><h3>${p[0]}</h3><p>${T(p[1])}</p></article>`).join('');
 
 /* SPECIAL GUESTS И ВЕДУЩИЕ МАСТЕРСКИХ */
 const GST=[
@@ -1609,11 +1625,11 @@ function Sphere(cv,o){
  const draw=()=>{const W=hero.clientWidth,H=hero.clientHeight,d=Math.min(2,devicePixelRatio||1),cs=getComputedStyle(h1),fs=parseFloat(cs.fontSize),lh=fs*.82,mob=innerWidth<=800;
   const r=h1.getBoundingClientRect(),hr=hero.getBoundingClientRect(),cy=r.top-hr.top+r.height/2;
   const font=`400 ${fs}px Bluescreens, Impact, sans-serif`;
-  const tm=document.createElement('canvas').getContext('2d');tm.font=font;const mt=tm.measureText('СРЕДА'),cap=mt.actualBoundingBoxAscent,wT=mt.width,gap=fs*.2,sc=cap/LH,wL=LW*sc;
+  const tm=document.createElement('canvas').getContext('2d');tm.font=font;const mt=tm.measureText('СРЕДА'),cap=mt.actualBoundingBoxAscent,wT=mt.width,gap=fs*.2,sc=cap/54.82,wL=LW*sc;
   const pos=mob?{tx:W/2-wT/2,ty:cy-lh/2+cap/2,lx:W/2-wL/2,ly:cy+lh/2+cap/2}:(()=>{const tot=wT+gap+wL,x0=W/2-tot/2,yb=cy+cap/2;return{tx:x0,ty:yb,lx:x0+wT+gap,ly:yb}})();
   const put=(ctx,stroke,lw)=>{ctx.font=font;ctx.textAlign='left';ctx.textBaseline='alphabetic';
    if(stroke){ctx.lineWidth=lw;ctx.strokeText('СРЕДА',pos.tx,pos.ty)}else ctx.fillText('СРЕДА',pos.tx,pos.ty);
-   ctx.save();ctx.translate(pos.lx,pos.ly-cap);ctx.scale(sc,sc);if(stroke){ctx.lineWidth=lw/sc;LG.forEach(p=>ctx.stroke(p))}else LG.forEach(p=>ctx.fill(p));ctx.restore()};
+   ctx.save();ctx.translate(pos.lx,pos.ly-LH*sc);ctx.scale(sc,sc);if(stroke){ctx.lineWidth=lw/sc;LG.forEach(p=>ctx.stroke(p))}else LG.forEach(p=>ctx.fill(p));ctx.restore()};
   const mk=c=>{c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);return x};
   const m=document.createElement('canvas'),mx=mk(m);mx.fillStyle='#fff';put(mx);const url='url('+m.toDataURL()+')';fr.style.webkitMaskImage=fr.style.maskImage=url;
   const sx=mk(cSh);sx.fillStyle='#000';sx.shadowColor='rgba(255,246,240,.85)';sx.shadowBlur=fs*.16;sx.shadowOffsetY=0;put(sx);sx.shadowColor='transparent';sx.globalCompositeOperation='destination-out';put(sx);
@@ -1633,7 +1649,7 @@ function Sphere(cv,o){
 
 /* первый экран */
 const hero=$('#top'),heroSlot=$('#heroSlot');
-const S1=Sphere($('#cv'),{n:460,nm:260,r:.27,rm:.4,rh:.33,cy:.44,green:.012,drips:4,spr:pal([255,232,218],[255,150,95],[244,84,24])});
+const S1=Sphere($('#cv'),{n:460,nm:260,r:.27,rm:.4,rh:.33,cy:.49,green:.012,drips:4,spr:pal([255,232,218],[255,150,95],[244,84,24])});
 let heroVis=true;new IntersectionObserver(e=>{heroVis=e[0].isIntersecting},{rootMargin:'100px'}).observe(hero);
 let fall=-1;
 (function loop(now){if(heroVis){const f=S1.draw(now,{lift:-scrollY*.3,scale:1-cl(scrollY/innerHeight)*.06});
