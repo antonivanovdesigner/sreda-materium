@@ -757,7 +757,8 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 /* ===== v2.8: правки заказчицы + скругления в духе WGSN ===== */
 :root{--r:clamp(18px,1.6vw,28px);--rs:clamp(12px,1vw,18px)}
 /* шапка: плотная, без прозрачности; шар уходит под неё */
-.hd,.hd.s,.hd.dk{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 0 var(--line)}
+.hd,.hd.s,.hd.dk{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.hd.s,.hd.dk{box-shadow:0 1px 0 var(--line)}
 .hd.dk img{filter:none}.hd.dk .burg i{background:var(--ink)}
 .hd.dk .hnav{color:var(--ink)}
 .hnav .hcta,.hd.dk .hnav .hcta{background:var(--or);color:#fff}
@@ -797,12 +798,6 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 .wc:nth-child(3) .wc-c p:not(.mono){color:var(--mute)}
 .wc:nth-child(3) .wc-c div+div p:not(.mono){color:var(--ink)}
 .wc:nth-child(3) .wc-c{border-top-color:var(--rule)}
-.wcs .wc:hover .wc-in{background:var(--ink);color:#f2f2f0}
-.wcs .wc:hover .mono{color:rgba(242,242,240,.7)}
-.wcs .wc:hover .wc-c p:not(.mono){color:rgba(242,242,240,.75)}
-.wcs .wc:hover .wc-c div+div p:not(.mono){color:#fff}
-.wcs .wc:hover .wc-c{border-top-color:rgba(242,242,240,.2)}
-.wcs .wc:hover .wc-n span{color:rgba(242,242,240,.6)}
 .wc .wc-n span{display:none}
 /* «что получите»: две колонки, крупнее */
 .gg2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -884,6 +879,14 @@ body.mo .fab{display:none}
 .wc-in{min-height:0}
 :root{--ri:clamp(8px,.8vw,14px)}
 .wc-in .pf,.pane .pf,.gs figure,.gs figure>img,.gs .pf,.av figure,.av figure>img,.av .pf,.cu figure,.cu .pf{border-radius:var(--ri)}
+
+/* v2.8 · правки 3 */
+.spd .pf span{display:none}
+#people{margin:0;border-radius:0;padding-bottom:var(--sp)}
+.author.sec{padding-bottom:0}
+.adv2,.gst{margin-left:calc(-1*clamp(10px,1vw,16px));margin-right:calc(-1*clamp(10px,1vw,16px))}
+.cur-p{margin-left:calc(-1*clamp(10px,1vw,16px));margin-right:calc(-1*clamp(10px,1vw,16px))}
+.off{margin-left:0;margin-right:0;border-radius:0}
 </style>
 </head>
 <body>
@@ -1038,17 +1041,17 @@ body.mo .fab{display:none}
   <p class="kk" data-r><span class="kslot" data-orb></span><b>01</b><i></i>Среда</p>
   <p class="big man" data-rv>MATERIUM&nbsp;— среда для&nbsp;предпринимателей и&nbsp;создателей, которые хотят <em>превратить свой опыт в&nbsp;востребованные проекты</em> и&nbsp;<em>зарабатывать на&nbsp;том, что действительно нужно людям</em></p>
   <div class="verbs">
-    <figure class="vb" data-r><div class="pf"><span>Фото · дыхание, воздух, простор</span></div><b>Дыши</b><figcaption>01</figcaption></figure>
-    <figure class="vb" data-r style="--d:.08s"><div class="pf"><span>Фото · жизнь, люди, встреча</span></div><b>Живи</b><figcaption>02</figcaption></figure>
-    <figure class="vb" data-r style="--d:.16s"><div class="pf"><span>Фото · тело, касание, музыка</span></div><b>Чувствуй</b><figcaption>03</figcaption></figure>
-    <figure class="vb" data-r style="--d:.24s"><div class="pf"><span>Фото · руки, работа, материя</span></div><b>Создавай</b><figcaption>04</figcaption></figure>
+    <figure class="vb" data-r><div class="pf"><span>Фото · дыхание, воздух, простор</span></div><b>Дыши</b></figure>
+    <figure class="vb" data-r style="--d:.08s"><div class="pf"><span>Фото · жизнь, люди, встреча</span></div><b>Живи</b></figure>
+    <figure class="vb" data-r style="--d:.16s"><div class="pf"><span>Фото · тело, касание, музыка</span></div><b>Чувствуй</b></figure>
+    <figure class="vb" data-r style="--d:.24s"><div class="pf"><span>Фото · руки, работа, материя</span></div><b>Создавай</b></figure>
   </div>
   <h2 class="h2 canh" data-split>В&nbsp;<em>Среде</em> вы&nbsp;сможете</h2>
   <div class="spds">
-    <article class="spd" data-r><figure><div class="pf"><span>Фото · человек на&nbsp;пороге нового направления</span></div><figcaption><span>01 / 04</span><span>Направление</span></figcaption></figure><div class="spt"><b>01</b><p>Найти своё направление и&nbsp;понять, какую ценность вы&nbsp;можете создавать для&nbsp;других на&nbsp;ближайшие <em>5–10&nbsp;лет</em></p></div></article>
-    <article class="spd" data-r><figure><div class="pf"><span>Фото · обсуждение идеи в&nbsp;кругу предпринимателей</span></div><figcaption><span>02 / 04</span><span>Практика</span></figcaption></figure><div class="spt"><b>02</b><p>Проверять идеи на&nbsp;практике и&nbsp;получать чёткую стратегию их&nbsp;монетизации в&nbsp;предпринимательском окружении, <em>которое не&nbsp;купишь за&nbsp;деньги</em></p></div></article>
-    <article class="spd" data-r><figure><div class="pf"><span>Фото · «свои»: группа участников вместе</span></div><figcaption><span>03 / 04</span><span>Свои</span></figcaption></figure><div class="spt"><b>03</b><p>Найти «своих», чей опыт, связи и&nbsp;ресурсы кратно усилят ваши. <em>1+1=11&nbsp;— это про&nbsp;Среду</em></p></div></article>
-    <article class="spd" data-r><figure><div class="pf"><span>Фото · выступление, выход к&nbsp;аудитории</span></div><figcaption><span>04 / 04</span><span>Рынок</span></figcaption></figure><div class="spt"><b>04</b><p>Понять, как продвигать свой продукт, коммуницировать с&nbsp;аудиторией и&nbsp;клиентами и&nbsp;<em>выходить на&nbsp;новые рынки</em> в&nbsp;условиях кризиса</p></div></article>
+    <article class="spd" data-r><figure><div class="pf"><span>Фото · человек на&nbsp;пороге нового направления</span></div></figure><div class="spt"><b>01</b><p>Найти своё направление и&nbsp;понять, какую ценность вы&nbsp;можете создавать для&nbsp;других на&nbsp;ближайшие <em>5–10&nbsp;лет</em></p></div></article>
+    <article class="spd" data-r><figure><div class="pf"><span>Фото · обсуждение идеи в&nbsp;кругу предпринимателей</span></div></figure><div class="spt"><b>02</b><p>Проверять идеи на&nbsp;практике и&nbsp;получать чёткую стратегию их&nbsp;монетизации в&nbsp;предпринимательском окружении, <em>которое не&nbsp;купишь за&nbsp;деньги</em></p></div></article>
+    <article class="spd" data-r><figure><div class="pf"><span>Фото · «свои»: группа участников вместе</span></div></figure><div class="spt"><b>03</b><p>Найти «своих», чей опыт, связи и&nbsp;ресурсы кратно усилят ваши. <em>1+1=11&nbsp;— это про&nbsp;Среду</em></p></div></article>
+    <article class="spd" data-r><figure><div class="pf"><span>Фото · выступление, выход к&nbsp;аудитории</span></div></figure><div class="spt"><b>04</b><p>Понять, как продвигать свой продукт, коммуницировать с&nbsp;аудиторией и&nbsp;клиентами и&nbsp;<em>выходить на&nbsp;новые рынки</em> в&nbsp;условиях кризиса</p></div></article>
   </div>
   <div class="band" data-r>
     <p class="band-h"><span>Формат участия</span></p>
@@ -1512,7 +1515,7 @@ const K=[
  {o:'idea-b-dome.webp',n:'Ирина Ольшанникова',r:'Предприниматель и финансовый стратег',a:'Эксперт, готовый отказаться от своей идеи',b:'Автор методологии управления личным капиталом. Запустила программу «Стратегия на миллион» и строит образовательный бизнес'},
  {o:'idea-kapitanov.webp',n:'Ирина Вахрушева',r:'Предприниматель, ресторатор, основательница сети проектов',a:'Полностью погружена в операционное управление',b:'Передала управление операционному директору, создаёт пространство для жизни, семьи и новых проектов'}
 ];
-$('#ks').innerHTML=K.map((k,n)=>`<article class="kc"><div class="pic${k.f?'':' av'}">${k.f?`<img class="ph0" src="img/${k.f}" alt="${k.n}" loading="lazy">`:`<span class="disc"></span><img class="obj" src="img/${k.o}" alt="" loading="lazy">`}<span class="kn">${String(n+1).padStart(2,'0')} / ${K.length}</span></div><h3>${k.n}</h3><p class="role">${T(k.r)}</p><div class="ba"><div class="b0"><span>Было</span><p>${T(k.a)}</p></div><div class="b1"><span>Стало</span><p>${T(k.b)}</p></div></div></article>`).join('');
+$('#ks').innerHTML=K.map((k,n)=>`<article class="kc"><div class="pic${k.f?'':' av'}">${k.f?`<img class="ph0" src="img/${k.f}" alt="${k.n}" loading="lazy">`:`<span class="disc"></span><img class="obj" src="img/${k.o}" alt="" loading="lazy">`}</div><h3>${k.n}</h3><p class="role">${T(k.r)}</p><div class="ba"><div class="b0"><span>Было</span><p>${T(k.a)}</p></div><div class="b1"><span>Стало</span><p>${T(k.b)}</p></div></div></article>`).join('');
 {const ks=$('#ks'),pv=$('#kPrev'),nx=$('#kNext');const step=()=>ks.querySelector('.kc').offsetWidth+parseFloat(getComputedStyle(ks).columnGap||24);
  const upd=()=>{pv.disabled=ks.scrollLeft<4;nx.disabled=ks.scrollLeft>ks.scrollWidth-ks.clientWidth-4};
  pv.addEventListener('click',()=>ks.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'}));nx.addEventListener('click',()=>ks.scrollBy({left:step(),behavior:reduce?'auto':'smooth'}));
