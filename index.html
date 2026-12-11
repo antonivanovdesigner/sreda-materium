@@ -940,6 +940,8 @@ body.mo .fab{display:none}
 .pane .mbtn{all:unset;box-sizing:border-box;cursor:pointer;margin-top:clamp(16px,1.4vw,24px);display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:clamp(15px,1vw,18px)}
 .pane .mbtn i{font-style:normal;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);display:grid;place-items:center;font-size:20px;line-height:1;transition:background .3s,color .3s}
 .pane .mbtn:hover i{background:var(--ink);color:#fff}
+.pane .pl .pane-f{width:100%;margin:0 0 clamp(18px,1.6vw,28px)}.pane .pl .pane-f .pf{aspect-ratio:16/10}
+@media (max-width:900px){.pane .pl .pane-f .pf{aspect-ratio:16/9}}
 </style>
 </head>
 <body>
@@ -1491,7 +1493,7 @@ const RAYS=[['ray-1','Участник читает в свете софита',
 const BL=[['Диагностика ролей','ключевой компетенции','«Фильтр аутентичности»','медийность, аудиторию и&nbsp;масштаб','Практики внимания'],['Насмотренность','«я&nbsp;+&nbsp;время»','большой идеи','Тест первых прототипов','платящих сегментов'],['Экономика создателей','монетизации','MVP','Первый выход на&nbsp;рынок','Продюсирование','Дорожная карта развития'],['Расширить круг идей и&nbsp;людей','Культура, искусство','замечать возможности','Новые формы сотрудничества','Долгосрочный взгляд']];
 const LB=['своё направление','концепцию продукта','стратегию продвижения и монетизации','новых партнёров и единомышленников'];
 const bold=(t,ws)=>ws.reduce((a,w)=>a.replace(w,'<b>'+w+'</b>'),t);
-$('#panes').innerHTML=SEAS.map((s,i)=>`<div class="pane" role="tabpanel" aria-label="${s.n}"><figure class="pane-f"><div class="pf pim"><img src="img/${RAYS[i][0]}.webp" alt="${RAYS[i][1]}" loading="lazy" decoding="async" style="object-position:${RAYS[i][2]}"></div></figure><div class="pl"><p class="mono">Луч 0${i+1}</p><h3 class="h2">${s.n}</h3>${s.s?`<p class="lead">${s.s}</p>`:''}<a class="btn" href="#price">Попасть в&nbsp;Среду</a></div><div class="pr"><ul class="dots">${li(s.p.slice(0,3).map(x=>bold(x,BL[i])))}</ul>${s.p.length>3?`<ul class="dots more" hidden>${li(s.p.slice(3).map(x=>bold(x,BL[i])))}</ul><button class="mbtn" type="button" aria-expanded="false"><span>Подробнее</span><i>+</i></button>`:''}</div></div>`).join('');
+$('#panes').innerHTML=SEAS.map((s,i)=>`<div class="pane" role="tabpanel" aria-label="${s.n}"><div class="pl"><figure class="pane-f">${PF(SEAS_P[i])}</figure><p class="mono">Луч 0${i+1}</p><h3 class="h2">${s.n}</h3>${s.s?`<p class="lead">${s.s}</p>`:''}<a class="btn" href="#price">Попасть в&nbsp;Среду</a></div><div class="pr"><ul class="dots">${li(s.p.slice(0,3).map(x=>bold(x,BL[i])))}</ul>${s.p.length>3?`<ul class="dots more" hidden>${li(s.p.slice(3).map(x=>bold(x,BL[i])))}</ul><button class="mbtn" type="button" aria-expanded="false"><span>Подробнее</span><i>+</i></button>`:''}</div></div>`).join('');
 $$('.pane .mbtn').forEach(b=>b.addEventListener('click',()=>{const u=b.previousElementSibling,o=u.hidden;u.hidden=!o;b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Свернуть':'Подробнее';b.lastChild.textContent=o?'−':'+'}));
 const sb=$$('.st-b'),panes=$$('.pane'),sFill=$('#sFill'),sSlot=$('#sSlot');let sCur=0;
 const ink=i=>{const b=sb[i],t=b.querySelector('b');const w=Math.min(b.offsetWidth-8,t.scrollWidth||b.offsetWidth);sFill.style.left=b.offsetLeft+'px';sFill.style.width=w+'px'};
