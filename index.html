@@ -942,6 +942,12 @@ body.mo .fab{display:none}
 .pane .mbtn:hover i{background:var(--ink);color:#fff}
 .pane .pl .pane-f{width:100%;margin:0 0 clamp(18px,1.6vw,28px)}.pane .pl .pane-f .pf{aspect-ratio:16/10}
 @media (max-width:900px){.pane .pl .pane-f .pf{aspect-ratio:16/9}}
+.pane .pl .pane-f{display:none}
+.pane .pr .pane-f{width:100%;margin:0 0 clamp(16px,1.4vw,24px)}.pane .pr .pane-f .pf{aspect-ratio:16/7}
+.pane .pl .lead{font-size:clamp(16px,1.25vw,23px);line-height:1.45}
+.pane .pl .h2{font-size:clamp(30px,3vw,64px)}
+.pane{align-items:start}
+@media (max-width:900px){.pane .pr .pane-f .pf{aspect-ratio:16/8}}
 </style>
 </head>
 <body>
@@ -1493,7 +1499,7 @@ const RAYS=[['ray-1','Участник читает в свете софита',
 const BL=[['Диагностика ролей','ключевой компетенции','«Фильтр аутентичности»','медийность, аудиторию и&nbsp;масштаб','Практики внимания'],['Насмотренность','«я&nbsp;+&nbsp;время»','большой идеи','Тест первых прототипов','платящих сегментов'],['Экономика создателей','монетизации','MVP','Первый выход на&nbsp;рынок','Продюсирование','Дорожная карта развития'],['Расширить круг идей и&nbsp;людей','Культура, искусство','замечать возможности','Новые формы сотрудничества','Долгосрочный взгляд']];
 const LB=['своё направление','концепцию продукта','стратегию продвижения и монетизации','новых партнёров и единомышленников'];
 const bold=(t,ws)=>ws.reduce((a,w)=>a.replace(w,'<b>'+w+'</b>'),t);
-$('#panes').innerHTML=SEAS.map((s,i)=>`<div class="pane" role="tabpanel" aria-label="${s.n}"><div class="pl"><figure class="pane-f">${PF(SEAS_P[i])}</figure><p class="mono">Луч 0${i+1}</p><h3 class="h2">${s.n}</h3>${s.s?`<p class="lead">${s.s}</p>`:''}<a class="btn" href="#price">Попасть в&nbsp;Среду</a></div><div class="pr"><ul class="dots">${li(s.p.slice(0,3).map(x=>bold(x,BL[i])))}</ul>${s.p.length>3?`<ul class="dots more" hidden>${li(s.p.slice(3).map(x=>bold(x,BL[i])))}</ul><button class="mbtn" type="button" aria-expanded="false"><span>Подробнее</span><i>+</i></button>`:''}</div></div>`).join('');
+$('#panes').innerHTML=SEAS.map((s,i)=>`<div class="pane" role="tabpanel" aria-label="${s.n}"><div class="pl"><p class="mono">Луч 0${i+1}</p><h3 class="h2">${s.n}</h3>${s.s?`<p class="lead">${s.s}</p>`:''}<a class="btn" href="#price">Попасть в&nbsp;Среду</a></div><div class="pr"><figure class="pane-f">${PF(SEAS_P[i])}</figure><ul class="dots">${li(s.p.slice(0,3).map(x=>bold(x,BL[i])))}</ul>${s.p.length>3?`<ul class="dots more" hidden>${li(s.p.slice(3).map(x=>bold(x,BL[i])))}</ul><button class="mbtn" type="button" aria-expanded="false"><span>Подробнее</span><i>+</i></button>`:''}</div></div>`).join('');
 $$('.pane .mbtn').forEach(b=>b.addEventListener('click',()=>{const u=b.previousElementSibling,o=u.hidden;u.hidden=!o;b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Свернуть':'Подробнее';b.lastChild.textContent=o?'−':'+'}));
 const sb=$$('.st-b'),panes=$$('.pane'),sFill=$('#sFill'),sSlot=$('#sSlot');let sCur=0;
 const ink=i=>{const b=sb[i],t=b.querySelector('b');const w=Math.min(b.offsetWidth-8,t.scrollWidth||b.offsetWidth);sFill.style.left=b.offsetLeft+'px';sFill.style.width=w+'px'};
