@@ -777,8 +777,9 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 .cu figure,.av figure,.gs figure{overflow:hidden;border-radius:var(--r)}
 .camp-f,.camp-f .pf{border-radius:var(--r)}
 /* затемнение при наведении */
-.vb .pf:after,.spd figure .pf:after{content:"";position:absolute;inset:0;background:var(--ink);opacity:0;transition:opacity .35s;z-index:1}
-.vb:hover .pf:after,.spd:hover figure .pf:after{opacity:1}
+.vb .pf.pim img,.spd .pf.pim img{transition:transform .8s var(--ease)}
+.vb:hover .pf.pim img,.spd:hover .pf.pim img{transform:scale(1.04)}
+.vb .pf:after,.spd figure .pf:after{display:none}
 .vb>b{z-index:2}
 /* лесенка: «Живи» и «Создавай» выше */
 .verbs{align-items:start}
