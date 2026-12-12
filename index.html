@@ -993,6 +993,7 @@ section{scroll-margin-top:64px}
 .friend .fr-c1 small{font-size:14px;color:var(--mute);font-weight:600}
 #friend,#friend-in{scroll-margin-top:90px}
 @media (max-width:900px){.friend .fr-top{grid-template-columns:1fr}.friend .fr-no{grid-template-columns:1fr}.friend .fr-l .btn,.friend .fr-cta .btn{width:100%}.friend .fr-c1{width:100%;align-items:stretch;text-align:center}.friend .fr-cta{flex-direction:column;align-items:stretch}}
+.g2 figure b,.g2:nth-child(2n) figure b{color:var(--or);text-shadow:none}
 </style>
 </head>
 <body>
@@ -1535,7 +1536,8 @@ const GAIN=[
  ['Навык договариваться','Большие замыслы материализуются вместе с другими людьми. На встречах, в «шестёрках» и игровых лабораториях будете учиться объяснять свою идею, слышать других и обсуждать конкретные условия сотрудничества.','Фото · игровая лаборатория'],
  ['Свой вектор на ближайшие 5–10 лет','Определите, что хотите создавать дальше, на какие способности опираться и с кем двигаться. Выберете задачу и следующие шаги, чтобы большой замысел обрёл новую сильную форму и приносил вам деньги.','Фото · горизонт, взгляд вперёд']
 ];
-$('#gTrack').innerHTML=GAIN.map((g,i)=>`<article class="g2" data-r style="--d:${(i%3*.08).toFixed(2)}s"><figure>${PF(g[2])}<b>0${i+1}</b></figure><h3>${T(g[0])}</h3><p class="txt">${T(g[1]).replace(/([.!?…])\s+(?=[А-ЯЁA-Z«])/g,'$1<br>')}</p></article>`).join('');
+const GAIN_ALT=['Мраморный бюст с открытой дверцей на груди и оранжевой сферой внутри','Лупа над мраморной моделью здания и оранжевая сфера на постаменте','Мраморная сфера и стопки мраморных монет вокруг оранжевого шара','Мраморные руки передают ключ рядом с оранжевой сферой, перевязаны зелёной лентой','Мраморное рукопожатие с оранжевой сферой в ладони','Мраморный телескоп и оранжевая сфера на парапете'];
+$('#gTrack').innerHTML=GAIN.map((g,i)=>`<article class="g2" data-r style="--d:${(i%3*.08).toFixed(2)}s"><figure>${PH('gain-ai-'+(i+1),GAIN_ALT[i],'50% 50%')}<b>0${i+1}</b></figure><h3>${T(g[0])}</h3><p class="txt">${T(g[1]).replace(/([.!?…])\s+(?=[А-ЯЁA-Z«])/g,'$1<br>')}</p></article>`).join('');
 
 /* СЕЗОНЫ */
 const SEAS=[
