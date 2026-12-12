@@ -956,8 +956,8 @@ body.mo .fab{display:none}
 .fab-pay{height:42px;padding:0 16px;font-size:13px}
 .wc-c p:not(.mono){font-size:14.5px;line-height:1.5;color:rgba(27,27,27,.78)}
 .wc-c div+div p:not(.mono){color:var(--ink)}
-.wc:nth-child(3) .wc-c p:not(.mono){color:rgba(242,242,240,.82)}.wc:nth-child(3) .wc-c div+div p:not(.mono){color:#fff}
-.wc-c .mono{color:rgba(27,27,27,.6)}.wc:nth-child(3) .wc-c .mono{color:rgba(242,242,240,.65)}.wc-c .mono.or{color:var(--or)!important}
+.wc:nth-child(3) .wc-c p:not(.mono){color:var(--mute)}.wc:nth-child(3) .wc-c div+div p:not(.mono){color:var(--ink)}
+.wc-c .mono{color:rgba(27,27,27,.6)}.wc:nth-child(3) .wc-c .mono{color:rgba(27,27,27,.6)}.wc-c .mono.or{color:var(--or)!important}
 .gs>p:last-child,.av p{font-size:13.5px;line-height:1.45}
 #program .head{margin-bottom:8px}
 #program .lab{margin-top:28px}
@@ -1051,6 +1051,53 @@ section{scroll-margin-top:64px}
 .pane .mbtn i:before{width:16px;height:1.5px;transform:translate(-50%,-50%)}
 .pane .mbtn i:after{width:1.5px;height:16px;transform:translate(-50%,-50%)}
 .pane .mbtn.open i:after{transform:translate(-50%,-50%) scaleY(0)}
+
+/* tariffs: plates tuck under cards */
+.tar .grid{position:relative;z-index:2}
+.tar .both{position:relative;z-index:1;margin-top:calc(-1*clamp(28px,3vw,56px));padding-top:calc(clamp(24px,2.6vw,48px) + clamp(28px,3vw,56px));transition:transform .9s var(--ease),opacity .9s}
+.tar .both[data-r]:not(.in-v){transform:translateY(-60px)!important;opacity:0}
+.friend{gap:0}.friend .fr-top{position:relative;z-index:2}
+.friend .fr-bot{position:relative;z-index:1;margin-top:calc(-1*clamp(28px,3vw,56px));padding-top:calc(clamp(28px,3.4vw,72px) + clamp(28px,3vw,56px));transition:transform .9s var(--ease),opacity .9s}
+.friend .fr-bot[data-r]:not(.in-v){transform:translateY(-60px)!important;opacity:0}
+a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a.inst:hover{filter:brightness(1.1);transform:translateY(-1px)}
+/* offline */
+.off-r{display:grid;gap:clamp(20px,2vw,32px);align-content:end}.off-r .cta-row{margin:0;justify-content:flex-start}
+.mos figcaption{border-top:0;padding-top:12px;align-items:baseline}
+.mos figcaption span:first-child{font:400 clamp(32px,3.2vw,60px)/1 'Bluescreens';letter-spacing:0;text-transform:uppercase;color:#f2f2f0}
+.ev .h2{font-size:clamp(40px,4vw,80px)}
+.ev-s{margin:0;font:700 clamp(17px,1.4vw,26px)/1.25 'Plumb',sans-serif;color:var(--or)}
+.ev .lead,.ev .txt{font:400 clamp(16px,1.15vw,21px)/1.5 'Plumb',sans-serif;color:#f2f2f0;margin:0}
+.ev .note2{font:400 clamp(14px,1vw,17px)/1.5 'Plumb',sans-serif}
+/* app block */
+#appx .cta-row.c{justify-content:flex-start}
+#appx{padding-bottom:0}#faqs{padding-top:clamp(48px,5vw,96px)}
+@media (max-width:900px){.wc figure .pf{aspect-ratio:4/5!important}.wc figure .pf img{object-position:50% 50%!important}}
+
+@media (max-width:700px){
+.sbox .stabs{display:none!important}
+.cont{width:78%!important;margin-left:auto!important;margin-right:auto!important}
+.qlist{display:block;background:#e6e5e1;border-radius:var(--r);padding:2px 18px;margin:0 0 24px}
+.qlist p{background:none;border-radius:0;padding:14px 0;border-top:1px solid rgba(27,27,27,.14)}
+.qlist p:first-child{border-top:0}
+.panes .pane{transition:transform .9s var(--ease),opacity .9s}
+.panes:not(.go) .pane{transform:translateX(70px);opacity:0}
+.panes:not(.go) .pane:nth-child(2){transform:translateX(120px)}
+.panes.go .pane:nth-child(2){transition-delay:.12s}
+}
+
+@media (max-width:700px){
+.ph{--w:min(205px,54vw)!important}
+.phs{display:flex;justify-content:center;width:100%}
+.chip{font-size:12px!important;padding:7px 12px 7px 8px!important}.chip i{width:15px!important;height:15px!important}
+.c-a{left:0!important;top:8%!important}.c-b{right:0!important;top:30%!important}.c-c{left:0!important;top:58%!important}.c-d{right:0!important;top:80%!important}
+}
+
+.vid>span{display:none!important}
+@media (max-width:1000px){
+.mos{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:0 var(--pad,22px);scroll-padding-left:var(--pad,22px);overflow-y:hidden}
+.mos figure{flex:0 0 74%}
+.mos .pf{background:#0c3a2a}
+}
 </style>
 </head>
 <body>
@@ -1374,7 +1421,7 @@ section{scroll-margin-top:64px}
         <li>Участие в&nbsp;Ассамблее в&nbsp;статусе «Создатель». Возможность представить проект и&nbsp;получить разбор от&nbsp;Advisory Board по&nbsp;специальной цене</li>
       </ul>
       <div class="row"><div><b class="pr">90&nbsp;000&nbsp;₽</b><small>Бронь места&nbsp;— 5&nbsp;000&nbsp;₽</small></div><a class="btn q" href="#popup:tarif1">Забронировать сезон</a></div>
-      <p class="inst">Доступна банковская рассрочка до&nbsp;24&nbsp;месяцев&nbsp;— от&nbsp;3&nbsp;750&nbsp;₽ в&nbsp;месяц</p>
+      <a class="inst" href="#installment">Доступна банковская рассрочка до&nbsp;24&nbsp;месяцев&nbsp;— от&nbsp;3&nbsp;750&nbsp;₽ в&nbsp;месяц</a>
     </div>
     <div class="card ac" data-r style="--d:.12s">
       <div class="top"><h3>Год</h3><span class="dur">12&nbsp;месяцев</span></div>
@@ -1388,7 +1435,7 @@ section{scroll-margin-top:64px}
         <li>Участие в&nbsp;Ассамблее в&nbsp;статусе Special Guest. Возможность представить проект и&nbsp;получить разбор от&nbsp;Advisory Board</li>
       </ul>
       <div class="row"><div><b class="pr">290&nbsp;000&nbsp;₽</b><small>Бронь места&nbsp;— 10&nbsp;000&nbsp;₽</small></div><a class="btn" href="#popup:tarif2">Забронировать год</a></div>
-      <p class="inst">Доступна банковская рассрочка до&nbsp;24&nbsp;месяцев&nbsp;— около 12&nbsp;083&nbsp;₽ в&nbsp;месяц</p>
+      <a class="inst" href="#installment">Доступна банковская рассрочка до&nbsp;24&nbsp;месяцев&nbsp;— около 12&nbsp;083&nbsp;₽ в&nbsp;месяц</a>
     </div>
   </div>
   <div class="both" data-r>
@@ -1423,7 +1470,7 @@ section{scroll-margin-top:64px}
         <p class="fr-pr"><b>15&nbsp;000&nbsp;₽</b><span>Всего за&nbsp;15&nbsp;000 рублей в&nbsp;месяц.</span></p>
       </div>
     </div>
-    <div class="fr-bot">
+    <div class="fr-bot" data-r>
       <p class="lab fr-imp">Важно! В&nbsp;тариф «Друг» не&nbsp;входят:</p>
       <dl class="fr-no">
         <div><dt><s>Диагностика ваших ролей и&nbsp;потенциала проекта</s></dt><dd>Вы&nbsp;не&nbsp;проходите диагностику на&nbsp;входе и&nbsp;по&nbsp;итогам сезона, не&nbsp;получаете персональные рекомендации о&nbsp;том, какие роли развивать и&nbsp;на&nbsp;чём сосредоточиться в&nbsp;своём проекте.</dd></div>
@@ -1467,7 +1514,7 @@ section{scroll-margin-top:64px}
   <p class="kk" data-r><span class="kslot" data-orb></span><b>12</b><i></i>Офлайн</p>
   <div class="off-h">
     <h2 class="h" data-split>Офлайн&nbsp;— сердце <em>Среды</em> MATERIUM</h2>
-    <p class="lead" data-r>Исследовать культурный код&nbsp;— действия из&nbsp;сердца длиною в&nbsp;жизнь. На&nbsp;наших живых встречах мы&nbsp;вместе создаём, исследуем, играем и&nbsp;проживаем новый человеческий, культурный и&nbsp;творческий опыт. Здесь можно узнать друг друга по-настоящему и&nbsp;почувствовать: «Это свои». Так рождаются доверие и&nbsp;желание создавать вместе.</p>
+    <div class="off-r" data-r><p class="lead">Исследовать культурный код&nbsp;— действия из&nbsp;сердца длиною в&nbsp;жизнь. На&nbsp;наших живых встречах мы&nbsp;вместе создаём, исследуем, играем и&nbsp;проживаем новый человеческий, культурный и&nbsp;творческий опыт. Здесь можно узнать друг друга по-настоящему и&nbsp;почувствовать: «Это свои». Так рождаются доверие и&nbsp;желание создавать вместе.</p><div class="cta-row"><a class="btn" href="#price">Хочу в&nbsp;Среду</a></div></div>
   </div>
   <div class="mos">
     <figure class="m1" data-r><div class="pf pim"><img src="img/off-bali.webp" alt="Встреча MATERIUM на Бали" loading="lazy" decoding="async" style="object-position:50% 40%"></div><figcaption><span>Бали</span><span>Индонезия</span></figcaption></figure>
@@ -1483,17 +1530,16 @@ section{scroll-margin-top:64px}
   <div class="evs">
     <article class="ev" data-r>
       <figure><div class="pf pim"><img src="img/off-bali-tea.webp" alt="Чайная церемония на кемпе MATERIUM на Бали" loading="lazy" decoding="async" style="object-position:50% 55%"></div></figure>
-      <p class="ev-d"><b>17 января</b><span>Бали</span></p>
-      <h3 class="h2">Один день в&nbsp;окружении <em>своих</em></h3>
+      <h3 class="h2">Бали</h3>
+      <p class="ev-s">17 января · Один день в&nbsp;окружении своих</p>
       <p class="lead">17&nbsp;января встречаемся на&nbsp;Бали на&nbsp;однодневном кемпе MATERIUM. Игра, музыка и&nbsp;влияние&nbsp;— через работу с&nbsp;телом и&nbsp;проявленностью, воркшопы, разговоры на&nbsp;камеру, перформанс и&nbsp;общую рефлексию.</p>
       <p class="txt">С&nbsp;утра до&nbsp;вечера рядом с&nbsp;Марисабель, предпринимателями и&nbsp;создателями. Будем знакомиться, пробовать новое и&nbsp;проживать опыт, который хочется разделить со&nbsp;своими.</p>
       <p class="note2">Участие в&nbsp;самом кемпе 17&nbsp;января бесплатно для&nbsp;участников Среды. Перелёт на&nbsp;Бали участник оплачивает самостоятельно.</p>
-      <div class="cta-row"><a class="btn" href="#price">Хочу в&nbsp;Среду</a></div>
     </article>
     <article class="ev" data-r style="--d:.1s">
       <figure><div class="pf pim"><img src="img/off-uglich.webp" alt="Углич с высоты" loading="lazy" decoding="async"></div></figure>
-      <p class="ev-d"><b>Углич</b><span>Резиденция</span></p>
-      <h3 class="h2">Резиденция в&nbsp;Угличе</h3>
+      <h3 class="h2">Углич</h3>
+      <p class="ev-s">Резиденция MATERIUM</p>
       <p class="lead">Резиденция MATERIUM в&nbsp;Угличе&nbsp;— собственный дом и&nbsp;пространство для&nbsp;живых встреч участников.</p>
     </article>
   </div>
@@ -1657,6 +1703,7 @@ sb.forEach((b,i)=>b.addEventListener('click',()=>season(i)));
 $$('#cont .ray,#cont .rl').forEach(r=>{r.addEventListener('click',()=>season(+r.dataset.i));r.addEventListener('mouseenter',()=>{RAY.h=+r.dataset.i;$('#cont').classList.add('hv');$$('#cont .ray,#cont .rl').forEach(q=>q.classList.toggle('hov',q.dataset.i===r.dataset.i))});r.addEventListener('mouseleave',()=>{RAY.h=-1;$('#cont').classList.remove('hv');$$('#cont .hov').forEach(q=>q.classList.remove('hov'))})});
 stabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight')season(Math.min(3,sCur+1));if(e.key==='ArrowLeft')season(Math.max(0,sCur-1))});
 {const P=$('#panes');let raf=0;P.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const L=P.scrollLeft+parseFloat(getComputedStyle(P).paddingLeft||0);let b=0,bd=1e9;panes.forEach((q,j)=>{const d=Math.abs(q.offsetLeft-L);if(d<bd){bd=d;b=j}});if(b!==sCur)season(b,'sc')})},{passive:true})}
+{const P=$('#panes');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){P.classList.add('go');o.disconnect()}},{threshold:.25}).observe(P)}
 season(0);addEventListener('resize',()=>season(sCur));
 
 /* ФОРМАТЫ МЕСЯЦА */
