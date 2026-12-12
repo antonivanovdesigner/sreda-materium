@@ -1098,6 +1098,16 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
 .mos figure{flex:0 0 74%}
 .mos .pf{background:#0c3a2a}
 }
+
+.tar .grid{align-items:stretch}
+.tar .both{background:#e7e5df}
+.friend .fr-bot{background:#e7e5df}
+.evs{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:stretch}
+.ev:first-child .pf{aspect-ratio:16/9}
+.ev:last-child{display:flex;flex-direction:column;gap:clamp(12px,1.2vw,20px)}
+.ev:last-child figure{flex:1;display:flex;min-height:300px}
+.ev:last-child figure .pf{flex:1;aspect-ratio:auto;height:auto}
+@media (max-width:900px){.evs{grid-template-columns:1fr}.ev:last-child figure{min-height:0;display:block}.ev:last-child figure .pf{aspect-ratio:3/2;height:auto}}
 </style>
 </head>
 <body>
@@ -1566,7 +1576,6 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
       <p class="lead" data-r>Технология приложения развивается вместе со&nbsp;Средой. Её&nbsp;задача&nbsp;— помогать участникам находить друг друга по&nbsp;идеям, ценностям, компетенциям и&nbsp;ресурсам.</p>
     </div>
   </div>
-  <div class="cta-row c" data-r><a class="btn" href="#price">Хочу в&nbsp;Среду</a></div>
 </div></section>
 
 <!-- 16. FAQ -->
