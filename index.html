@@ -994,6 +994,12 @@ section{scroll-margin-top:64px}
 #friend,#friend-in{scroll-margin-top:90px}
 @media (max-width:900px){.friend .fr-top{grid-template-columns:1fr}.friend .fr-no{grid-template-columns:1fr}.friend .fr-l .btn,.friend .fr-cta .btn{width:100%}.friend .fr-c1{width:100%;align-items:stretch;text-align:center}.friend .fr-cta{flex-direction:column;align-items:stretch}}
 .g2 figure b,.g2:nth-child(2n) figure b{color:var(--or);text-shadow:none}
+.friend h2{font-size:clamp(48px,4.4vw,104px);line-height:.86;margin:0 0 clamp(18px,1.6vw,28px)}
+.friend .fr-lead1{font-size:clamp(22px,1.9vw,36px);line-height:1.15}
+.friend .fr-cta{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:10px clamp(16px,1.6vw,28px)}
+.friend .fr-cta .btn{width:auto}
+.friend .fr-cta small{grid-column:1;font-size:14px;color:var(--mute);font-weight:600;padding-left:4px}
+@media (max-width:900px){.friend .fr-cta{grid-template-columns:1fr;justify-content:stretch}.friend .fr-cta .btn{width:100%}.friend .fr-cta small{text-align:center;padding:0}}
 </style>
 </head>
 <body>
@@ -1364,8 +1370,8 @@ section{scroll-margin-top:64px}
   <div class="friend" id="friend" data-r>
     <div class="fr-top">
       <div class="fr-l">
-        <p class="mono">Тариф «Друг»</p>
-        <h2 class="h2">Получите доступ к&nbsp;комьюнити и&nbsp;станьте другом Среды</h2>
+        <h2 class="h2">Тариф Друг</h2>
+        <p class="lead fr-lead1">Получите доступ к&nbsp;комьюнити и&nbsp;станьте другом Среды</p>
         <p class="lead">Быть среди своих, расширять картину мира и&nbsp;находить людей, с&nbsp;которыми хочется создавать.</p>
         <p class="txt">Присоединяйтесь к&nbsp;комьюнити MATERIUM, участвуйте во&nbsp;встречах и&nbsp;знакомьтесь с&nbsp;предпринимателями, художниками, продюсерами и&nbsp;создателями.</p>
         <a class="btn" href="#friend-in">Стать другом Среды</a>
@@ -1396,8 +1402,9 @@ section{scroll-margin-top:64px}
       </dl>
       <p class="fr-end">Если вам важно быть рядом, знакомиться и&nbsp;расширять картину мира&nbsp;— выбирайте доступ в&nbsp;комьюнити. Если хотите пройти со&nbsp;своей идеей путь от&nbsp;первого вопроса до&nbsp;результата, который можно показать другим,&nbsp;— присоединяйтесь на&nbsp;сезон или год.</p>
       <div class="fr-cta">
-        <div class="fr-c1"><a class="btn" href="#popup:tarif3">Получить доступ</a><small>За&nbsp;15&nbsp;000 рублей в&nbsp;месяц</small></div>
+        <a class="btn" href="#popup:tarif3">Получить доступ</a>
         <a class="btn q" href="#tar-grid">Выбрать сезон или год</a>
+        <small>За&nbsp;15&nbsp;000 рублей в&nbsp;месяц</small>
       </div>
     </div>
   </div>
