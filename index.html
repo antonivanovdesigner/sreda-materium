@@ -1027,9 +1027,6 @@ section{scroll-margin-top:64px}
 
 .author .tl{margin-top:0}
 
-.rnav{display:flex;justify-content:flex-end;gap:10px;margin-top:clamp(18px,1.6vw,28px)}
-@media (max-width:900px){.rnav{justify-content:center}}
-.rnav .arr svg{width:42%;height:42%}.rnav .arr{box-shadow:inset 0 0 0 1.5px rgba(27,27,27,.35)}
 
 @media (min-width:1001px){.mos .m1 .pf,.mos .m2 .pf,.mos .m3 .pf{aspect-ratio:1/1}}
 @media (max-width:1000px){.mos .m1 .pf,.mos .m2 .pf,.mos .m3 .pf{aspect-ratio:1/1}.mos figure{flex-basis:78%}}
@@ -1048,6 +1045,12 @@ section{scroll-margin-top:64px}
 .ev .lead{margin:0;color:#f2f2f0}.ev .txt{margin:0}.ev .note2{margin:0}
 .ev .cta-row{margin-top:clamp(8px,1vw,16px);justify-content:flex-start}
 @media (max-width:900px){.evs{grid-template-columns:1fr;gap:clamp(48px,12vw,72px)}}
+
+.pane .mbtn i{position:relative;font-size:0}
+.pane .mbtn i:before,.pane .mbtn i:after{content:"";position:absolute;left:50%;top:50%;background:currentColor;border-radius:1px;transition:transform .3s}
+.pane .mbtn i:before{width:16px;height:1.5px;transform:translate(-50%,-50%)}
+.pane .mbtn i:after{width:1.5px;height:16px;transform:translate(-50%,-50%)}
+.pane .mbtn.open i:after{transform:translate(-50%,-50%) scaleY(0)}
 </style>
 </head>
 <body>
@@ -1306,7 +1309,6 @@ section{scroll-margin-top:64px}
       <div class="ln"><i id="sFill"></i></div>
     </div>
     <div class="panes" id="panes"></div>
-    <div class="rnav"><button class="arr" type="button" id="rPrev" aria-label="Предыдущий луч"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arr" type="button" id="rNext" aria-label="Следующий луч"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     </div>
   </div>
 
@@ -1645,16 +1647,14 @@ const RAYS=[['ray-1','Участник читает в свете софита',
 const BL=[['Диагностика ролей','ключевой компетенции','«Фильтр аутентичности»','медийность, аудиторию и&nbsp;масштаб','Практики внимания'],['Насмотренность','«я&nbsp;+&nbsp;время»','большой идеи','Тест первых прототипов','платящих сегментов'],['Экономика создателей','монетизации','MVP','Первый выход на&nbsp;рынок','Продюсирование','Дорожная карта развития'],['Расширить круг идей и&nbsp;людей','Культура, искусство','замечать возможности','Новые формы сотрудничества','Долгосрочный взгляд']];
 const LB=['своё направление','концепцию продукта','стратегию продвижения','новых партнёров и единомышленников'];
 const bold=(t,ws)=>ws.reduce((a,w)=>a.replace(w,'<b>'+w+'</b>'),t);
-$('#panes').innerHTML=SEAS.map((s,i)=>`<div class="pane" role="tabpanel" aria-label="${s.n}"><div class="pl"><p class="mono">Луч 0${i+1}</p><h3 class="h2">${s.n}</h3>${s.s?`<p class="lead">${s.s}</p>`:''}<a class="btn" href="#price">Попасть в&nbsp;Среду</a></div><div class="pr"><figure class="pane-f">${PH('ray-ai-'+(i+1),RAY_ALT[i],RAY_POS[i])}</figure><ul class="dots">${li(s.p.slice(0,3).map(x=>bold(x,BL[i])))}</ul>${s.p.length>3?`<ul class="dots more" hidden>${li(s.p.slice(3).map(x=>bold(x,BL[i])))}</ul><button class="mbtn" type="button" aria-expanded="false"><span>Подробнее</span><i>+</i></button>`:''}</div></div>`).join('');
-$$('.pane .mbtn').forEach(b=>b.addEventListener('click',()=>{const u=b.previousElementSibling,o=u.hidden;u.hidden=!o;b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Свернуть':'Подробнее';b.lastChild.textContent=o?'−':'+'}));
+$('#panes').innerHTML=SEAS.map((s,i)=>`<div class="pane" role="tabpanel" aria-label="${s.n}"><div class="pl"><p class="mono">Луч 0${i+1}</p><h3 class="h2">${s.n}</h3>${s.s?`<p class="lead">${s.s}</p>`:''}<a class="btn" href="#price">Попасть в&nbsp;Среду</a></div><div class="pr"><figure class="pane-f">${PH('ray-ai-'+(i+1),RAY_ALT[i],RAY_POS[i])}</figure><ul class="dots">${li(s.p.slice(0,3).map(x=>bold(x,BL[i])))}</ul>${s.p.length>3?`<ul class="dots more" hidden>${li(s.p.slice(3).map(x=>bold(x,BL[i])))}</ul><button class="mbtn" type="button" aria-expanded="false"><span>Подробнее</span><i aria-hidden="true"></i></button>`:''}</div></div>`).join('');
+$$('.pane .mbtn').forEach(b=>b.addEventListener('click',()=>{const u=b.previousElementSibling,o=u.hidden;u.hidden=!o;b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Свернуть':'Подробнее';b.classList.toggle('open',o)}));
 const sb=$$('.st-b'),panes=$$('.pane'),sFill=$('#sFill'),sSlot=$('#sSlot');let sCur=0;
 const ink=i=>{const b=sb[i],t=b.querySelector('b');const w=Math.min(b.offsetWidth-8,t.scrollWidth||b.offsetWidth);sFill.style.left=b.offsetLeft+'px';sFill.style.width=w+'px'};
 const season=(i,fromBtn)=>{sCur=i;if(fromBtn!=='sc'){const P=$('#panes');P.scrollTo({left:Math.max(0,panes[i].offsetLeft-parseFloat(getComputedStyle(P).paddingLeft||0)),behavior:reduce?'auto':'smooth'})}sb.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});panes.forEach((p,j)=>p.classList.toggle('on',j===i));$$('#cont .ray,#cont .rl').forEach(r=>r.classList.toggle('on',+r.dataset.i===i));RAY.a=i;ink(i);stabs.scrollTo({left:Math.max(0,sb[i].offsetLeft-24),behavior:reduce?'auto':'smooth'});
- $('#rPrev').disabled=i<=0;$('#rNext').disabled=i>=panes.length-1;
  if(fromBtn===true){const t=$('#stabs').getBoundingClientRect().top;if(t<0)scrollBy({top:t-100,behavior:reduce?'auto':'smooth'})}};
 sb.forEach((b,i)=>b.addEventListener('click',()=>season(i)));
 $$('#cont .ray,#cont .rl').forEach(r=>{r.addEventListener('click',()=>season(+r.dataset.i));r.addEventListener('mouseenter',()=>{RAY.h=+r.dataset.i;$('#cont').classList.add('hv');$$('#cont .ray,#cont .rl').forEach(q=>q.classList.toggle('hov',q.dataset.i===r.dataset.i))});r.addEventListener('mouseleave',()=>{RAY.h=-1;$('#cont').classList.remove('hv');$$('#cont .hov').forEach(q=>q.classList.remove('hov'))})});
-$('#rPrev').addEventListener('click',()=>season(Math.max(0,sCur-1)));$('#rNext').addEventListener('click',()=>season(Math.min(panes.length-1,sCur+1)));
 stabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight')season(Math.min(3,sCur+1));if(e.key==='ArrowLeft')season(Math.max(0,sCur-1))});
 {const P=$('#panes');let raf=0;P.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const L=P.scrollLeft+parseFloat(getComputedStyle(P).paddingLeft||0);let b=0,bd=1e9;panes.forEach((q,j)=>{const d=Math.abs(q.offsetLeft-L);if(d<bd){bd=d;b=j}});if(b!==sCur)season(b,'sc')})},{passive:true})}
 season(0);addEventListener('resize',()=>season(sCur));
