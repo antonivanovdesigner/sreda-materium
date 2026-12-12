@@ -1000,6 +1000,10 @@ section{scroll-margin-top:64px}
 .friend .fr-cta .btn{width:auto}
 .friend .fr-cta small{grid-column:1;font-size:14px;color:var(--mute);font-weight:600;padding-left:4px}
 @media (max-width:900px){.friend .fr-cta{grid-template-columns:1fr;justify-content:stretch}.friend .fr-cta .btn{width:100%}.friend .fr-cta small{text-align:center;padding:0}}
+.vid img.vthumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,.1) 55%,rgba(0,0,0,.15));pointer-events:none}
+.vid button,.vid>span{z-index:2}.vid.play:after{display:none}
+@media (min-width:1001px){.mos .m1{grid-column:1/span 6}.mos .m2,.mos .m3{grid-column:7/span 6}}
 </style>
 </head>
 <body>
@@ -1658,6 +1662,10 @@ const CUR=[
 $('#cur').innerHTML=CUR.map((p,i)=>`<article class="cu" data-r style="--d:${(i*.1).toFixed(2)}s"><figure>${face(p[3],p[0])}</figure><p class="mono"><span>Куратор 0${i+1}</span><span class="or">${p[2]}</span></p><h3>${p[0]}</h3><p>${T(p[1])}</p></article>`).join('');
 
 /* ВИДЕО: плеер подставляет YouTube по клику (ссылки появятся в data-yt) */
+$$('.vid[data-yt]').forEach(v=>{const id=(v.dataset.yt||'').trim();if(!id)return;const im=new Image();im.className='vthumb';im.alt='';im.decoding='async';im.loading='lazy';let step=0;const src=['maxresdefault','sddefault','hqdefault'];
+ const load=()=>{im.src='https://i.ytimg.com/vi/'+id+'/'+src[step]+'.jpg'};
+ im.onload=()=>{if(im.naturalWidth<=160&&step<src.length-1){step++;load()}};im.onerror=()=>{if(step<src.length-1){step++;load()}};
+ load();v.insertBefore(im,v.firstChild)});
 $$('.vid').forEach(v=>v.querySelector('button').addEventListener('click',()=>{const id=(v.dataset.yt||'').trim();if(!id){v.classList.add('soon');return}
  v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Фильм MATERIUM" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;v.classList.add('play')}));
 const carousel=(ks,pv,nx)=>{const step=()=>ks.firstElementChild.offsetWidth+24;const upd=()=>{pv.disabled=ks.scrollLeft<4;nx.disabled=ks.scrollLeft>ks.scrollWidth-ks.clientWidth-4};
