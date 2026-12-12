@@ -1037,6 +1037,17 @@ section{scroll-margin-top:64px}
 
 .films .f-t{margin-bottom:clamp(32px,3.6vw,72px)}
 @media (max-width:1000px){.films .f-t{margin-bottom:clamp(20px,6vw,36px)}}
+
+.evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,96px);margin-top:var(--sp);align-items:start}
+.ev{display:grid;gap:clamp(12px,1.2vw,20px);align-content:start}
+.ev figure{margin:0}.ev .pf{aspect-ratio:3/2}
+.ev-d{display:flex;align-items:baseline;gap:14px;margin:clamp(8px,1vw,16px) 0 0}
+.ev-d b{font-family:'Bluescreens';font-weight:400;font-size:clamp(40px,3.6vw,72px);line-height:.9;color:var(--or)}
+.ev-d span{font:700 clamp(13px,.95vw,17px)/1 'Plumb',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f2f2f0}
+.ev .h2{font-size:clamp(30px,2.6vw,56px);margin:0}
+.ev .lead{margin:0;color:#f2f2f0}.ev .txt{margin:0}.ev .note2{margin:0}
+.ev .cta-row{margin-top:clamp(8px,1vw,16px);justify-content:flex-start}
+@media (max-width:900px){.evs{grid-template-columns:1fr;gap:clamp(48px,12vw,72px)}}
 </style>
 </head>
 <body>
@@ -1467,20 +1478,22 @@ section{scroll-margin-top:64px}
     <div class="vid" data-r style="--d:.1s" data-yt="H-4rx5sxGDA"><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 02</span></div>
     <div class="vid" data-r style="--d:.2s" data-yt="h5ut2idkYNE"><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 03</span></div>
   </div>
-  <div class="camp">
-    <div class="c-d" data-r><b>17</b><span>января<br>Бали</span></div>
-    <div class="c-t">
-      <p class="mono" data-r>17 января · Бали</p>
-      <h3 class="h2" data-split>Один день в&nbsp;окружении <em>своих</em></h3>
-      <p class="lead" data-r>17&nbsp;января встречаемся на&nbsp;Бали на&nbsp;однодневном кемпе MATERIUM. Игра, музыка и&nbsp;влияние&nbsp;— через работу с&nbsp;телом и&nbsp;проявленностью, воркшопы, разговоры на&nbsp;камеру, перформанс и&nbsp;общую рефлексию.</p>
-      <p class="txt" data-r>С&nbsp;утра до&nbsp;вечера рядом с&nbsp;Марисабель, предпринимателями и&nbsp;создателями. Будем знакомиться, пробовать новое и&nbsp;проживать опыт, который хочется разделить со&nbsp;своими.</p>
-      <p class="note2" data-r>Участие в&nbsp;самом кемпе 17&nbsp;января бесплатно для&nbsp;участников Среды. Перелёт на&nbsp;Бали участник оплачивает самостоятельно.</p>
-      <div class="cta-row" data-r><a class="btn" href="#price">Хочу в&nbsp;Среду</a></div>
-    </div>
-  </div>
-    <div class="ugl">
-    <figure data-r><div class="pf"><span>Фото · дом MATERIUM в&nbsp;Угличе</span></div><figcaption><span>Углич</span><span>Резиденция MATERIUM</span></figcaption></figure>
-    <div data-r style="--d:.1s"><p class="mono">Резиденция</p><h3 class="h2">Резиденция в&nbsp;Угличе</h3><p class="lead">Резиденция MATERIUM в&nbsp;Угличе&nbsp;— собственный дом и&nbsp;пространство для&nbsp;живых встреч участников.</p></div>
+  <div class="evs">
+    <article class="ev" data-r>
+      <figure><div class="pf pim"><img src="img/off-bali-tea.webp" alt="Чайная церемония на кемпе MATERIUM на Бали" loading="lazy" decoding="async" style="object-position:50% 55%"></div></figure>
+      <p class="ev-d"><b>17 января</b><span>Бали</span></p>
+      <h3 class="h2">Один день в&nbsp;окружении <em>своих</em></h3>
+      <p class="lead">17&nbsp;января встречаемся на&nbsp;Бали на&nbsp;однодневном кемпе MATERIUM. Игра, музыка и&nbsp;влияние&nbsp;— через работу с&nbsp;телом и&nbsp;проявленностью, воркшопы, разговоры на&nbsp;камеру, перформанс и&nbsp;общую рефлексию.</p>
+      <p class="txt">С&nbsp;утра до&nbsp;вечера рядом с&nbsp;Марисабель, предпринимателями и&nbsp;создателями. Будем знакомиться, пробовать новое и&nbsp;проживать опыт, который хочется разделить со&nbsp;своими.</p>
+      <p class="note2">Участие в&nbsp;самом кемпе 17&nbsp;января бесплатно для&nbsp;участников Среды. Перелёт на&nbsp;Бали участник оплачивает самостоятельно.</p>
+      <div class="cta-row"><a class="btn" href="#price">Хочу в&nbsp;Среду</a></div>
+    </article>
+    <article class="ev" data-r style="--d:.1s">
+      <figure><div class="pf pim"><img src="img/off-uglich.webp" alt="Углич с высоты" loading="lazy" decoding="async"></div></figure>
+      <p class="ev-d"><b>Углич</b><span>Резиденция</span></p>
+      <h3 class="h2">Резиденция в&nbsp;Угличе</h3>
+      <p class="lead">Резиденция MATERIUM в&nbsp;Угличе&nbsp;— собственный дом и&nbsp;пространство для&nbsp;живых встреч участников.</p>
+    </article>
   </div>
 </div></section>
 
