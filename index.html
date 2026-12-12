@@ -964,6 +964,35 @@ body.mo .fab{display:none}
 .sec#program{padding-bottom:clamp(40px,10vw,64px)}
 section{scroll-margin-top:64px}
 }
+
+/* ТАРИФ «ДРУГ» */
+.friend{margin-top:clamp(16px,1.6vw,32px);display:grid;gap:clamp(14px,1.4vw,28px)}
+.friend .fr-top{background:var(--ink);color:#f2f2f0;border-radius:calc(var(--r)*1.3);padding:clamp(28px,3.4vw,72px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,110px);align-items:start}
+.friend .mono{color:rgba(242,242,240,.6);margin-bottom:clamp(14px,1.4vw,24px)}
+.friend h2{font-family:'Bluescreens';font-weight:400;text-transform:uppercase;font-size:clamp(40px,4.6vw,104px);line-height:.9;margin:0 0 clamp(20px,2vw,36px)}
+.friend .lead{font-size:clamp(20px,1.7vw,32px);line-height:1.25;font-weight:600;color:#fff;margin:0 0 clamp(14px,1.2vw,22px)}
+.friend .fr-l .txt{color:rgba(242,242,240,.72);margin:0 0 clamp(24px,2.4vw,44px);max-width:34em}
+.friend .fr-r{padding-top:0}
+.friend .lab{font:500 clamp(11px,.72vw,13px)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(242,242,240,.6);margin:0 0 clamp(14px,1.2vw,22px)}
+.friend .fr-r .dots{font-size:clamp(17px,1.2vw,23px);line-height:1.4;color:#f2f2f0;display:grid;gap:clamp(10px,.9vw,16px)}
+.friend .fr-r .dots li:before{background:var(--or);opacity:1}
+.friend .fr-r>.txt{color:rgba(242,242,240,.72);margin:clamp(24px,2.2vw,40px) 0 0;padding-top:clamp(20px,1.8vw,32px);border-top:1px solid rgba(242,242,240,.2)}
+.friend .fr-pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin:clamp(24px,2.2vw,40px) 0 0}
+.friend .fr-pr b{font-family:'Bluescreens';font-weight:400;font-size:clamp(52px,4.6vw,110px);line-height:.85;color:var(--or)}
+.friend .fr-pr span{font-weight:700;font-size:clamp(15px,1.1vw,20px);color:rgba(242,242,240,.8)}
+.friend .fr-bot{background:#fff;border-radius:calc(var(--r)*1.3);padding:clamp(28px,3.4vw,72px)}
+.friend .fr-bot .lab{color:var(--ink);font-size:clamp(13px,.95vw,17px);margin-bottom:clamp(20px,2vw,36px)}
+.friend .fr-no{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,110px)}
+.friend .fr-no>div{padding:clamp(16px,1.5vw,26px) 0;border-top:1px solid var(--line)}
+.friend .fr-no dt{font-family:'Bluescreens';font-weight:400;text-transform:uppercase;font-size:clamp(22px,1.9vw,40px);line-height:1;color:var(--ink)}
+.friend .fr-no dt s{text-decoration-thickness:2px;text-decoration-color:var(--or)}
+.friend .fr-no dd{margin:10px 0 0;font-size:clamp(14.5px,1vw,18px);line-height:1.5;color:var(--mute)}
+.friend .fr-end{margin:clamp(24px,2.4vw,44px) 0 0;padding-top:clamp(20px,2vw,36px);border-top:2px solid var(--ink);font-size:clamp(18px,1.4vw,26px);line-height:1.35;font-weight:600;max-width:46em}
+.friend .fr-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px clamp(20px,2vw,36px);margin-top:clamp(24px,2.4vw,44px)}
+.friend .fr-c1{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.friend .fr-c1 small{font-size:14px;color:var(--mute);font-weight:600}
+#friend,#friend-in{scroll-margin-top:90px}
+@media (max-width:900px){.friend .fr-top{grid-template-columns:1fr}.friend .fr-no{grid-template-columns:1fr}.friend .fr-l .btn,.friend .fr-cta .btn{width:100%}.friend .fr-c1{width:100%;align-items:stretch;text-align:center}.friend .fr-cta{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body>
@@ -1273,7 +1302,7 @@ section{scroll-margin-top:64px}
     <h2 class="h" data-split>Выберите формат участия</h2>
     <p class="seats" data-r><b>100</b><span>Всего<br>мест</span></p>
   </div>
-  <div class="grid">
+  <div class="grid" id="tar-grid">
     <div class="card" data-r>
       <div class="top"><h3>Сезон</h3><span class="dur">3&nbsp;месяца</span></div>
       <p class="txt" style="color:var(--ink)">Для тех, кто хочет познакомиться с&nbsp;методом и&nbsp;людьми, выбрать задачу и&nbsp;начать работу в&nbsp;Среде.</p>
@@ -1311,6 +1340,47 @@ section{scroll-margin-top:64px}
         <li>Культурные маршруты MATERIUM и&nbsp;доступ к&nbsp;«Голому чату»</li>
         <li>Возможность создать исследовательский хаб и&nbsp;запустить свою лабораторию</li>
     </ul>
+  </div>
+
+  <div class="friend" id="friend" data-r>
+    <div class="fr-top">
+      <div class="fr-l">
+        <p class="mono">Тариф «Друг»</p>
+        <h2 class="h2">Получите доступ к&nbsp;комьюнити и&nbsp;станьте другом Среды</h2>
+        <p class="lead">Быть среди своих, расширять картину мира и&nbsp;находить людей, с&nbsp;которыми хочется создавать.</p>
+        <p class="txt">Присоединяйтесь к&nbsp;комьюнити MATERIUM, участвуйте во&nbsp;встречах и&nbsp;знакомьтесь с&nbsp;предпринимателями, художниками, продюсерами и&nbsp;создателями.</p>
+        <a class="btn" href="#friend-in">Стать другом Среды</a>
+      </div>
+      <div class="fr-r" id="friend-in">
+        <p class="lab">Что входит</p>
+        <ul class="dots">
+          <li>Воркшопы с&nbsp;Марисабель.</li>
+          <li>Лекторий от&nbsp;приглашённых спикеров.</li>
+          <li>Доступ к&nbsp;приложению MATERIUM.</li>
+          <li>Чаты комьюнити для&nbsp;общения, знакомств и&nbsp;совместных инициатив.</li>
+          <li>Возможность участвовать в&nbsp;офлайн-встречах Среды.</li>
+        </ul>
+        <p class="txt">Став другом Среды, вы&nbsp;становитесь частью комьюнити: знакомитесь с&nbsp;людьми, приходите на&nbsp;воркшопы Марисабель и&nbsp;участвуете в&nbsp;лектории, общаетесь в&nbsp;приложении и&nbsp;чатах, участвуете в&nbsp;офлайн-жизни Среды.</p>
+        <p class="fr-pr"><b>15&nbsp;000&nbsp;₽</b><span>Всего за&nbsp;15&nbsp;000 рублей в&nbsp;месяц.</span></p>
+      </div>
+    </div>
+    <div class="fr-bot">
+      <p class="lab fr-imp">Важно! В&nbsp;тариф «Друг» не&nbsp;входят:</p>
+      <dl class="fr-no">
+        <div><dt><s>Диагностика ваших ролей и&nbsp;потенциала проекта</s></dt><dd>Вы&nbsp;не&nbsp;проходите диагностику на&nbsp;входе и&nbsp;по&nbsp;итогам сезона, не&nbsp;получаете персональные рекомендации о&nbsp;том, какие роли развивать и&nbsp;на&nbsp;чём сосредоточиться в&nbsp;своём проекте.</dd></div>
+        <div><dt><s>Ваша «шестёрка» на&nbsp;сезон</s></dt><dd>Для вас не&nbsp;подбирается постоянная группа по&nbsp;ролям и&nbsp;задачам. Еженедельная работа по&nbsp;протоколам, где участники разбирают продукт, позиционирование, гипотезы и&nbsp;следующие шаги, остаётся в&nbsp;старших тарифах.</dd></div>
+        <div><dt><s>Игровые лаборатории</s></dt><dd>Практика, в&nbsp;которой вы&nbsp;пробуете новые роли, исследуете свою ситуацию и&nbsp;проверяете варианты действий перед тем, как перенести их&nbsp;в&nbsp;проект, в&nbsp;«Друга» не&nbsp;включена.</dd></div>
+        <div><dt><s>Кураторское сопровождение</s></dt><dd>В&nbsp;тарифе нет работы с&nbsp;кураторами над вашей задачей, решениями, проявленностью и&nbsp;взаимодействием с&nbsp;другими людьми. Участие в&nbsp;комьюнити не&nbsp;предполагает индивидуального разбора вашего пути.</dd></div>
+        <div><dt><s>Доступ к&nbsp;Advisory Board</s></dt><dd>Вы&nbsp;не&nbsp;представляете свой замысел участникам борда и&nbsp;не&nbsp;получаете от&nbsp;них разбор проекта: взгляд на&nbsp;его потенциал, вопросы к&nbsp;бизнес-логике и&nbsp;обратную связь о&nbsp;возможных направлениях развития.</dd></div>
+        <div><dt><s>Представление проекта на&nbsp;Ассамблее</s></dt><dd>В&nbsp;тариф не&nbsp;входит возможность вынести результат своей работы на&nbsp;Ассамблею, сформулировать запрос к&nbsp;экспертам и&nbsp;получить обратную связь по&nbsp;своему проекту.</dd></div>
+        <div><dt><s>Индивидуальные сессии с&nbsp;командой MATERIUM</s></dt><dd>Персональная работа по&nbsp;результатам диагностики, которая предусмотрена в&nbsp;годовом участии, в&nbsp;«Друге» недоступна.</dd></div>
+      </dl>
+      <p class="fr-end">Если вам важно быть рядом, знакомиться и&nbsp;расширять картину мира&nbsp;— выбирайте доступ в&nbsp;комьюнити. Если хотите пройти со&nbsp;своей идеей путь от&nbsp;первого вопроса до&nbsp;результата, который можно показать другим,&nbsp;— присоединяйтесь на&nbsp;сезон или год.</p>
+      <div class="fr-cta">
+        <div class="fr-c1"><a class="btn" href="#popup:tarif3">Получить доступ</a><small>За&nbsp;15&nbsp;000 рублей в&nbsp;месяц</small></div>
+        <a class="btn q" href="#tar-grid">Выбрать сезон или год</a>
+      </div>
+    </div>
   </div>
 
   <div class="inst2" id="installment">
@@ -1366,7 +1436,6 @@ section{scroll-margin-top:64px}
     <figure data-r><div class="pf"><span>Фото · дом MATERIUM в&nbsp;Угличе</span></div><figcaption><span>Углич</span><span>Резиденция MATERIUM</span></figcaption></figure>
     <div data-r style="--d:.1s"><p class="mono">Резиденция</p><h3 class="h2">Резиденция в&nbsp;Угличе</h3><p class="lead">Резиденция MATERIUM в&nbsp;Угличе&nbsp;— собственный дом и&nbsp;пространство для&nbsp;живых встреч участников.</p></div>
   </div>
-  <!-- Здесь будет блок с тарифом «Друг» (к 22 декабря) -->
 </div></section>
 
 <!-- 15. ПРИЛОЖЕНИЕ -->
