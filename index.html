@@ -1385,6 +1385,25 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
 }
 /* fix: класс .dk секций не должен действовать на шапку в финале */
 .hd.dk{padding:0;margin:0;height:var(--hh);color:var(--ink)}
+/* ===== v2-13: правки Антона 17.12 22:13 */
+.rail,.ks,.panes,.stabs,.mos,#prs{overflow-y:hidden;overscroll-behavior-x:contain}
+#people{margin-top:0}
+@media (min-width:1001px){
+ #appx .appg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,5vw,120px) clamp(60px,6vw,140px);align-items:center}
+ #appx .app-l{align-self:center;max-width:34em}
+ #appx .phs{justify-content:center}
+ #appx .app-r{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,2.6vw,48px) clamp(20px,2vw,40px);margin-top:clamp(24px,3vw,56px)}
+ #appx .app-r .lab{margin:0;padding-top:16px;border-top:1px solid var(--ink);color:var(--ink);align-self:stretch}
+ #appx .afun{display:contents}
+ #appx .afun li{display:block;padding:16px 0 0;border-top:1px solid var(--rule)}
+ #appx .afun b{display:block;font-size:clamp(34px,2.6vw,52px);margin-bottom:clamp(14px,1.2vw,22px)}
+ #appx .afun h4{font-size:clamp(17px,1.2vw,22px);margin-bottom:8px}
+}
+@media (min-width:1001px){
+ #appx .appg{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+ #appx .app-l .asec{max-width:30em}
+ #appx .phs{width:auto;justify-self:center}
+}
 </style>
 </head>
 <body>
