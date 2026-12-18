@@ -1539,6 +1539,23 @@ h1,h2,h3,.h,.h2,.big{text-wrap:balance}
 /* ===== v2-18 mobile */
 @media (max-width:700px){.hero{height:max(100svh,780px)}}
 @media (max-width:700px){.hero .issue{display:grid;grid-template-columns:1fr;gap:4px;justify-content:start}.hero .issue span:last-child{opacity:.7}}
+@media (max-width:700px){
+.gstack .g2-in{height:var(--ch,auto)!important;max-height:none!important;grid-template-rows:auto auto;align-content:start}
+.gstack .g2 .pf,.vstack .g2 .pf{aspect-ratio:16/10!important;height:auto!important;flex:none}
+.gstack .g2 figure{display:block}
+.gstack .g2 .txt{font-size:15px;line-height:1.4}
+.gstack .g2 h3{font-size:22px;margin-bottom:8px}
+.gstack .g2-t{padding-bottom:8px}
+}
+@media (max-width:700px){
+.rlist{display:none!important}
+.cont{aspect-ratio:1000/760!important;overflow:visible!important;width:60%!important;margin:56px auto 40px!important}
+.cont>canvas,.cont>svg{transform:none!important}
+.cont>canvas{display:none}
+.cont .rl{display:block!important;font-size:12px;line-height:1.15;white-space:normal;width:max-content;max-width:30vw}
+.cont .otx{display:none}
+.cont .cslot{width:9cqw}
+}
 </style>
 </head>
 <body>
@@ -2594,5 +2611,7 @@ let finVis=false,finP=0;new IntersectionObserver(e=>{finVis=e[0].isIntersecting;
 <script>/* висячие предлоги */(function(){const re=/(^|[\s(«„"—–])(в|во|на|и|с|со|к|ко|о|об|у|а|но|по|за|из|от|до|не|ни|же|бы|для|что|как|это|то|я|мы|вы)\s+(?=\S)/gi;
 const w=document.createTreeWalker(document.querySelector('main')||document.body,NodeFilter.SHOW_TEXT);const n=[];while(w.nextNode()){const t=w.currentNode;if(t.parentElement&&/^(P|H1|H2|H3|LI|B|EM|SPAN|BLOCKQUOTE|A)$/.test(t.parentElement.tagName)&&!/SCRIPT|STYLE/.test(t.parentElement.tagName))n.push(t)}
 n.forEach(t=>{const v=t.nodeValue;if(v.length<12)return;const r=v.replace(re,(m,a,b)=>a+b+'\u00a0');if(r!==v)t.nodeValue=r})})();</script>
+<script>/* единая высота карточек стека на мобиле */(function(){const mq=matchMedia('(max-width:700px)');function fit(){document.querySelectorAll('.gstack').forEach(g=>{g.style.removeProperty('--ch');if(!mq.matches)return;let m=0;g.querySelectorAll('.g2-in').forEach(e=>{e.style.height='auto';m=Math.max(m,e.getBoundingClientRect().height);e.style.removeProperty('height')});g.style.setProperty('--ch',Math.ceil(m)+'px')})}
+addEventListener('load',()=>setTimeout(fit,300));addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();</script>
 </body>
 </html>
