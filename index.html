@@ -1472,6 +1472,13 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
 #seasons .pane:nth-child(3){top:calc(var(--hh) + 56px)}
 #seasons .pane:nth-child(4){top:calc(var(--hh) + 78px)}
 @media (max-width:900px){#seasons .pane{padding:16px}#seasons .pane:nth-child(n){top:calc(var(--hh) + 8px + (var(--n,0))*0px)}}
+
+/* цены: две колонки, подпись в одну строку с суммой */
+.card .row .pcs{display:flex;gap:clamp(14px,1.4vw,26px);align-items:flex-end;flex-wrap:wrap}
+.card .row .pc{display:flex;align-items:baseline;flex-wrap:nowrap;column-gap:6px}
+.card .row .pc .pr{font-size:clamp(30px,2.2vw,52px)!important}
+.card .row .pc small{display:inline;font-size:13px;white-space:nowrap}
+.card .row .pcs{row-gap:6px}
 </style>
 </head>
 <body>
@@ -1824,7 +1831,7 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
   </div>
   <div class="pfoot" data-r>
     <p class="big">4&nbsp;сезона = 4&nbsp;измеримых результата</p>
-    <div><p class="lead">Выбери свою глубину погружения: Резидент, Создатель или&nbsp;Визионер.</p><a class="btn" href="#price">Выбрать глубину</a></div>
+    <div><p class="lead">Стань Резидентом, Создателем или&nbsp;Визионером. Решать тебе.</p><a class="btn" href="#price">Выбрать глубину</a></div>
   </div>
 </div></section>
 
@@ -1864,21 +1871,6 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
   </div>
 </div></section>
 
-<!-- 14. ФИЛЬМЫ -->
-<section class="sec" id="films"><div class="in">
-  <p class="kk" data-r><span class="kslot" data-orb></span><b>14</b><i></i>Фильмы MATERIUM</p>
-  <div class="advtop">
-    <h2 class="h" data-split>Будущее в&nbsp;главной <em>роли</em></h2>
-    <p class="lead" data-r>Фильмы об&nbsp;офлайн-встречах MATERIUM от&nbsp;людей, которых невозможно встретить случайно</p>
-  </div>
-  <div class="films">
-    <div class="vid" data-r data-yt="h5ut2idkYNE"><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 01</span></div>
-    <div class="vid" data-r style="--d:.1s" data-yt="H-4rx5sxGDA"><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 02</span></div>
-    <div class="vid" data-r style="--d:.2s" data-yt="h5ut2idkYNE"><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 03</span></div>
-  </div>
-  <div class="cta-c" data-r><p class="mono">Фильмы / Диалоги / Исследования</p><a class="btn" href="#films">Смотреть фильмы</a></div>
-</div></section>
-
 <!-- 11. ЧЛЕНСТВО -->
 <section class="tar sec" id="price"><div class="in">
   <p class="kk" data-r><span class="kslot" data-orb></span><b>11</b><i></i>Членство</p>
@@ -1900,7 +1892,7 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
         <li>Персональная траектория с&nbsp;AI-компаньоном MATERIUM</li>
       </ul>
       <p class="tval"><b>Ценность:</b> постоянное интеллектуальное, культурное и&nbsp;личностное развитие.</p>
-      <div class="row"><div><b class="pr">12&nbsp;990&nbsp;₽</b><small>в&nbsp;месяц</small><span class="alt">Зайти на год&nbsp;— 120&nbsp;000&nbsp;₽</span></div><a class="btn q" href="#popup:tarif1">Стать Резидентом</a></div>
+      <div class="row"><div class="pcs"><span class="pc"><b class="pr">12&nbsp;990&nbsp;₽</b><small>в&nbsp;месяц</small></span><span class="pc"><b class="pr">120&nbsp;000&nbsp;₽</b><small>за&nbsp;год</small></span></div><a class="btn q" href="#popup:tarif1">Стать Резидентом</a></div>
       <a class="inst" href="#installment">Банковская рассрочка до&nbsp;24&nbsp;месяцев&nbsp;— от&nbsp;5&nbsp;000&nbsp;₽ в&nbsp;месяц</a>
     </div>
     <div class="card ac" data-r style="--d:0.1s">
@@ -1919,7 +1911,7 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
         <li>Возможность представить проект и&nbsp;получить разбор от&nbsp;Advisory Board</li>
       </ul>
       <p class="tval"><b>Ценность:</b> последовательное развитие человека и&nbsp;его авторских проектов.</p>
-      <div class="row"><div><b class="pr">290&nbsp;000&nbsp;₽</b><small>в&nbsp;год</small><span class="alt">Зайти на сезон&nbsp;— 90&nbsp;000&nbsp;₽</span></div><a class="btn" href="#popup:tarif2">Стать Создателем</a></div>
+      <div class="row"><div class="pcs"><span class="pc"><b class="pr">90&nbsp;000&nbsp;₽</b><small>за&nbsp;сезон</small></span><span class="pc"><b class="pr">290&nbsp;000&nbsp;₽</b><small>за&nbsp;год</small></span></div><a class="btn" href="#popup:tarif2">Стать Создателем</a></div>
       <a class="inst" href="#installment">Банковская рассрочка до&nbsp;24&nbsp;месяцев&nbsp;— от&nbsp;3&nbsp;750&nbsp;₽ в&nbsp;месяц</a>
     </div>
     <div class="card" data-r style="--d:0.2s">
@@ -1935,7 +1927,7 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
         <li>Индивидуальная работа над&nbsp;капитализацией.</li>
         <li>Подбор экспертов, партнёров и&nbsp;институций.</li>
       </ul>
-      <p class="tval"><b>Ценность:</b> индивидуальная стратегия развития вашего бизнеса от&nbsp;Марисабель и&nbsp;международных экспертов Advisory Board и&nbsp;ваш вектор международного масштабирования на&nbsp;5–10&nbsp;лет вперёд.</p>
+      <p class="tval"><b>Ценность:</b> индивидуальная стратегия развития вашего бизнеса от&nbsp;Марисабель и&nbsp;международных экспертов Advisory Board и&nbsp;ваш вектор международного масштабирования на&nbsp;5-10&nbsp;лет вперёд.</p>
       <div class="row"><div><b class="pr pr-i">Индивидуальное предложение</b></div><a class="btn q" href="#popup:tarif3">Стать Визионером</a></div>
       <a class="inst" href="#installment">Условия оплаты&nbsp;— индивидуально</a>
     </div>
@@ -1958,6 +1950,21 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
       <a class="btn q" href="#price">Хочу внутреннюю рассрочку</a>
     </div>
   </div>
+</div></section>
+
+<!-- 14. ФИЛЬМЫ -->
+<section class="sec" id="films"><div class="in">
+  <p class="kk" data-r><span class="kslot" data-orb></span><b>14</b><i></i>Фильмы MATERIUM</p>
+  <div class="advtop">
+    <h2 class="h" data-split>Будущее в&nbsp;главной <em>роли</em></h2>
+    <p class="lead" data-r>Фильмы об&nbsp;офлайн-встречах MATERIUM от&nbsp;людей, которых невозможно встретить случайно</p>
+  </div>
+  <div class="films">
+    <div class="vid" data-r data-yt="h5ut2idkYNE"><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 01</span></div>
+    <div class="vid" data-r style="--d:.1s" data-yt="H-4rx5sxGDA"><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 02</span></div>
+    <div class="vid" data-r style="--d:.2s" data-yt="h5ut2idkYNE"><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 03</span></div>
+  </div>
+  <div class="cta-c" data-r><p class="mono">Фильмы / Диалоги / Исследования</p><a class="btn" href="#films">Смотреть фильмы</a></div>
 </div></section>
 
 <!-- 13. ФОТОГАЛЕРЕЯ -->
