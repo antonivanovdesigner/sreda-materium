@@ -1395,6 +1395,68 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
 #appx .afun b{font-size:clamp(20px,1.5vw,28px);grid-row:auto}
 #appx .afun h4{margin:0;font-size:clamp(14px,1vw,17px);line-height:1.2}
 #appx .afun p{grid-column:2;font-size:clamp(12px,.82vw,14px);line-height:1.3;margin-top:2px}
+/* ===== v2-14: комментарии клиента 18.12 */
+/* hero: вторая кнопка чёрная, на hover оранжевая */
+.hero .btns .btn.q{background:var(--ink);color:#fff;box-shadow:none}
+.hero .btns .btn.q:hover{background:var(--or);color:#fff;box-shadow:none}
+/* тарифы */
+.card .row .alt{display:block;margin-top:6px;font-size:clamp(13px,.9vw,16px);font-weight:500;color:var(--mute);line-height:1.3}
+.card .row .pr.pr-i{font-size:clamp(24px,2vw,38px);line-height:1.05;display:block;max-width:9em}
+/* кнопки по центру */
+.cta-mid,#results .cta-c{justify-content:center!important;text-align:center}
+#results .cta-c{flex-direction:column;gap:18px}
+#results .cta-c .mono{display:none}
+/* ценность: фото + список, пройденные пункты гаснут */
+.vx{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,110px);align-items:start;margin-top:clamp(48px,5vw,100px)}
+.vx-pic{position:sticky;top:calc(var(--hh) + 24px);height:min(calc(100svh - var(--hh) - 48px),760px);border-radius:var(--r);overflow:hidden;background:#d9d6d0}
+.vx-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+.vx-pic img.on{opacity:1;transform:none}
+.vx-list{display:grid;gap:0}
+.vx .vc{min-height:clamp(240px,34svh,360px);justify-content:center;padding:clamp(20px,2vw,36px) 0;border-top:1px solid var(--ink);opacity:.28;transition:opacity .5s var(--ease)}
+.vx .vc.act{opacity:1}.vx .vc.nx{opacity:.5}
+.vx .vc.past{opacity:0;pointer-events:none}
+.vx .vc>b{margin-bottom:0;padding-bottom:clamp(10px,1vw,18px)}
+.vx .vc h3{font-size:clamp(24px,2.1vw,42px);line-height:1.08}
+.vx .vc p{font-size:clamp(15px,1.1vw,20px);max-width:32em}
+.vx .vc-app{background:none;color:inherit;border-radius:0;padding:clamp(20px,2vw,36px) 0;border-top:1px solid var(--ink)}
+.vx .vc-app p{color:var(--mute)}
+.vx .vc-app h3{font-size:clamp(24px,2.1vw,42px)}
+.vx .vc-app .btn{margin-top:14px}
+@media (max-width:1000px){
+ .vx{grid-template-columns:1fr;gap:0}
+ .vx-pic{position:sticky;top:calc(var(--hh) + 8px);height:36svh;z-index:2;margin-bottom:14px}
+ .vx .vc{display:block;min-height:calc(34svh);padding:16px 0 28px;opacity:.28}
+ .vx .vc>b{display:block;font-size:44px;padding-bottom:8px}
+ .vx .vc h3{font-size:24px;margin-bottom:10px}
+ .vx .vc p{font-size:16px}
+ .vx .vc.past{opacity:0}
+}
+/* лучи: крупнее подписи, на мобильном без текста в круге */
+@media (min-width:701px){
+ .cont .rl{font-size:max(13px,2.7cqw)}
+ .cont .cq{font-size:max(12px,1.6cqw);width:20.5%}
+}
+.rlist{display:none}
+@media (max-width:900px){
+ .stabs{display:none}
+ .pane{flex-basis:92%;opacity:1}
+ .pane-f .pf{aspect-ratio:4/3}
+}
+@media (max-width:700px){
+ .qlist{display:none!important}
+ .cont{aspect-ratio:1/.92;overflow:hidden;margin-bottom:12px}
+ .cont>canvas,.cont>svg{transform:scale(1.7);transform-origin:50% 51%}
+ .cont .rl,.cont .otx{display:none}
+ .cont .cslot{width:11cqw}
+ .rlist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 24px}
+ .rlist button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;align-content:start;padding:14px;border-radius:var(--r);background:var(--bg);font-weight:700;font-size:17px;line-height:1.15;color:var(--ink);transition:background .3s,color .3s}
+ .rlist button b{font-size:12px;letter-spacing:.08em;color:var(--or)}
+ .rlist button.on{background:var(--ink);color:#fff}
+}
+.vx-list{grid-template-columns:minmax(0,1fr)!important}
+.vx .vc>*:not(b){grid-column:auto}
+.vx .vc-app{grid-column:auto}
+@media (max-width:1000px){.vx-pic{box-shadow:0 0 0 10px var(--bg)}}
 </style>
 </head>
 <body>
@@ -1554,24 +1616,24 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
     <h2 class="h" data-split>MATERIUM 365&nbsp;дней <em>твоего развития</em></h2>
     <p class="lead" data-r><b class="lead-k">Рост в&nbsp;кругу своих</b>Получи свою персональную траекторию на&nbsp;2027&nbsp;год рядом с&nbsp;лидерами международного уровня.</p>
   </div>
-  <div class="vcs">
-    <article class="vc" data-r style="--d:0.00s"><b>01</b><h3>10 живых онлайн-встреч ежемесячно</h3><p>Воркшопы, практикумы, лаборатории и&nbsp;личное знакомство с&nbsp;международными лидерами и&nbsp;с&nbsp;Марисабель, автором метода.</p></article>
-    <article class="vc" data-r style="--d:0.06s"><b>02</b><h3>Персональный проводник</h3><p>AI-навигация, кураторское сопровождение, коучинг и&nbsp;терапевтические практики в&nbsp;приложении MATERIUM.</p></article>
-    <article class="vc" data-r style="--d:0.12s"><b>03</b><h3>Диагностика гениальности</h3><p>Исследуй свой потенциал предпринимателя, художника, учёного, продюсера и&nbsp;определи стадию развития своего проекта.</p></article>
-    <article class="vc" data-r style="--d:0.00s"><b>04</b><h3>5 векторов развития</h3><p>Выбирай свой фокус на&nbsp;2027&nbsp;год: аутентичность, большая идея, культурный капитал, искусство коммуникации, деньги и&nbsp;продюсирование.</p></article>
-    <article class="vc" data-r style="--d:0.06s"><b>05</b><h3>4 сезона = 4 измеримых результата</h3><p>Каждые три месяца фиксируй свои достижения и&nbsp;переходи на&nbsp;новый виток развития, который приблизит тебя к&nbsp;цели.</p></article>
-    <article class="vc" data-r style="--d:0.12s"><b>06</b><h3>12 месяцев: 12 больших тем = 12 произведений</h3><p>Расширяй картину мира через искусство, культуру, науку, технологии и&nbsp;предпринимательство.</p></article>
-    <article class="vc" data-r style="--d:0.00s"><b>07</b><h3>Матч среди своих</h3><p>Находи единомышленников, партнёров, экспертов и&nbsp;потенциальных инвесторов по&nbsp;всему миру.</p></article>
-    <article class="vc" data-r style="--d:0.06s"><b>08</b><h3>Твоя собственная лаборатория</h3><p>Открывай свои хабы, исследовательские направления и&nbsp;сообщества, инициируй онлайн- и&nbsp;офлайн-события, которые помогут твоему проекту стать масштабным.</p></article>
-    <article class="vc" data-r style="--d:0.12s"><b>09</b><h3>От&nbsp;резидента до&nbsp;международного лидера</h3><p>Становись мастером, спикером, экспертом или&nbsp;партнёром экосистемы MATERIUM.</p></article>
-    <article class="vc" data-r style="--d:0.00s"><b>10</b><h3>Капитализация твоей гениальности</h3><p>Монетизируй свои компетенции, создавай проекты, развивай бизнес и&nbsp;зарабатывай по&nbsp;всему миру.</p></article>
-    <article class="vc vc-app" data-r style="--d:0.06s"><b>11</b><h3>MATERIUM APP&nbsp;– lifetime-трек твоей жизни</h3><p>Единая панель управления твоим развитием и&nbsp;бизнесом: персональная траектория, AI, мировая библиотека знаний за&nbsp;300 лет предпринимательства, проекты, рабочая группа, международный нетворкинг и&nbsp;мэтч, культурная карта мира.</p><a class="btn" href="#appx">Заглянуть в&nbsp;приложение</a></article>
-  </div>
+  <div class="vcs vx"><div class="vx-pic" aria-hidden="true"><img src="img/fmt-lectorium.webp" alt="" loading="lazy" decoding="async" class="on"><img src="img/fmt-six.webp" alt="" loading="lazy" decoding="async"><img src="img/gain-1.webp" alt="" loading="lazy" decoding="async"><img src="img/spd-1.webp" alt="" loading="lazy" decoding="async"><img src="img/off-altai.webp" alt="" loading="lazy" decoding="async"><img src="img/proj-2.webp" alt="" loading="lazy" decoding="async"><img src="img/spd-3.webp" alt="" loading="lazy" decoding="async"><img src="img/vb-3.webp" alt="" loading="lazy" decoding="async"><img src="img/vb-2.webp" alt="" loading="lazy" decoding="async"><img src="img/gain-6.webp" alt="" loading="lazy" decoding="async"><img src="img/spd-2.webp" alt="" loading="lazy" decoding="async"></div><div class="vx-list">
+    <article data-i="0" class="vc" data-r style="--d:0.00s"><b>01</b><h3>10 живых онлайн-встреч ежемесячно</h3><p>Воркшопы, практикумы, лаборатории и&nbsp;личное знакомство с&nbsp;международными лидерами и&nbsp;с&nbsp;Марисабель, автором метода.</p></article>
+    <article data-i="1" class="vc" data-r style="--d:0.06s"><b>02</b><h3>Персональный проводник</h3><p>AI-навигация, кураторское сопровождение, коучинг и&nbsp;терапевтические практики в&nbsp;приложении MATERIUM.</p></article>
+    <article data-i="2" class="vc" data-r style="--d:0.12s"><b>03</b><h3>Диагностика гениальности</h3><p>Исследуй свой потенциал предпринимателя, художника, учёного, продюсера и&nbsp;определи стадию развития своего проекта.</p></article>
+    <article data-i="3" class="vc" data-r style="--d:0.00s"><b>04</b><h3>5 векторов развития</h3><p>Выбирай свой фокус на&nbsp;2027&nbsp;год: аутентичность, большая идея, культурный капитал, искусство коммуникации, деньги и&nbsp;продюсирование.</p></article>
+    <article data-i="4" class="vc" data-r style="--d:0.06s"><b>05</b><h3>4 сезона = 4 измеримых результата</h3><p>Каждые три месяца фиксируй свои достижения и&nbsp;переходи на&nbsp;новый виток развития, который приблизит тебя к&nbsp;цели.</p></article>
+    <article data-i="5" class="vc" data-r style="--d:0.12s"><b>06</b><h3>12 месяцев: 12 больших тем = 12 произведений</h3><p>Расширяй картину мира через искусство, культуру, науку, технологии и&nbsp;предпринимательство.</p></article>
+    <article data-i="6" class="vc" data-r style="--d:0.00s"><b>07</b><h3>Матч среди своих</h3><p>Находи единомышленников, партнёров, экспертов и&nbsp;потенциальных инвесторов по&nbsp;всему миру.</p></article>
+    <article data-i="7" class="vc" data-r style="--d:0.06s"><b>08</b><h3>Твоя собственная лаборатория</h3><p>Открывай свои хабы, исследовательские направления и&nbsp;сообщества, инициируй онлайн- и&nbsp;офлайн-события, которые помогут твоему проекту стать масштабным.</p></article>
+    <article data-i="8" class="vc" data-r style="--d:0.12s"><b>09</b><h3>От&nbsp;резидента до&nbsp;международного лидера</h3><p>Становись мастером, спикером, экспертом или&nbsp;партнёром экосистемы MATERIUM.</p></article>
+    <article data-i="9" class="vc" data-r style="--d:0.00s"><b>10</b><h3>Капитализация твоей гениальности</h3><p>Монетизируй свои компетенции, создавай проекты, развивай бизнес и&nbsp;зарабатывай по&nbsp;всему миру.</p></article>
+    <article data-i="10" class="vc vc-app" data-r style="--d:0.06s"><b>11</b><h3>MATERIUM APP&nbsp;– lifetime-трек твоей жизни</h3><p>Единая панель управления твоим развитием и&nbsp;бизнесом: персональная траектория, AI, мировая библиотека знаний за&nbsp;300 лет предпринимательства, проекты, рабочая группа, международный нетворкинг и&nbsp;мэтч, культурная карта мира.</p><a class="btn" href="#appx">Заглянуть в&nbsp;приложение</a></article>
+  </div></div>
   <div class="vout">
     <div class="vout-t" data-r>
       <p class="big">Один метод <em>и&nbsp;бесконечное количество траекторий</em></p>
-      <p class="lead">Начни в&nbsp;любой день. Выбери свой масштаб. Расти вместе с&nbsp;MATERIUM.</p>
-      <a class="btn" href="#price">Выбрать свой масштаб</a>
+      <p class="lead">Начни в&nbsp;любой день и&nbsp;выбери свой масштаб вместе с&nbsp;MATERIUM</p>
+      <a class="btn" href="#price">Стать частью Среды</a>
     </div>
     <div class="vid teaser" data-r style="--d:.1s" data-yt=""><img class="vthumb" src="img/off-bali.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 40%"><button type="button" aria-label="Смотреть тизер"><i></i></button><span>MATERIUM на&nbsp;Бали</span></div>
   </div>
@@ -1602,6 +1664,10 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
     <figure class="vb" data-r style="--d:0.24s"><div class="pf pim"><img src="img/vb-2.webp" alt="Спикер с микрофоном делится опытом" loading="lazy" decoding="async" style="object-position:50% 30%"></div><div class="vt"><b>Влияй</b><i>Меняй культурную норму.</i></div></figure>
   </div>
   <h2 class="h2 mhead" data-split>Что тебя ждёт внутри <em>Среды?</em></h2>
+  <div class="mdna" data-r>
+    <p class="big">ДНК основателя <em>×</em> ДНК эпохи <em>×</em> ДНК&nbsp;бизнеса</p>
+    <a class="btn" href="#price">Стать частью Среды MATERIUM</a>
+  </div>
 
 <div class="seasons" id="seasons">
     <div class="sbox" data-r>
@@ -1624,10 +1690,7 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
     <div class="panes" id="panes"></div>
     </div>
   </div>
-  <div class="mdna" data-r>
-    <p class="big">ДНК основателя <em>×</em> ДНК эпохи <em>×</em> ДНК&nbsp;бизнеса</p>
-    <a class="btn" href="#price">Стать частью Среды MATERIUM</a>
-  </div>
+
 </div></section>
 
 <!-- 04+. АВТОР МЕТОДА (не в ОС, оставлено) -->
@@ -1660,7 +1723,7 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
   <div class="rail gst" id="gst" tabindex="0" aria-label="Мастера"></div>
   <div class="subh" data-r><div><h3 class="h2">Экспертный совет</h3><p class="lead">Международные эксперты и&nbsp;стратегические партнёры.</p></div></div>
   <div class="adv2" id="adv"></div>
-  <div class="cta-c" data-r><a class="btn" href="#price">Познакомиться</a></div>
+  <div class="cta-c cta-mid" data-r><a class="btn" href="#price">Стать частью Среды</a></div>
 </div></section>
 
 <!-- 06. КОМАНДА РАЗВИТИЯ -->
@@ -1685,14 +1748,24 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
   <div class="head mh">
     <p class="kk" data-r><span class="kslot" data-orb></span><b>07</b><i></i>Живая среда</p>
     <h2 class="h2" data-split style="font-size:clamp(52px,5.4vw,140px)">Всё происходит <em>вживую</em></h2>
-    <p class="lead" data-r>10&nbsp;живых встреч каждый месяц. 120&nbsp;— в&nbsp;год.</p>
+    <p class="lead" data-r>10&nbsp;живых онлайн-встреч каждый месяц. 120&nbsp;– за&nbsp;целый год</p>
     <p class="txt" data-r>Мастерские. Практикумы. Коммуникационные протоколы. Лаборатории. Живые диалоги.</p>
-    <p class="txt" data-r>Познакомиться. Обменяться телефонами. Стать друзьями. Создать бизнес. Найти инвестора. Влюбиться. Пожениться. Кто знает?</p>
-    <p class="txt" data-r>Записи&nbsp;— в&nbsp;библиотеке. Самое интересное происходит между людьми.</p>
-    <div data-r><a class="btn" href="#price">Календарь живых событий</a></div>
+    <p class="txt" data-r>Человеку нужен человек. Среда&nbsp;– это люди. Познакомиться, обменяться телефонами, стать друзьями, создать бизнес, найти инвестора, даже влюбиться и&nbsp;пожениться. Кто знает? Самое интересное в&nbsp;Среде происходит между людьми.</p>
+        <div data-r><a class="btn" href="#price">Присоединиться к&nbsp;Среде</a></div>
   </div>
   <ol class="fl" id="bento"></ol>
 </div></div></section>
+
+<!-- 15. ИСТОРИИ ВЫПУСКНИКОВ -->
+<section class="sec" id="results">
+  <div class="in"><p class="kk" data-r><span class="kslot" data-orb></span><b>15</b><i></i>Люди MATERIUM. Истории MATERIUM.</p></div>
+  <div class="in ks-top">
+    <div><h2 class="h" data-split>Гениальность <em>в&nbsp;действии</em></h2><p class="lead" data-r>Люди Среды: реальные истории, которые вдохновляют на&nbsp;большее</p></div>
+    <div class="nav2"><button class="arr" type="button" id="kPrev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arr" type="button" id="kNext" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="ks" id="ks" tabindex="0" aria-label="Истории участников"></div>
+  <div class="in"><div class="cta-c" data-r><p class="mono">Человек / Большая идея / Результат</p><a class="btn" href="#price">Зайти в&nbsp;Среду</a></div></div>
+</section>
 
 <!-- 08. ТЕХНОЛОГИИ И ПРИЛОЖЕНИЕ -->
 <section class="sec" id="appx"><div class="in">
@@ -1722,7 +1795,7 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
       <li><b>07</b><h4>Лаборатория коммуникации</h4><p>Тренажёр сложных диалогов.</p></li>
       </ol></div>
     </div>
-    <div class="cta-c" data-r><a class="btn" href="#price">Исследовать приложение</a></div>
+    <div class="cta-c" data-r><a class="btn" href="#price">Зайти в&nbsp;Среду</a></div>
   </div>
 </div></section>
 
@@ -1731,13 +1804,13 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
   <p class="kk" data-r><span class="kslot" data-orb></span><b>09</b><i></i>Персональная траектория</p>
   <h2 class="h" data-split>Начни в&nbsp;любой день</h2>
   <div class="pth">
-    <div class="pt" data-r><b>30</b><span>дней</span><p>Раскрытие потенциала</p></div>
-    <div class="pt" data-r style="--d:.08s"><b>90</b><span>дней</span><p>Цикл материализации</p></div>
-    <div class="pt" data-r style="--d:.16s"><b>365</b><span>дней</span><p>Новая культура жизни и&nbsp;бизнеса</p></div>
+    <div class="pt" data-r><b>30</b><span>дней</span><p>Потенциала твоей гениальности</p></div>
+    <div class="pt" data-r style="--d:.08s"><b>90</b><span>дней</span><p>Твоей идеи, от&nbsp;нуля до&nbsp;достижения целей на&nbsp;сезон</p></div>
+    <div class="pt" data-r style="--d:.16s"><b>365</b><span>дней</span><p>Новая культура твоей жизни и&nbsp;бизнеса. Готовый вектор развития на&nbsp;5–10&nbsp;лет</p></div>
   </div>
   <div class="pfoot" data-r>
-    <p class="big">4&nbsp;сезона. 4&nbsp;результата. Развитие по&nbsp;спирали.</p>
-    <div><p class="lead">Выбери свою глубину погружения: Резидент, Создатель или&nbsp;Визионер. Создавай будущее из&nbsp;своей гениальности.</p><a class="btn" href="#price">Выбрать глубину</a></div>
+    <p class="big">4&nbsp;сезона = 4&nbsp;измеримых результата</p>
+    <div><p class="lead">Выбери свою глубину погружения: Резидент, Создатель или&nbsp;Визионер.</p><a class="btn" href="#price">Выбрать глубину</a></div>
   </div>
 </div></section>
 
@@ -1746,12 +1819,12 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
   <p class="kk" data-r><span class="kslot" data-orb></span><b>10</b><i></i>MATERIUM без границ</p>
   <div class="off-h">
     <h2 class="h" data-split>Стань особым гостем в&nbsp;любой точке <em>мира</em></h2>
-    <div class="off-r" data-r><p class="lead">Весь мир&nbsp;— твой кампус.</p><div class="cta-row"><a class="btn" href="#price">Открыть мир MATERIUM</a></div></div>
+    <div class="off-r" data-r><p class="lead">Весь мир = твоя Среда</p><div class="cta-row"><a class="btn" href="#price">Открыть мир MATERIUM</a></div></div>
   </div>
   <div class="wgs">
     <div class="wg" data-r><h3>Культурная карта</h3><p>Культурные институции, галереи, архитектура и&nbsp;авторские маршруты по&nbsp;всему миру.</p></div>
     <div class="wg" data-r style="--d:.06s"><h3>Международные лаборатории</h3><p>Выездные мастерские, резиденции и&nbsp;культурные экспедиции.</p></div>
-    <div class="wg" data-r style="--d:.12s"><h3>Международное сообщество</h3><p>Путешествуй через людей. Открывай собственные центры притяжения. Создавай международные проекты.</p></div>
+    <div class="wg" data-r style="--d:.12s"><h3>Сообщество по&nbsp;всему миру</h3><p>Путешествуй через людей. Открывай собственные центры притяжения. Создавай международные проекты.</p></div>
     <div class="wg" data-r style="--d:.18s"><h3>Особый доступ</h3><p>Особые приглашения, закрытые события и&nbsp;специальные условия у&nbsp;партнёров MATERIUM.</p></div>
   </div>
   <div class="mos">
@@ -1764,17 +1837,32 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
       <figure><div class="pf pim"><img src="img/off-bali-tea.webp" alt="Чайная церемония на кемпе MATERIUM на Бали" loading="lazy" decoding="async" style="object-position:50% 55%"></div></figure>
       <h3 class="h2">Бали</h3>
       <p class="ev-s">17 января · Один день в&nbsp;окружении своих</p>
-      <p class="lead">17&nbsp;января встречаемся на&nbsp;Бали на&nbsp;однодневном кемпе MATERIUM. Игра, музыка и&nbsp;влияние&nbsp;— через работу с&nbsp;телом и&nbsp;проявленностью, воркшопы, разговоры на&nbsp;камеру, перформанс и&nbsp;общую рефлексию.</p>
-      <p class="txt">С&nbsp;утра до&nbsp;вечера рядом с&nbsp;Марисабель, предпринимателями и&nbsp;создателями. Будем знакомиться, пробовать новое и&nbsp;проживать опыт, который хочется разделить со&nbsp;своими.</p>
+      <p class="lead">17&nbsp;января встречаемся на&nbsp;Бали на&nbsp;однодневном кемпе MATERIUM.</p>
+      <p class="txt">С&nbsp;утра до&nbsp;вечера рядом с&nbsp;Марисабель, предпринимателями, мастерами Materium и&nbsp;спикерами Advisory Board. Будем знакомиться, пробовать новое и&nbsp;проживать опыт, который хочется разделить со&nbsp;своими.</p>
       <p class="note2">Участие в&nbsp;самом кемпе 17&nbsp;января бесплатно для&nbsp;участников Среды. Перелёт на&nbsp;Бали участник оплачивает самостоятельно.</p>
     </article>
     <article class="ev" data-r style="--d:.1s">
       <figure><div class="pf pim"><img src="img/off-uglich.webp" alt="Углич с высоты" loading="lazy" decoding="async"></div></figure>
       <h3 class="h2">Углич</h3>
       <p class="ev-s">Резиденция MATERIUM</p>
-      <p class="lead">Резиденция MATERIUM в&nbsp;Угличе&nbsp;— собственный дом и&nbsp;пространство для&nbsp;живых встреч участников.</p>
+      <p class="lead">Резиденция MATERIUM в&nbsp;Угличе&nbsp;– собственный дом и&nbsp;пространство для&nbsp;живых встреч участников.</p>
     </article>
   </div>
+</div></section>
+
+<!-- 14. ФИЛЬМЫ -->
+<section class="sec" id="films"><div class="in">
+  <p class="kk" data-r><span class="kslot" data-orb></span><b>14</b><i></i>Фильмы MATERIUM</p>
+  <div class="advtop">
+    <h2 class="h" data-split>Будущее в&nbsp;главной <em>роли</em></h2>
+    <p class="lead" data-r>Фильмы об&nbsp;офлайн-встречах MATERIUM от&nbsp;людей, которых невозможно встретить случайно</p>
+  </div>
+  <div class="films">
+    <div class="vid" data-r data-yt="h5ut2idkYNE"><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 01</span></div>
+    <div class="vid" data-r style="--d:.1s" data-yt="H-4rx5sxGDA"><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 02</span></div>
+    <div class="vid" data-r style="--d:.2s" data-yt="h5ut2idkYNE"><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 03</span></div>
+  </div>
+  <div class="cta-c" data-r><p class="mono">Фильмы / Диалоги / Исследования</p><a class="btn" href="#films">Смотреть фильмы</a></div>
 </div></section>
 
 <!-- 11. ЧЛЕНСТВО -->
@@ -1782,46 +1870,48 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
   <p class="kk" data-r><span class="kslot" data-orb></span><b>11</b><i></i>Членство</p>
   <div class="advtop">
     <h2 class="h" data-split>Выбери свою глубину <em>погружения</em></h2>
-    <p class="lead" data-r>Один метод. Одна экосистема. Три глубины погружения.</p>
+    <p class="lead" data-r>Выбери свой темп</p>
   </div>
   <div class="grid g3" id="tar-grid">
     <div class="card" data-r style="--d:0.0s">
       <div class="top"><h3>Резидент</h3><span class="dur">01</span></div>
-      <p class="tsl">Исследуй. Развивайся. Создавай.</p>
-      <p class="txt">Самостоятельное прохождение метода внутри технологичной интеллектуальной Среды.</p>
+      <p class="tsl">Стань другом Среды и&nbsp;частью комьюнити, где путь к&nbsp;результату короче, чем кажется</p>
+      <p class="txt">Самостоятельный рост внутри Среды, бок о&nbsp;бок с&nbsp;участниками</p>
       <ul class="dots">
-        <li>Все семь режимов авторского метода.</li>
-        <li>Персональная траектория с&nbsp;искусственным интеллектом.</li>
-        <li>Живые встречи с&nbsp;мастерами.</li>
-        <li>Индивидуальные практики и&nbsp;диагностика.</li>
-        <li>Сообщество и&nbsp;интеллектуальный подбор связей.</li>
-        <li>Самостоятельная материализация идей.</li>
+        <li>Онлайн-лекторий с&nbsp;мастерами Среды</li>
+        <li>Лекторий от&nbsp;приглашённых спикеров из&nbsp;Advisory Board в&nbsp;формате слушателя</li>
+        <li>Доступ к&nbsp;приложению MATERIUM и&nbsp;всему комьюнити Среды</li>
+        <li>Чаты комьюнити для&nbsp;общения, знакомства и&nbsp;поиска своих, с&nbsp;которыми вы способны на&nbsp;большее</li>
+        <li>Возможность участвовать в&nbsp;офлайн-встречах Среды</li>
+        <li>Персональная траектория с&nbsp;AI-компаньоном MATERIUM</li>
       </ul>
       <p class="tval"><b>Ценность:</b> постоянное интеллектуальное, культурное и&nbsp;личностное развитие.</p>
-      <div class="row"><div><b class="pr">120&nbsp;000&nbsp;₽</b><small>в&nbsp;год</small></div><a class="btn q" href="#popup:tarif1">Стать Резидентом</a></div>
+      <div class="row"><div><b class="pr">12&nbsp;990&nbsp;₽</b><small>в&nbsp;месяц</small><span class="alt">Зайти на год&nbsp;— 120&nbsp;000&nbsp;₽</span></div><a class="btn q" href="#popup:tarif1">Стать Резидентом</a></div>
       <a class="inst" href="#installment">Банковская рассрочка до&nbsp;24&nbsp;месяцев&nbsp;— от&nbsp;5&nbsp;000&nbsp;₽ в&nbsp;месяц</a>
     </div>
     <div class="card ac" data-r style="--d:0.1s">
       <div class="top"><h3>Создатель</h3><span class="dur">02</span></div>
-      <p class="tsl">Раскрой гениальность. Материализуй большую идею.</p>
-      <p class="txt">Прохождение метода с&nbsp;профессиональным человеческим сопровождением.</p>
+      <p class="tsl">Преврати свою гениальность в&nbsp;капитал в&nbsp;кругу визионеров мирового уровня</p>
+      <p class="txt">Работа над твоим проектом и&nbsp;бизнесом с&nbsp;Марисабель, спикерами и&nbsp;менторами, поддержка кураторов</p>
       <ul class="dots">
-        <li>Все возможности Резидента.</li>
-        <li>Сопровождение куратором.</li>
-        <li>Индивидуальные сезонные встречи.</li>
-        <li>Работа в&nbsp;постоянной малой группе.</li>
-        <li>Психологические и&nbsp;коммуникационные практики.</li>
-        <li>Проектные и&nbsp;предпринимательские лаборатории.</li>
-        <li>Экспертная обратная связь и&nbsp;презентация проектов.</li>
+        <li>Все возможности «Резидента»</li>
+        <li>Диагностика шести ролей и&nbsp;потенциала твоей идеи, проекта или бизнеса&nbsp;— в&nbsp;начале и&nbsp;в&nbsp;конце каждого сезона</li>
+        <li>Персональные рекомендации в&nbsp;приложении под&nbsp;твою задачу на&nbsp;сезон</li>
+        <li>Индивидуальные сессии с&nbsp;командой MATERIUM&nbsp;— разбор результатов диагностики</li>
+        <li>12&nbsp;воркшопов с&nbsp;Марисабель, 12&nbsp;встреч лектория о&nbsp;культуре и&nbsp;предпринимательстве, 12&nbsp;игровых лабораторий</li>
+        <li>Подбор шестёрки по&nbsp;ролям и&nbsp;задачам каждого сезона</li>
+        <li>Еженедельные самостоятельные встречи по&nbsp;протоколам</li>
+        <li>Участие в&nbsp;Ассамблее в&nbsp;статусе Special Guest</li>
+        <li>Возможность представить проект и&nbsp;получить разбор от&nbsp;Advisory Board</li>
       </ul>
       <p class="tval"><b>Ценность:</b> последовательное развитие человека и&nbsp;его авторских проектов.</p>
-      <div class="row"><div><b class="pr">290&nbsp;000&nbsp;₽</b><small>в&nbsp;год</small></div><a class="btn" href="#popup:tarif2">Стать Создателем</a></div>
-      <a class="inst" href="#installment">Банковская рассрочка до&nbsp;24&nbsp;месяцев&nbsp;— около 12&nbsp;083&nbsp;₽ в&nbsp;месяц</a>
+      <div class="row"><div><b class="pr">290&nbsp;000&nbsp;₽</b><small>в&nbsp;год</small><span class="alt">Зайти на сезон&nbsp;— 90&nbsp;000&nbsp;₽</span></div><a class="btn" href="#popup:tarif2">Стать Создателем</a></div>
+      <a class="inst" href="#installment">Банковская рассрочка до&nbsp;24&nbsp;месяцев&nbsp;— от&nbsp;3&nbsp;750&nbsp;₽ в&nbsp;месяц</a>
     </div>
     <div class="card" data-r style="--d:0.2s">
       <div class="top"><h3>Визионер</h3><span class="dur">03</span></div>
-      <p class="tsl">Создавай новую культуру. Масштабируй своё влияние.</p>
-      <p class="txt">Индивидуальное прохождение метода и&nbsp;стратегическое продюсирование.</p>
+      <p class="tsl">Выйди за&nbsp;рамки и&nbsp;создай проект, способный влиять на&nbsp;будущее рынка, общества или страны</p>
+      <p class="txt">Для тех, кто закрыл все цели, но&nbsp;знает, что способен на&nbsp;большее</p>
       <ul class="dots">
         <li>Все возможности Создателя.</li>
         <li>Индивидуальная архитектура развития.</li>
@@ -1831,8 +1921,8 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
         <li>Индивидуальная работа над&nbsp;капитализацией.</li>
         <li>Подбор экспертов, партнёров и&nbsp;институций.</li>
       </ul>
-      <p class="tval"><b>Ценность:</b> индивидуальная стратегия развития человека, его проектов, капитала и&nbsp;влияния.</p>
-      <div class="row"><div><b class="pr">1&nbsp;000&nbsp;000&nbsp;₽</b><small>в&nbsp;год</small></div><a class="btn q" href="#popup:tarif3">Стать Визионером</a></div>
+      <p class="tval"><b>Ценность:</b> индивидуальная стратегия развития вашего бизнеса от&nbsp;Марисабель и&nbsp;международных экспертов Advisory Board и&nbsp;ваш вектор международного масштабирования на&nbsp;5–10&nbsp;лет вперёд.</p>
+      <div class="row"><div><b class="pr pr-i">Индивидуальное предложение</b></div><a class="btn q" href="#popup:tarif3">Стать Визионером</a></div>
       <a class="inst" href="#installment">Условия оплаты&nbsp;— индивидуально</a>
     </div>
   </div>
@@ -1845,16 +1935,28 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
     </div>
     <div class="i-c" data-r>
       <h3>Банковская рассрочка</h3>
-      <dl><dt>Резидент</dt><dd>до&nbsp;24 месяцев, от&nbsp;5&nbsp;000&nbsp;₽ в&nbsp;месяц</dd><dt>Создатель</dt><dd>до&nbsp;24 месяцев, около 12&nbsp;083&nbsp;₽ в&nbsp;месяц</dd><dt>Визионер</dt><dd>индивидуально</dd></dl>
+      <dl><dt>Резидент</dt><dd>до&nbsp;24 месяцев, от&nbsp;5&nbsp;000&nbsp;₽ в&nbsp;месяц</dd><dt>Создатель</dt><dd>до&nbsp;24 месяцев, от&nbsp;3&nbsp;750&nbsp;₽ в&nbsp;месяц</dd><dt>Визионер</dt><dd>индивидуально</dd></dl>
       <p class="txt">Рассрочка доступна участникам из&nbsp;следующих стран: <span class="tbd">список уточняется</span></p>
     </div>
     <div class="i-c dk" data-r style="--d:.1s">
       <h3>Внутренняя рассрочка</h3>
-      <p class="txt">Нужен другой график платежей? Можно разделить оплату напрямую с&nbsp;MATERIUM. Напишите нашей команде&nbsp;— обсудим вашу ситуацию и&nbsp;согласуем условия внутренней рассрочки.</p>
+      <p class="txt">Нужен другой график платежей? Можно разделить оплату напрямую с&nbsp;MATERIUM. Оставьте заявку на&nbsp;сайте&nbsp;— обсудим вашу ситуацию и&nbsp;согласуем условия внутренней рассрочки.</p>
       <a class="btn q" href="#price">Хочу внутреннюю рассрочку</a>
     </div>
   </div>
 </div></section>
+
+<!-- 13. ФОТОГАЛЕРЕЯ -->
+<section class="sec" id="gallery"><div class="in">
+  <p class="kk" data-r><span class="kslot" data-orb></span><b>13</b><i></i>MATERIUM в кадрах</p>
+  <div class="ks-top">
+    <div><h2 class="h" data-split>MATERIUM <em>в&nbsp;кадрах</em></h2><p class="lead" data-r>Лица. Страны. Лаборатории. Ассамблеи. Искусство. Сотворчество.</p></div>
+    <div class="nav2"><button class="arr" type="button" data-prev="gal" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arr" type="button" data-next="gal" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+  </div>
+  <div class="rail gal" id="gal" tabindex="0" aria-label="Фотогалерея"><figure class="gi"><img src="img/spd-1.webp" alt="Участники на холме" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/spd-2.webp" alt="Встреча в пространстве" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/spd-3.webp" alt="Марисабель с участниками" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/spd-4.webp" alt="Марисабель в зале" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/gain-1.webp" alt="Спикер" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/gain-2.webp" alt="Выступление" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/gain-3.webp" alt="Практика" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/gain-4.webp" alt="Перформанс" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/gain-5.webp" alt="Игровая лаборатория" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/gain-6.webp" alt="Спикер" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/proj-2.webp" alt="Лаборатория MATERIUM" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/proj-3.webp" alt="Интервью" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/who-1.webp" alt="Встреча за круглым столом" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/marisabel-team.webp" alt="Марисабель" loading="lazy" decoding="async"></figure></div>
+  <div class="in"><div class="cta-c" data-r><p class="mono">Люди / Места / События</p><a class="btn q" href="#gallery">Исследовать галерею</a></div></div>
+</section>
 
 <!-- 12. СМИ О НАС -->
 <section class="sec" id="press"><div class="in">
@@ -1866,44 +1968,6 @@ a.inst{text-decoration:none;cursor:pointer;transition:filter .3s,transform .3s}a
   <div class="subh" data-r><div><p class="mono">Публикации / Интервью / Выступления</p><p class="big">Читать. Смотреть. Слушать.</p></div><div class="nav2"><button class="arr" type="button" data-prev="prs" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arr" type="button" data-next="prs" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
   <div class="rail prs" id="prs" tabindex="0"><article class="prc" data-r style="--d:0.00s"><div class="pf"><span>Логотип СМИ</span></div><p class="mono">Публикация</p><h3>Заголовок материала</h3><p>Издание · год</p></article><article class="prc" data-r style="--d:0.06s"><div class="pf"><span>Логотип СМИ</span></div><p class="mono">Интервью</p><h3>Заголовок материала</h3><p>Издание · год</p></article><article class="prc" data-r style="--d:0.12s"><div class="pf"><span>Логотип СМИ</span></div><p class="mono">Выступление</p><h3>Заголовок материала</h3><p>Издание · год</p></article><article class="prc" data-r style="--d:0.18s"><div class="pf"><span>Логотип СМИ</span></div><p class="mono">Публикация</p><h3>Заголовок материала</h3><p>Издание · год</p></article><article class="prc" data-r style="--d:0.00s"><div class="pf"><span>Логотип СМИ</span></div><p class="mono">Интервью</p><h3>Заголовок материала</h3><p>Издание · год</p></article><article class="prc" data-r style="--d:0.06s"><div class="pf"><span>Логотип СМИ</span></div><p class="mono">Выступление</p><h3>Заголовок материала</h3><p>Издание · год</p></article></div>
 </div></section>
-
-<!-- 13. ФОТОГАЛЕРЕЯ -->
-<section class="sec" id="gallery"><div class="in">
-  <p class="kk" data-r><span class="kslot" data-orb></span><b>13</b><i></i>MATERIUM в кадрах</p>
-  <div class="ks-top">
-    <div><h2 class="h" data-split>MATERIUM <em>в&nbsp;кадрах</em></h2><p class="lead" data-r>Лица. Страны. Лаборатории. Ассамблеи. Искусство. Сотворчество.</p></div>
-    <div class="nav2"><button class="arr" type="button" data-prev="gal" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arr" type="button" data-next="gal" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-  </div>
-  </div>
-  <div class="rail gal" id="gal" tabindex="0" aria-label="Фотогалерея"><figure class="gi"><img src="img/off-bali.webp" alt="Бали" loading="lazy" decoding="async" style="object-position:50% 40%"></figure><figure class="gi"><img src="img/fmt-workshop.webp" alt="Воркшоп" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/vb-3.webp" alt="Игровая лаборатория" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/off-altai.webp" alt="Алтай" loading="lazy" decoding="async" style="object-position:50% 45%"></figure><figure class="gi"><img src="img/fmt-assembly.webp" alt="Ассамблея" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/vb-2.webp" alt="Выступление" loading="lazy" decoding="async" style="object-position:50% 30%"></figure><figure class="gi"><img src="img/off-moscow.webp" alt="Москва" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/fmt-lab.webp" alt="Лаборатория" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/vb-4.webp" alt="Сотворчество" loading="lazy" decoding="async" style="object-position:50% 60%"></figure><figure class="gi"><img src="img/fmt-lectorium.webp" alt="Лекторий" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/off-bali-tea.webp" alt="Бали" loading="lazy" decoding="async" style="object-position:50% 55%"></figure><figure class="gi"><img src="img/fmt-six.webp" alt="Встреча" loading="lazy" decoding="async"></figure><figure class="gi"><img src="img/off-uglich.webp" alt="Углич" loading="lazy" decoding="async"></figure></div>
-  <div class="in"><div class="cta-c" data-r><p class="mono">Люди / Места / События</p><a class="btn q" href="#gallery">Исследовать галерею</a></div></div>
-</section>
-
-<!-- 14. ФИЛЬМЫ -->
-<section class="sec" id="films"><div class="in">
-  <p class="kk" data-r><span class="kslot" data-orb></span><b>14</b><i></i>Фильмы MATERIUM</p>
-  <div class="advtop">
-    <h2 class="h" data-split>Будущее в&nbsp;главной <em>роли</em></h2>
-    <p class="lead" data-r>Документальные фильмы, диалоги с&nbsp;визионерами и&nbsp;авторские исследования.</p>
-  </div>
-  <div class="films">
-    <div class="vid" data-r data-yt="h5ut2idkYNE"><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 01</span></div>
-    <div class="vid" data-r style="--d:.1s" data-yt="H-4rx5sxGDA"><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 02</span></div>
-    <div class="vid" data-r style="--d:.2s" data-yt="h5ut2idkYNE"><button type="button" aria-label="Смотреть фильм"><i></i></button><span>Фильм MATERIUM · 03</span></div>
-  </div>
-  <div class="cta-c" data-r><p class="mono">Фильмы / Диалоги / Исследования</p><a class="btn" href="#films">Смотреть фильмы</a></div>
-</div></section>
-
-<!-- 15. ИСТОРИИ ВЫПУСКНИКОВ -->
-<section class="sec" id="results">
-  <div class="in"><p class="kk" data-r><span class="kslot" data-orb></span><b>15</b><i></i>Люди MATERIUM. Истории MATERIUM.</p></div>
-  <div class="in ks-top">
-    <div><h2 class="h" data-split>Гениальность <em>в&nbsp;действии</em></h2><p class="lead" data-r>Реальные люди. Реальные идеи. Реальные проекты. Истории студентов и&nbsp;выпускников MATERIUM.</p></div>
-    <div class="nav2"><button class="arr" type="button" id="kPrev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arr" type="button" id="kNext" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-  </div>
-  <div class="ks" id="ks" tabindex="0" aria-label="Истории участников"></div>
-  <div class="in"><div class="cta-c" data-r><p class="mono">Человек / Большая идея / Результат</p><a class="btn" href="#price">Познакомиться с&nbsp;выпускниками</a></div></div>
-</section>
 
 <!-- 16. МАНИФЕСТ -->
 <section class="fin" id="join"><div class="st">
@@ -2123,7 +2187,7 @@ const RAY={a:0,h:-1};
 })();
 const stabs=$('#stabs');
 stabs.insertAdjacentHTML('beforeend',SEAS.map((s,i)=>`<button class="st-b" type="button" role="tab" aria-selected="false"><span>Луч 0${i+1}</span><b>${s.n}</b></button>`).join(''));
-const RAYS=[['ray-1','Участник читает в свете софита','50% 40%'],['ray-2','Игровая лаборатория: маски и ткань на Алтае','50% 50%'],['ray-3','Разговор участников в мастерской MATERIUM','50% 50%'],['ray-4','Лекторий MATERIUM в зале','50% 50%']];
+const RAYS=[['spd-4','Марисабель говорит в зал, чёрно-белое фото','50% 40%'],['fmt-lectorium','Лекторий MATERIUM в зале','50% 50%'],['marisabel-team','Марисабель','50% 25%'],['off-moscow','Участники MATERIUM, групповое фото','50% 50%']];
 const BL=[['Диагностика ролей','ключевой компетенции','«Фильтр аутентичности»','медийность, аудиторию и&nbsp;масштаб','Практики внимания'],['Насмотренность','«я&nbsp;+&nbsp;время»','большой идеи','Тест первых прототипов','платящих сегментов'],['Экономика создателей','монетизации','MVP','Первый выход на&nbsp;рынок','Продюсирование','Дорожная карта развития'],['Расширить круг идей и&nbsp;людей','Культура, искусство','замечать возможности','Новые формы сотрудничества','Долгосрочный взгляд']];
 const LB=['своё направление','концепцию продукта','стратегию продвижения','новых партнёров и единомышленников'];
 const bold=(t,ws)=>ws.reduce((a,w)=>a.replace(w,'<b>'+w+'</b>'),t);
@@ -2139,16 +2203,27 @@ stabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight')season(Math.min(3,s
 {const P=$('#panes');let raf=0;P.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const L=P.scrollLeft+parseFloat(getComputedStyle(P).paddingLeft||0);let b=0,bd=1e9;panes.forEach((q,j)=>{const d=Math.abs(q.offsetLeft-L);if(d<bd){bd=d;b=j}});if(b!==sCur)season(b,'sc')})},{passive:true})}
 {const P=$('#panes');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){P.classList.add('go');o.disconnect()}},{threshold:.25}).observe(P)}
 season(0);addEventListener('resize',()=>season(sCur));
+{const cont=$('#cont');if(cont){const rl=document.createElement('div');rl.className='rlist';rl.innerHTML=SEAS.map((x,i)=>`<button type="button" data-i="${i}"><b>0${i+1}</b>${x.n}</button>`).join('');cont.after(rl);
+ const mark=()=>rl.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===sCur));
+ rl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{season(+b.dataset.i);mark()}));
+ mark();$('#panes').addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});sb.forEach(b=>b.addEventListener('click',()=>setTimeout(mark,50)))}}
 
+
+/* ЦЕННОСТЬ: фото слева меняется по скроллу, пройденные пункты гаснут */
+{const L=$('.vx-list');if(L){const it=[...L.children],im=[...$$('.vx-pic img')];let cur=-1;
+ const upd=()=>{const mid=innerHeight*(innerWidth<=1000?.62:.5);let b=0,bd=1e9;it.forEach((e,i)=>{const r=e.getBoundingClientRect();const d=Math.abs((r.top+r.height/2)-mid);if(d<bd){bd=d;b=i}});
+  it.forEach((e,i)=>{e.classList.toggle('act',i===b);e.classList.toggle('past',i<b-1);e.classList.toggle('nx',i===b+1)});
+  if(b!==cur){cur=b;im.forEach((x,i)=>x.classList.toggle('on',i===b))}};
+ let q=0;addEventListener('scroll',()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;upd()})},{passive:true});addEventListener('resize',upd);upd()}}
 /* ФОРМАТЫ МЕСЯЦА */
 const ring=(n,r,cx,cy,rad,f)=>{let h='';for(let k=0;k<n;k++){const a=k/n*Math.PI*2-Math.PI/2;h+=`<circle cx="${(cx+rad*Math.cos(a)).toFixed(1)}" cy="${(cy+rad*Math.sin(a)).toFixed(1)}" r="${r}" fill="url(#${f(k)})"/>`}return h};
-const FMT_PH=[['fmt-workshop','Воркшоп: участники работают с материалами','50% 50%'],['fmt-lectorium','Лекторий MATERIUM в зале','50% 50%'],['fmt-lab','Игровая лаборатория: маски и ткань на Алтае','50% 50%'],['fmt-six','Встреча «шестёрки» за круглым столом','50% 50%'],['fmt-practice','Индивидуальная практика на природе','50% 50%'],['fmt-assembly','Ассамблея MATERIUM','50% 50%']];const FMT_ALT=['Мраморный мольберт и руки с кистью','Мраморная кафедра с книгой и ряды бюстов','Мраморные маски, шахматы и кости','Мраморные фигуры за круглым столом со сферой','Мраморная книга с ручкой и малой сферой','Мраморный амфитеатр со сферой и лентой'];const FMT=[
+const FMT_PH=[['proj-1','Марисабель ведёт воркшоп','50% 30%'],['fmt-lectorium','Лекторий MATERIUM в зале','50% 50%'],['vb-3','Игровая лаборатория: касание вслепую','50% 50%'],['fmt-six','Встреча «шестёрки» за круглым столом','50% 50%'],['gain-5','Практика участников с закрытыми глазами','50% 50%'],['spd-3','Ассамблея MATERIUM: Марисабель с участниками','50% 40%']];const FMT_ALT=['Мраморный мольберт и руки с кистью','Мраморная кафедра с книгой и ряды бюстов','Мраморные маски, шахматы и кости','Мраморные фигуры за круглым столом со сферой','Мраморная книга с ручкой и малой сферой','Мраморный амфитеатр со сферой и лентой'];const FMT=[
  {t:'Воркшопы с Марисабель',x:'Берёте тему месяца и применяете её к своей задаче. Выходите с материалом для работы и вопросами, которые сможете обсудить со своими.',p:'Фото · Марисабель ведёт воркшоп'},
  {t:'Лекторий MATERIUM',x:'Встречаетесь с приглашёнными спикерами и смотрите на свою задачу через культуру, предпринимательство и опыт других дисциплин.',p:'Фото · спикер общается с участниками'},
  {t:'Игровые лаборатории',x:'Пробуете ходы в разных ролях и варианты действий в игре, прежде чем переносить их в собственный проект.',p:'Фото · работа в игровой лаборатории'},
  {t:'Встреча «шестёрки»',tag:'Каждую неделю',x:'Группа своих на сезон. Самостоятельно встречаетесь по протоколам, обсуждаете продукт, позиционирование, гипотезы и конкретные следующие шаги.',p:'Фото · встреча «шестёрки»'},
  {t:'Индивидуальные практики и дневник',x:'Фиксируете наблюдения, пробуете выбранные действия и видите, что меняется в проекте и ваших решениях.',p:'Фото · дневник, практика'},
- {t:'Ассамблея',tag:'В конце сезона',x:'Вишенка на торте. Ассамблея MATERIUM — пространство коллективного мышления, где Марисабель соединяет предпринимателей, художников, учёных, визионеров и создателей из разных индустрий и культур. В основе Ассамблеи — игровая лаборатория, построенная на авторском методе MATERIUM, взаимодействие с экспертами и мэтчинг участников. Здесь вы показываете, что создали, формулируете запрос к экспертам и участникам и получаете обратную связь от спикеров',p:'Фото · представление проекта на Ассамблее'}
+ {t:'Ассамблея',tag:'В конце сезона',x:'Вишенка на торте. Ассамблея = пространство коллективного мышления, где Марисабель соединяет предпринимателей, художников и создателей из разных индустрий. В основе – игровая лаборатория, где вы показываете, что создали, формулируете запрос к экспертам Advisory Board и получаете обратную связь напрямую',p:'Фото · представление проекта на Ассамблее'}
 ];
 $('#bento').innerHTML=FMT.map((f,i)=>`<li class="fr2" data-r><figure>${PH(FMT_PH[i][0],FMT_PH[i][1],FMT_PH[i][2])}</figure><div><p class="mono"><b>0${i+1}</b>${f.tag?`<span class="tag">${f.tag}</span>`:''}</p><h4>${T(f.t)}</h4><p class="txt">${T(f.x)}</p></div></li>`).join('');
 
